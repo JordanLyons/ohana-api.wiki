@@ -35,3 +35,33 @@ $ some command you will run
 Whether you're using Terminal on a Mac or GitBash on Windows, the `$` will appear automatically at the end of the [command prompt](http://en.wikipedia.org/wiki/Command-line_interface#Command_prompt) after every command that you run. If you're using `cmd.exe` on Windows instead of GitBash, the prompt will end with the `>` sign. For example, `C:\WINDOWS>`, as seen in this [screenshot](http://workbench.cadenhead.org/book/java2411/jdkhelp2.shtml).
 
 You will not be copying and pasting or typing the `$`, only what comes after it. After entering the command, you will press "return" or "enter" on your keyboard to execute the command.
+
+## Log in to Heroku via the command line
+```
+$ heroku login
+```
+Enter your Heroku email and password
+If you see this message about a public key:
+```
+Could not find an existing public key.
+Would you like to generate one? [Yn]
+```
+Press `y`
+
+## Clone the Ohana API repo to your computer
+You can either do this via the command line or via github.com
+**GitHub**:
+Go to [https://github.com/codeforamerica/ohana-api](https://github.com/codeforamerica/ohana-api) and click on the `Clone in Desktop` button. If prompted to install the GitHub application, do so.
+
+
+```
+$ cd
+
+## Create an app on Heroku
+```
+$ heroku create
+```
+
+## Install the required add-ons
+```
+$ heroku addons:add mongolab
