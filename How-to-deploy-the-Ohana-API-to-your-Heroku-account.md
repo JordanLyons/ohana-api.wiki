@@ -1,5 +1,15 @@
+**To minimize frustration, we highly recommend that you use a Mac. If you must use Windows, please be prepared to spend time troubleshooting issues along the way.**
+
+## Prerequisites
+
+### Git, Ruby 2.0.0+, Rails 3.2.13+ (+ Homebrew on OS X)
+**OS X**: [Set up a dev environment on OS X with Homebrew, Git, RVM, Ruby, and Rails](http://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/)
+
+**Windows**: Try [RailsInstaller](http://railsinstaller.org), along with some of these [tutorials](https://www.google.com/search?q=install+rails+on+windows) if you get stuck.
+
 ### Sign up for a Heroku account
 Go to [http://heroku.com](http://heroku.com) and sign up for an account
+Add a credit card to verify your account.
 
 ### Download and install the Heroku toolbelt for your OS
 Instructions for Windows: https://toolbelt.heroku.com/windows
