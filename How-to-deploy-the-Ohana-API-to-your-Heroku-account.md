@@ -21,7 +21,7 @@ Instructions for Mac: https://toolbelt.heroku.com/osx
 
 ### Set up your Heroku account on your local machine
 
-1. Launch the command line application on your computer.
+Launch the command line application on your computer.
 
 **Mac**: Launch the application called `Terminal`, which is installed by default on all Macs. You can find it in the `Utilities` folder inside the `Applications` folder ([screenshot](http://www.moncefbelyamani.com/images/utilities-terminal.jpg)). You can also use Spotlight (click on the magnifying glass icon at the top right of your Mac's screen) to search for "Terminal", then press return to launch it. [iTerm2](http://www.iterm2.com/#/section/home) is another popular command line application for Mac.
 
@@ -40,22 +40,39 @@ You will not be copying and pasting or typing the `$`, only what comes after it.
 ```
 $ heroku login
 ```
-Enter your Heroku email and password
-If you see this message about a public key:
+Enter your Heroku email and password.
+
+Press `Y` if you see this message about a public key:
 ```
 Could not find an existing public key.
 Would you like to generate one? [Yn]
 ```
-Press `y`
 
 ## Clone the Ohana API repo to your computer
 You can either do this via the command line or via github.com
+
 **GitHub**:
-Go to [https://github.com/codeforamerica/ohana-api](https://github.com/codeforamerica/ohana-api) and click on the `Clone in Desktop` button. If prompted to install the GitHub application, do so.
 
+Go to [https://github.com/codeforamerica/ohana-api](https://github.com/codeforamerica/ohana-api) and click on the `Clone in Desktop` button (see screenshot below). If prompted to install the GitHub application, do so.
+![clone in desktop button on GitHub](https://www.evernote.com/shard/s4/sh/1f7bff50-7617-4a9d-b828-2accf3a95807/49742a31d0cc34dd98e860801232c63b/deep/0/codeforamerica-ohana-api.png)
 
+**Command Line**:
+
+Go to the directory (or folder) where you want to save the code for the ohana-api repository. I like to save all the projects I'm working on in a folder called "projects." On a Mac, if your "projects" folder is in your "Documents" folder, you would go to it with this command:
 ```
-$ cd
+$ cd ~/Documents/projects
+```
+On a Mac, the `~` is a shortcut for your user folder.
+
+On Windows, you would use this command:
+```
+$ cd /c/Documents/projects
+```
+
+Clone the app
+```git
+$ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
+```
 
 ## Create an app on Heroku
 ```
