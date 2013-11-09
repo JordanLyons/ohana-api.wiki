@@ -101,8 +101,9 @@ And another similar one:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
-The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment, the easiest way to generate the string is to run this command:
+The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment, the easiest way to generate the string is to run these two commands:
 ```
+$ bundle
 $ rake secret
 ```
 If that doesn't work, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. Copy the string, then paste it after the `=` in the command below:
