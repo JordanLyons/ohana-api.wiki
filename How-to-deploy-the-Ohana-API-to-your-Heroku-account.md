@@ -1,10 +1,6 @@
-If you're just looking to deploy the app to try it out, you should be able to start with the Setup section below. If you want to be able the run the app locally on your computer, then the tools below are required before you get started.
+If you're just looking to deploy the app to try it out, you're in the right place. If you want to be able the run the app locally on your computer, then you should follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
 
-## Tools required for running the app on your computer
-### Git, Ruby 2.0.0+, Rails 3.2.13+ (+ Homebrew on OS X)
-**OS X**: Follow this tutorial to [set up a dev environment on OS X with Homebrew, Git, RVM, Ruby, and Rails](http://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/)
-
-**Windows**: Try [RailsInstaller](http://railsinstaller.org), along with some of these [tutorials](https://www.google.com/search?q=install+rails+on+windows) if you get stuck.
+Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
 ## Setup
 ### Sign up for a Heroku account
@@ -121,7 +117,7 @@ $ heroku config:set API_BASE_HOST=your_heroku_app_name.herokuapp.com/api
 ```
 $ heroku config:set API_BASE_HOST=www.example.com/api
 ```
-The next variable is very similar:
+The next variable is very similar, but instead of copying and pasting the command below and having to enter your Heroku app name all over again, you can use the very handy Unix shortcut to go back to your previous command with the `up` arrow key. Terminal on Mac and Git Bash on Windows keep track of your commands, so you can navigate between them with the `up` and `down` arrow keys. To place the cursor inside the command, you can use the `left` and `right` arrow keys. To move the cursor back or forward one word at a time, you can use `Alt-B` and `Alt-F` on Windows, or the very awkward `Esc-B` and `Esc-F` in Terminal on a Mac. While you can keep holding down the `Alt` key on Windows and pressing `B` or `F` to navigate, on a Mac you have to release and press `Esc` each time. Luckily, there is a way to configure a different keyboard shortcut that won't result in carpal tunnel syndrome, but that's for another tutorial.
 ```
 $ heroku config:set API_BASE_URL=http://your_heroku_app_name.herokuapp.com/api/
 ```
@@ -129,12 +125,12 @@ And another similar one:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
-The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment (i.e. you installed the recommended tools at the beginning of this tutorial), the easiest way to generate the string is to run these two commands:
+The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment (i.e. you installed the tools required for running the app locally), the easiest way to generate the string is to run these two commands:
 ```
 $ bundle
 $ rake secret
 ```
-If that doesn't work, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. Copy the string, then paste it after the `=` in the command below:
+Otherwise, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. Copy the string, then paste it after the `=` in the command below:
 
 ```
 $ heroku config:set DEVISE_SECRET_KEY=your_random_string
