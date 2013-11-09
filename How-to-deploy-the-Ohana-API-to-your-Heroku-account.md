@@ -110,6 +110,10 @@ $ heroku command --app app-name
 ```
 
 ## Set the required environment variables on Heroku
+Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. They also allow you to define parameters that could change depending on the environment. For example, since the Ohana API is an open-source project that can be deployed by different people on different domain names, we wouldn't want to hardcode the URL for the API. So, in the [production.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/environments/production.rb#L79) file, instead of setting `config.api_base_host` to `ohanapi.herokuapp.com/api` (which is the URL of the original Ohana API), we set it to `ENV["API_BASE_HOST"]` and let people like you, who want to deploy their own version of the API, to set the `API_BASE_HOST` environment variable to their own domain name.
+
+Now that we understand why, let's set `API_BASE_HOST`:
+
 ```
 $ heroku config:set API_BASE_HOST=your_heroku_app_name.herokuapp.com/api
 ```
