@@ -68,7 +68,7 @@ To see which folder you're in at any given time, use this command:
 ```
 $ pwd
 ```
-`pwd` stands for "present working directory."
+`pwd` stands for "print working directory."
 
 To view the contents of a directory:
 ```
