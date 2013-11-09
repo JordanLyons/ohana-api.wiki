@@ -78,7 +78,67 @@ $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 ```
 $ heroku create
 ```
+Make a note of your app name, as you will need it in the next step.
+
+From now on, all the heroku commands you will run will assume that you only have one app in your Heroku account. If you have multiple apps in your Heroku account, you will need to append the app name to the end of the command, like this:
+```
+$ heroku command --app app-name
+```
+
+## Set the required environment variables on Heroku
+```
+$ heroku config:set API_BASE_HOST=your_heroku_app_name.herokuapp.com/api
+```
+`your_heroku_app_name` is the name of the Heroku app you created in the previous step. It's usually made up of two words and a number separated by dashes, like `buffalo-springs-1234`. If you will be using a custom domain name for your deployment of the API, then replace `your_heroku_app_name.herokuapp.com` with your domain name. For example, if your domain name is `www.example.com`, then you would set the API_BASE_HOST like this:
+```
+$ heroku config:set API_BASE_HOST=www.example.com/api
+```
+The next variable is very similar:
+```
+$ heroku config:set API_BASE_URL=http://your_heroku_app_name.herokuapp.com/api/
+```
+And another similar one:
+```
+$ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
+```
+The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment, the easiest way to generate the string is to run this command:
+```
+$ rake secret
+```
+If that doesn't work, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. Copy the string, then paste it after the `=` in the command below:
+
+```
+$ heroku config:set DEVISE_SECRET_KEY=your_random_string
+```
+Generate another random string, then paste it in this command:
+```
+heroku config:set SECRET_TOKEN=your_other_random_string
+```
+
+![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
 
 ## Install the required add-ons
 ```
 $ heroku addons:add mongolab
+$ heroku addons:add redistogo
+$ heroku addons:add mandrill
+```
+## Set the environment variable for the Elasticsearch add-on
+Heroku has several [search add-ons](https://addons.heroku.com/#search) you can choose from. Two of the Elasticsearch add-ons have free plans, which lets you test your deployment at no cost. To use [SearchBox](https://addons.heroku.com/searchbox), run this command:
+```
+$ heroku addons:add searchbox
+```
+To use [Bonsai](https://addons.heroku.com/bonsai), run this command:
+```
+$ heroku addons:add bonsai
+```
+In production, we are using [Found Elasticsearch](https://addons.heroku.com/foundelasticsearch). Out of the three options, it is the one that has performed the best for us, but it starts at $50/month.
+
+Once you've installed one of the Elasticsearch add-ons, copy its environment variable's value. You can view all the variables that are currently set by running this command:
+```
+$ heroku config
+```
+If you installed SearchBox, look for `SEARCHBOX_URL`. For Bonsai, look for `BONSAI_URL`, and for Found, look for `FOUNDELASTICSEARCH_URL`. Now copy the value next to the variable and paste it in this command:
+```
+heroku config:set ELASTICSEARCH_URL=the_value_of_your_elasticsearch_addon
+```
