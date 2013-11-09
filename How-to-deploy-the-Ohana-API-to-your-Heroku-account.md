@@ -96,10 +96,11 @@ Once GitHub is installed and running, log in with your GitHub credentials.
 
 If GitHub for Mac or Windows doesn't automatically start cloning ohana-api, go back to [https://github.com/codeforamerica/ohana-api](https://github.com/codeforamerica/ohana-api) and click on the `Clone in Desktop` button. On Windows, if you get a prompt asking you if you want to allow the website to open a program, click `Allow`. On Windows, the GitHub app should now start cloning ohana-api. When it's done, you will have an `ohana-api` folder under `/Documents/GitHub` in your user's home directory. On a Mac, GitHub lets you choose the destination folder. 
 
-Go to the "ohana-api" folder in Git Bash by entering this command:
+On Windows, go to the "ohana-api" folder by entering this command in Git Bash:
 ```
 $ cd ~/Documents/GitHub/ohana-api
 ```
+On a Mac, if you chose a different destination, `cd` to it in Terminal.
 
 ## Create an app on Heroku
 ```
