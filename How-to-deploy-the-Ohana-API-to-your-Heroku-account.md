@@ -1,6 +1,7 @@
 **To minimize frustration, we highly recommend that you use a Mac. If you must use Windows, please be prepared to spend time troubleshooting issues along the way.**
 
-## Prerequisites
+## Recommended tools
+If you're just looking to deploy the app to try it out, you should be able to skip the installation of these tools and start with the Setup section below. If you want to be able the run the app locally on your computer, then the tools below are required before you get started.
 ### Git, Ruby 2.0.0+, Rails 3.2.13+ (+ Homebrew on OS X)
 **OS X**: Follow this tutorial to [set up a dev environment on OS X with Homebrew, Git, RVM, Ruby, and Rails](http://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/)
 
@@ -101,7 +102,7 @@ And another similar one:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
-The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment, the easiest way to generate the string is to run these two commands:
+The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment (i.e. you installed the recommended tools at the beginning of this tutorial), the easiest way to generate the string is to run these two commands:
 ```
 $ bundle
 $ rake secret
