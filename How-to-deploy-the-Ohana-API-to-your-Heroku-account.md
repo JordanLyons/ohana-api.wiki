@@ -83,6 +83,7 @@ Now that we've covered a few Unix basics, you can clone the app:
 ```git
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 ```
+You can skip to the [create an app on Heroku](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#create-an-app-on-heroku) section now.
 
 **GitHub**:
 
