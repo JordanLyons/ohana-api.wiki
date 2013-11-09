@@ -74,7 +74,12 @@ $ pwd
 ```
 `pwd` stands for "present working directory."
 
-Clone the app
+To view the contents of a directory:
+```
+$ ls
+```
+
+Now that we've covered a few Unix basics, you can clone the app:
 ```git
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 ```
