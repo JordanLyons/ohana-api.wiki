@@ -129,7 +129,7 @@ And another similar one:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
-The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment (i.e. you installed the tools required for running the app locally), the easiest way to generate the string is to run these two commands:
+The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment (i.e. you installed the [tools required for running the app locally](https://github.com/codeforamerica/ohana-api#prerequisites)), the easiest way to generate the string is to run these two commands:
 ```
 $ bundle
 $ rake secret
