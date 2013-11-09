@@ -134,7 +134,7 @@ $ heroku addons:add bonsai
 ```
 In production, we are using [Found Elasticsearch](https://addons.heroku.com/foundelasticsearch). Out of the three options, it is the one that has performed the best for us, but it starts at $50/month.
 
-Once you've installed one of the Elasticsearch add-ons, copy its environment variable's value. You can view all the variables that are currently set by running this command:
+Once you've installed one of the Elasticsearch add-ons, take a look at all the variables that are currently set by running this command:
 ```
 $ heroku config
 ```
@@ -142,3 +142,24 @@ If you installed SearchBox, look for `SEARCHBOX_URL`. For Bonsai, look for `BONS
 ```
 heroku config:set ELASTICSEARCH_URL=the_value_of_your_elasticsearch_addon
 ```
+
+## Push the code to Heroku
+You are now finally ready to push to Heroku:
+```
+$ git push heroku master
+```
+If you get a message about the authenticity of the host, agree to it.
+
+## Run the setup script
+```
+$ heroku run script/setup_db
+```
+You can take a break now, as this will take several minutes.
+
+## Launch the app
+Once the setup is done, launch the app:
+```
+$ heroku open
+```
+If all went well, you should see a web page like this:
+![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png
