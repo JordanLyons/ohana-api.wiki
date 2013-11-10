@@ -1,5 +1,25 @@
-If you're just looking to deploy the app to try it out, you're in the right place. If you want to be able the run the app locally on your computer, then you should follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
+If you're just looking to deploy the app to try it out, you're in the right place. If you want to be able the run the app locally on your computer, you should follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
 
+# Fast track
+If you've already deployed apps to Heroku, and have a working Ruby on Rails environment on your computer, simply run these commands:
+```bash
+$ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
+$ bundle
+$ heroku create
+$ heroku config:set API_BASE_HOST=your_heroku_app_name.herokuapp.com/api
+$ heroku config:set API_BASE_URL=http://your_heroku_app_name.herokuapp.com/api/
+$ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
+$ rake secret
+$ heroku config:set DEVISE_SECRET_KEY=the_random_string_generated_by_rake_secret
+$ rake secret
+$ heroku config:set SECRET_TOKEN=your_other_random_string
+$ heroku addons:add mongolab
+$ heroku addons:add redistogo
+$ heroku addons:add mandrill
+$ heroku addons:add searchbox
+```
+
+# Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
 ## Setup
@@ -110,7 +130,7 @@ $ heroku command --app app-name
 ```
 
 ## Set the required environment variables on Heroku
-Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. They also allow you to define parameters that could change depending on the environment. For example, since the Ohana API is an open-source project that can be deployed by different people on different domain names, we wouldn't want to hardcode the URL for the API. So, in the [production.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/environments/production.rb#L79) file, instead of setting `config.api_base_host` to `ohanapi.herokuapp.com/api` (which is the URL of the original Ohana API), we set it to `ENV["API_BASE_HOST"]` and let people like you, who want to deploy their own version of the API, to set the `API_BASE_HOST` environment variable to their own domain name.
+Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. They also allow you to define parameters that could change depending on the environment. For example, since the Ohana API is an open-source project that can be deployed by different people on different domain names, we wouldn't want to hardcode the URL for the API. So, in the [production.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/environments/production.rb#L79) file, instead of setting `config.api_base_host` to `ohanapi.herokuapp.com/api` (which is the URL of the original Ohana API), we set it to `ENV["API_BASE_HOST"]` and let people like you, who want to deploy their own version of the API, to set the `API_BASE_HOST` environment variable to their own domain name. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
 
 Now that we understand why, let's set `API_BASE_HOST`:
 
@@ -141,7 +161,7 @@ $ heroku config:set DEVISE_SECRET_KEY=your_random_string
 ```
 Generate another random string, then paste it in this command:
 ```
-heroku config:set SECRET_TOKEN=your_other_random_string
+$ heroku config:set SECRET_TOKEN=your_other_random_string
 ```
 
 ![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
@@ -178,7 +198,36 @@ You are now finally ready to push to Heroku:
 ```
 $ git push heroku master
 ```
-If you get a message about the authenticity of the host, agree to it.
+If you get a message that the authenticity of the host `heroku.com` can't be established, type `yes`.
+
+If it starts pushing, you can skip to the [next step](https://github.com/codeforamerica/ohana-api/wiki/_preview#run-the-setup-script).
+
+If instead, you get `Permission denied (publickey)`, it means Heroku can't find your SSH key. Generate a new key by running this command:
+```
+$ ssh-keygen -t rsa -C "your_email@example.com"
+```
+Press `enter` when you see this prompt:
+```
+Enter file in which to save the key:
+```
+Enter a passphrase when prompted, and then enter it again to confirm. Your passphrase can, and should, include spaces to make it harder to crack. See this GitHub article on [working with SSH key passphrases](https://help.github.com/articles/working-with-ssh-key-passphrases). 
+
+### A note on passphrases
+On a Mac, follow the aforementioned GitHub article to avoid having to enter the passphrase every time you want to push to Heroku or GitHub. 
+
+On Windows, it doesn't seem to be as user-friendly (for development in general, OS X is recommended over Windows). Once you've launched Git Bash, you can set your passphrase once, and it will remember it as long as you keep Git Bash running. Once you quit and relaunch Git Bash, you will need to enter your passphrase again. If you know a way around this, please feel free to edit this Wiki page.
+
+Tell Git Bash to remember your passphrase for the session:
+```
+$ eval $(ssh-agent)
+$ ssh-add
+```
+
+Add your SSH key to your Heroku account:
+```
+$ heroku keys:add ~/.ssh/id_rsa.pub
+```
+Then try to push again. Press the `up` arrow key until you get to `git push heroku master`, then press `return`.
 
 ## Run the setup script
 ```
@@ -192,4 +241,6 @@ Once the setup is done, launch the app:
 $ heroku open
 ```
 If all went well, you should see a web page like this:
-![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png
+![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png)
+
+Congrats!
