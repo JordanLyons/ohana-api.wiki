@@ -1,7 +1,7 @@
 If you're just looking to deploy the app to try it out, you're in the right place. If you want to be able the run the app locally on your computer, you should follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
 
 # Fast track
-If you're experienced in deploying apps to Heroku, simply run these commands:
+If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands:
 ```bash
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 $ heroku create
