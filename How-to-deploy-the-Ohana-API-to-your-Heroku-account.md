@@ -209,6 +209,12 @@ Enter file in which to save the key:
 ```
 Enter a passphrase when prompted, and then enter it again to confirm. Your passphrase can, and should, include spaces to make it harder to crack. See this GitHub article on [working with SSH key passphrases](https://help.github.com/articles/working-with-ssh-key-passphrases). 
 
+Add your SSH key to your Heroku account:
+```
+$ heroku keys:add ~/.ssh/id_rsa.pub
+```
+Then try to push again. Press the `up` arrow key until you get to `git push heroku master`, then press `return`.
+
 ### A note on passphrases
 On a Mac, follow the aforementioned GitHub article to avoid having to enter the passphrase every time you want to push to Heroku or GitHub. 
 
@@ -219,12 +225,6 @@ Tell Git Bash to remember your passphrase for the session:
 $ eval $(ssh-agent)
 $ ssh-add
 ```
-
-Add your SSH key to your Heroku account:
-```
-$ heroku keys:add ~/.ssh/id_rsa.pub
-```
-Then try to push again. Press the `up` arrow key until you get to `git push heroku master`, then press `return`.
 
 ## Run the setup script
 ```
