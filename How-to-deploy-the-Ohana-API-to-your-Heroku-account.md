@@ -11,6 +11,7 @@ Make a note of your newly-created Heroku app name, as you will need it in the ne
 $ script/setup_heroku your_app_name
 ```
 
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
@@ -141,12 +142,13 @@ And another similar one:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
-The next two variables require that you generate a random 128-character string. If you have a working Ruby on Rails environment (i.e. you installed the [tools required for running the app locally](https://github.com/codeforamerica/ohana-api#prerequisites)), the easiest way to generate the string is to run these two commands:
+The next two variables require that you generate a random 128-character string. There are many ways to [generate a random string from the command line](http://www.howtogeek.com/howto/30184/). Here is one of them that should work on both Mac and Windows:
 ```
-$ bundle
-$ rake secret
+$ cat /dev/random | LC_CTYPE=C tr -dc "[:alnum:]" | head -c 128
 ```
-Otherwise, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. Copy the string, then paste it after the `=` in the command below:
+If that doesn't work, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. 
+
+Whether you generated the string from the command line or the website, copy the string, then paste it after the `=` in the command below:
 
 ```
 $ heroku config:set DEVISE_SECRET_KEY=your_random_string
@@ -235,4 +237,7 @@ $ heroku open
 If all went well, you should see a web page like this:
 ![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png)
 
-Congrats!
+Congrats! Now that you have your system configured to push to Heroku, if you ever need to deploy Ohana API to another Heroku app, you can just run this script from the `ohana-api` directory:
+```
+$ script/setup_heroku your_heroku_app_name
+```
