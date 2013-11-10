@@ -144,7 +144,7 @@ $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
 The next two variables require that you generate a random 128-character string. There are many ways to [generate a random string from the command line](http://www.howtogeek.com/howto/30184/). Here is one of them that should work on both Mac and Windows:
 ```
-$ cat /dev/random | LC_CTYPE=C tr -dc "[:alnum:]" | head -c 128
+$ cat /dev/random | LC_CTYPE=C tr -dc "[:alnum:]" | head -c 128 && echo
 ```
 If that doesn't work, you can generate a random string on the [Random String Generator](http://thelostsite.net/tools/random-string-generator/) website. Type in "128" in the "String Length" field, uncheck the "Uppercase Letters (A-Z)" checkbox, then click the "Generate" button, as seen in the screenshot below. 
 
