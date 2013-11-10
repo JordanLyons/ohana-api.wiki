@@ -10,7 +10,7 @@ Make a note of your newly-created Heroku app name, as you will need it in the ne
 ```
 $ script/setup_heroku your_app_name
 ```
-
+This script should take about 4 minutes to complete.
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
