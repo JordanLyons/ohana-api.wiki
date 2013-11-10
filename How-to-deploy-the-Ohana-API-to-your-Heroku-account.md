@@ -184,9 +184,12 @@ $ heroku config
 ```
 If you installed SearchBox, look for `SEARCHBOX_URL`. For Bonsai, look for `BONSAI_URL`, and for Found, look for `FOUNDELASTICSEARCH_URL`. Now copy the value next to the variable and paste it in this command:
 ```
-heroku config:set ELASTICSEARCH_URL=the_value_of_your_elasticsearch_addon
+$ heroku config:set ELASTICSEARCH_URL=the_value_of_your_elasticsearch_addon
 ```
-
+Heroku also provides a way to get the value of any variable directly, like so:
+```
+$ heroku config:get SEARCHBOX_URL
+```
 ## Push the code to Heroku
 You are now finally ready to push to Heroku:
 ```
