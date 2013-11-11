@@ -6,7 +6,7 @@ If you've successfully deployed apps to Heroku on the computer you're using now,
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 $ heroku create
 ```
-Make a note of your newly-created Heroku app name, as you will need it in the next step.
+Make a note of your newly-created Heroku app name, as you will need it in this next step:
 ```
 $ script/setup_heroku your_app_name
 ```
