@@ -10,7 +10,7 @@ Make a note of your newly-created Heroku app name, as you will need it in the ne
 ```
 $ script/setup_heroku your_app_name
 ```
-This script should take between 4 and 5 minutes to complete. When it's done [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
+This [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku) should take between 4 and 5 minutes to complete. When it's done [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
