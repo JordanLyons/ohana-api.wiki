@@ -1,1 +1,1 @@
-Welcome to the ohana-api wiki!
+[How to deploy the Ohana API to your Heroku account](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account)
