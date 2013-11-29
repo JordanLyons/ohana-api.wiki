@@ -6,7 +6,11 @@ If you've successfully deployed apps to Heroku on the computer you're using now,
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 $ heroku create
 ```
-Make a note of your newly-created Heroku app name, as you will need it in this next step:
+Make a note of your newly-created Heroku app name, as you will need it in the next step.
+
+If you're deploying with your own dataset, put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+
+Now run this command:
 ```
 $ script/setup_heroku your_app_name
 ```
@@ -190,6 +194,10 @@ Heroku also provides a way to get the value of any variable directly, like so:
 ```
 $ heroku config:get SEARCHBOX_URL
 ```
+
+## Using your own dataset
+To deploy with your own dataset, put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+
 ## Push the code to Heroku
 You are now finally ready to push to Heroku:
 ```
