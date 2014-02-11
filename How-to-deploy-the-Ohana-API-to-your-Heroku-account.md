@@ -2,12 +2,15 @@ If you're just looking to deploy the app to try it out, you're in the right plac
 
 # Fast track
 If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
+
+Copy the app to your computer:
 ```bash
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
-$ heroku create
 ```
-Make a note of your newly-created Heroku app name, as you will need it in the next step.
-
+Create your app on Heroku:
+```bash
+$ heroku apps:create your_app_name
+```
 If you're deploying with your own dataset, put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
 
 Now run this command:
@@ -248,7 +251,4 @@ $ heroku open
 If all went well, you should see a web page like this:
 ![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png)
 
-Congrats! Now that you have your system configured to push to Heroku, if you ever need to deploy Ohana API to another Heroku app, you can just run this script from the `ohana-api` directory:
-```
-$ script/setup_heroku your_heroku_app_name
-```
+Congrats!
