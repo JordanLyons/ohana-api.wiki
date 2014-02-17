@@ -1,4 +1,4 @@
-# Deploy the Ohana API locally on your computer
+# How to deploy the Ohana API locally on your computer
 Follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
 
 # How to deploy the Ohana API to your Heroku account
