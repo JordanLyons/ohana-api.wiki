@@ -18,9 +18,9 @@ Here are all the fields that are currently supported:
 
 | Name | Type | Required | Details |
 |:-----|:-----|:---------|:-------|
-| accessibility | array | optional | Accessibility options available at the location. See Accessibility section for accepted values |
-| address | object | required | Physical address of location |
-| contacts | array of objects | optional | Points of contact at the location |
+| accessibility | array | optional | Accessibility options available at the location. See Accessibility section for accepted values. |
+| address | object | required | Physical address of location. See Address section for object fields. |
+| contacts | array of objects | optional | Points of contact at the location. See Contact section for object fields. |
 | coordinates | array | optional | Coordinates of the location expressed as [longitude, latitude] using the WGS84 datum |
 | description | string | required | Description of services provided at the location  |
 | emails | array | optional | General Email address for location. Emails that belong to contacts should go in the contacts object |
@@ -34,6 +34,8 @@ Here are all the fields that are currently supported:
 | short_desc | string | required | Succinct description of services provided at the location | 
 | transportation | string | optional | Public transportation alternatives near the location |
 | urls | array | optional | The location's website URLs |
+
+Note that a location must have at least one type of address, whether the `address` or `mail_address` object.
 
 ###Accessibility
 One of the following strings:
@@ -58,6 +60,15 @@ One of the following strings:
 | city | string | required | The City name |
 | state | string | required | 2-letter US state abbreviation |
 | zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
+
+###Contact
+| Name | Type | Required | Detail |
+|:-----|:-----|:---------|:-------|
+| name | string | required | The Contact's full name |
+| title | string | required | The Contact's title |
+| email | string | optional | The Contact's email address |
+| fax | string | optional | The Contact's 10-digit US fax number. Formatting is lenient. |
+| phone | string | optional | The Contact's 10-digit US phone number. Formatting is lenient. |
 
 ## Services
 
