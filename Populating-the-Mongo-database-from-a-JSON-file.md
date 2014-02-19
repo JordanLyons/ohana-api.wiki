@@ -18,15 +18,15 @@ Here are all the fields that are currently supported:
 
 | Name | Type | Required | Details |
 |:-----|:-----|:---------|:-------|
-| accessibility | array | optional | Accessibility options available at the location. See Accessibility section for accepted values. |
+| accessibility | array of strings | optional | Accessibility options available at the location. See Accessibility section for accepted values. |
 | address | object | required | Physical address of location. See Address section for object fields. |
-| contacts | array of objects | optional | Points of contact at the location. See Contact section for object fields. |
-| coordinates | array | optional | Coordinates of the location expressed as [longitude, latitude] using the WGS84 datum |
-| description | string | required | Description of services provided at the location  |
-| emails | array | optional | General Email address for location. Emails that belong to contacts should go in the contacts object |
-| faxes | array | optional | Fax numbers for the location |
+| contacts | array of objects | optional | Points of contact at the location. See Contacts section for object fields. |
+| coordinates | array of floats | optional | Coordinates of the location expressed as [longitude, latitude] using the WGS84 datum |
+| description | string | required | Description of services provided at the location |
+| emails | array of strings | optional | General Email addresses for location. Emails that belong to contacts should go in the Contact object. |
+| faxes | array of objects | optional | Fax numbers for the location. See Faxes section for object fields. |
 | hours | string | optional | Hours of operation for the location |
-| kind | string | optional | The type the location |
+| kind | string | optional | The type of location. See Kind section for details. |
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address | object | optional | Mailing address of location |
 | name | string | required | Name of the location |
@@ -61,7 +61,7 @@ One of the following strings:
 | state | string | required | 2-letter US state abbreviation |
 | zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
 
-###Contact
+###Contacts
 | Name | Type | Required | Detail |
 |:-----|:-----|:---------|:-------|
 | name | string | required | The Contact's full name |
@@ -69,6 +69,30 @@ One of the following strings:
 | email | string | optional | The Contact's email address |
 | fax | string | optional | The Contact's 10-digit US fax number. Formatting is lenient. |
 | phone | string | optional | The Contact's 10-digit US phone number. Formatting is lenient. |
+| extension | string | optional | The Contact's phone number extension. For example: "x1234" |
+
+###Faxes
+| Name | Type | Required | Detail |
+|:-----|:-----|:---------|:-------|
+| number | string | required | The Location's 10-digit US fax number. Formatting is lenient. |
+| department | string | optional | The Location's department this fax number reaches. |
+
+###Kind
+| String |
+|:-------|
+| arts |
+| clinics |
+| education |
+| entertainment |
+| farmers_markets |
+| government |
+| human_services |
+| libraries |
+| museums |
+| other |
+| parks |
+| sports |
+| test |
 
 ## Services
 
