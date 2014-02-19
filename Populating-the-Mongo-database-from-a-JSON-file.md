@@ -18,15 +18,15 @@ Here are all the fields that are currently supported:
 
 | Name | Type | Required | Details |
 |:-----|:-----|:---------|:-------|
-| accessibility | array of strings | optional | Accessibility options available at the location. See Accessibility section for accepted values. |
-| address | object | required | Physical address of location. See Address section for object fields. |
-| contacts | array of objects | optional | Points of contact at the location. See Contacts section for object fields. |
+| accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
+| address | object | required | Physical address of location. See [Address](#wiki-address) section for object fields. |
+| contacts | array of objects | optional | Points of contact at the location. See [Contacts](#wiki-contacts) section for object fields. |
 | coordinates | array of floats | optional | Coordinates of the location expressed as [longitude, latitude] using the WGS84 datum |
 | description | string | required | Description of services provided at the location |
 | emails | array of strings | optional | General Email addresses for location. Emails that belong to contacts should go in the Contact object. |
-| faxes | array of objects | optional | Fax numbers for the location. See Faxes section for object fields. |
+| faxes | array of objects | optional | Fax numbers for the location. See [Faxes](#wiki-faxes) section for object fields. |
 | hours | string | optional | Hours of operation for the location |
-| kind | string | optional | The type of location. See Kind section for details. |
+| kind | string | optional | The type of location. See [Kind](#wiki-kind) section for details. |
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address | object | optional | Mailing address of location |
 | name | string | required | Name of the location |
