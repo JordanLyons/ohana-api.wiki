@@ -8,15 +8,15 @@ Here are all the fields that are currently supported:
 
 ## Organization
 
-| Name | Type | Required | Detail |
+| Name | Type | Required | Details |
 |:-----|:-----|:---------|:-------|
 | name | string | required | Name of the organization |
-| urls | array | optional | The organization's website URLs |
+| urls | array of strings | optional | The organization's website URLs. Must include "http://" or "https://" |
 
 
 ## Location
 
-| Name | Type | Required | Detail |
+| Name | Type | Required | Details |
 |:-----|:-----|:---------|:-------|
 | accessibility | array | optional | Accessibility options available at the location. See Accessibility section for accepted values |
 | address | object | required | Physical address of location |
