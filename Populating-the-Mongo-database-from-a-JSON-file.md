@@ -4,6 +4,52 @@ The import script expects the .json file to contain one JSON object per line, wi
 
 Below is an example Organization hash. Note that the Locations and Services arrays need to be called `locs` and `servs`, respectively. Otherwise, the script will break.
 
+Here are all the fields that are currently supported:
+
+## Organization
+
+| Name | Type | Required | Detail |
+|:-----|:-----|:---------|:-------|
+| name | string | required | Name of the organization |
+| urls | array | optional | The organization's website URLs |
+
+
+## Location
+
+| Name | Type | Required | Detail |
+|:-----|:-----|:---------|:-------|
+| accessibility | array | optional | Accessibility options available at the location. See Accessibility section for accepted values |
+| address | object | required | Physical address of location |
+| contacts | array of objects | optional | Points of contact at the location |
+| coordinates | array | optional | Coordinates of the location expressed as [longitude, latitude] using the WGS84 datum |
+| description | string | required | Description of services provided at the location  |
+| emails | array | optional | General Email address for location. Emails that belong to contacts should go in the contacts object |
+| faxes | array | optional | Fax numbers for the location |
+| hours | string | optional | Hours of operation for the location |
+| kind | string | optional | The type the location |
+| languages | array of strings | optional | Languages spoken at the location |
+| mail_address | object | optional | Mailing address of location |
+| name | string | required | Name of the location |
+| phones | array | optional | Phone number for the location |
+| short_desc | string | required | Succinct description of services provided at the location | 
+| transportation | string | optional | Public transportation alternatives near the location |
+| urls | array | optional | The location's website URLs |
+
+## Services
+
+| Name | Type | Required | Detail |
+|:-----|:-----|:---------|:-------|
+| organization_id | string | required | An ID that uniquely identifies an organization |
+| location_id | string | required | An ID that uniquely identifies a location |
+| service_id | string | required | An ID that uniquely identifies a service |
+| how_to_apply | string | required | Description of how to apply to receive the service |
+| eligibility | string | required | Requirements to receive the service |
+| fees | string | required | Fees charged to receive the service |
+| audience | string | optional | Clients that require the service |
+| wait | string | optional | Wait times associated with the service |
+| service_areas | array | optional | Areas served |
+| funding_sources | array | optional | Source of funds used to support the service |
+
 ```json
 {
   "name": "Peninsula Family Service",
