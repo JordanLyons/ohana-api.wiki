@@ -1,6 +1,6 @@
 Currently, the DB is populated by importing the data from a JSON file via a [rake task](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake).
 
-The import script expects the .json file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location.
+The import script expects the .json file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. Take a look at [sample_data.json](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.json) for a working example.
 
 Below is an example Organization hash. Note that the Location and Services arrays need to be called `locs` and `servs`, respectively. Otherwise, the script will break.
 
