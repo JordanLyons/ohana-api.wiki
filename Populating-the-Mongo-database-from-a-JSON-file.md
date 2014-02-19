@@ -51,6 +51,14 @@ One of the following strings:
 | "wheelchair" | Wheelchairs available |
 | "wheelchair_van" | Wheelchair-accessible van available |
 
+###Address
+| Name | Type | Required | Detail |
+|:-----|:-----|:---------|:-------|
+| street | string | required | The Street Address |
+| city | string | required | The City name |
+| state | string | required | 2-letter US state abbreviation |
+| zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
+
 ## Services
 
 | Name | Type | Required | Detail |
