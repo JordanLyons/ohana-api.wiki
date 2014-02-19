@@ -1,8 +1,4 @@
-# OS X - alternative configurations
-
-## Using MacPorts for package installation
-
-### Installing MongoDB
+### Installing MongoDB with MacPorts on OS X
 
 1. **Install mongodb** with `sudo port install mongodb`
 2. **Make a data directory** with `sudo mkdir -p /opt/local/var/db/mongodb_data`
@@ -50,8 +46,3 @@
 
 6. **Start MongoDB** by typing `mongostart` at the Terminal and hitting return (to stop, type `mongostop` and hit return).
 7. **Test that MongoDB** is running by visiting `http://localhost:28017/` in a web browser. You should see a dashboard summarizing the running instance.
-
-## Installing Redis
-
-1. **Install redis** with `sudo port install redis`
-2. **Run redis server** with `redis-server`
