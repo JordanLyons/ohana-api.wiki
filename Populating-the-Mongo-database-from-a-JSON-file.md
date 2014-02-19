@@ -35,6 +35,22 @@ Here are all the fields that are currently supported:
 | transportation | string | optional | Public transportation alternatives near the location |
 | urls | array | optional | The location's website URLs |
 
+###Accessibility
+One of the following strings:
+
+| String | Description |
+|:-------|:------------|
+| "cd" | Information on CD |
+| "deaf_interpreter" | Interpreter for the deaf |
+| "disabled_parking" | Disabled Parking |
+| "elevator" | Elevator |
+| "ramp" | Ramp |
+| "restroom" | Disabled Restroom |
+| "tape_braille" | Information on tape or in Braille |
+| "tty" | TTY option available |
+| "wheelchair" | Wheelchairs available |
+| "wheelchair_van" | Wheelchair-accessible van available |
+
 ## Services
 
 | Name | Type | Required | Detail |
