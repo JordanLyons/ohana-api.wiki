@@ -1,5 +1,3 @@
-### Installing MongoDB with MacPorts on OS X
-
 1. **Install mongodb** with `sudo port install mongodb`
 2. **Make a data directory** with `sudo mkdir -p /opt/local/var/db/mongodb_data`
 3. **Make a logs directory** with `sudo mkdir -p /opt/local/var/log/mongodb/`
