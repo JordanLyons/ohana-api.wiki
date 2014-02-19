@@ -31,7 +31,7 @@ Here are all the fields that are currently supported:
 | mail_address | object | optional | Mailing address of location |
 | name | string | required | Name of the location |
 | phones | array | optional | Phone number for the location |
-| short_desc | string | required | Succinct description of services provided at the location | 
+| short_desc | string | required | Succinct description of services provided at the location. 200 characters maximum. | 
 | transportation | string | optional | Public transportation alternatives near the location |
 | urls | array | optional | The location's website URLs |
 
