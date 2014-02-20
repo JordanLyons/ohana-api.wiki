@@ -30,10 +30,10 @@ Here are all the fields that are currently supported:
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for object fields. |
 | name | string | required | Name of the location |
-| phones | array | optional | Phone number for the location |
+| phones | array | optional | Phone numbers for the location |
 | short_desc | string | required | Succinct description of services provided at the location. 200 characters maximum. | 
-| transportation | string | optional | Public transportation alternatives near the location |
-| urls | array | optional | The location's website URLs |
+| transportation | string | optional | Public transportation options near the location |
+| urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
 
 Note that a location must have at least one type of address, whether the `address` or `mail_address` object.
 
