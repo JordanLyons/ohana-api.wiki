@@ -4,7 +4,7 @@ The import script expects the .json file to contain one JSON object per line, wi
 
 At the end of this page is an example Organization hash taken from sample_data.json. Note that the Locations and Services arrays need to be called `locs` and `servs`, respectively. Otherwise, the rake task will break.
 
-Here are all the fields that are currently supported:
+Below are all the fields that are currently supported, based on the San Mateo County data that we originally developed this project around. If you have necessary fields in your City's or County's data in addition to the ones below, you can define them in the appropriate model in your own instance of this repo. The 3 main models are [Organization](https://github.com/codeforamerica/ohana-api/blob/master/app/models/organization.rb), [Location](https://github.com/codeforamerica/ohana-api/blob/master/app/models/location.rb), and [Service](https://github.com/codeforamerica/ohana-api/blob/master/app/models/service.rb).
 
 ## Organization
 
