@@ -137,13 +137,12 @@ Ohana API only accepts the categories defined by Open Eligibility.
 
 The easiest way to assign categories to a service is to use the [Ohana API Admin](https://github.com/codeforamerica/ohana-api-admin/) interface, after you've imported your data.
 
-The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) model acts like a [nested set](https://github.com/glebtv/mongoid_nested_set) and consists of the following fields:
+The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) model acts like a [nested set](https://github.com/glebtv/mongoid_nested_set) and consists of the following fields (in addition to the ones automatically created by the nested set gem):
+
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| depth | integer | required | Indicates the level in the nested set. 0 means it's a top-level category |
 | oe_id | string | required | The ID from the Open Eligibility XML |
 | name | string | required | The Open Eligibility Category Name |
-| parent_id | string | optional | The DB id of the parent category, unless it's a top-level category, which doesn't have any parents |
 
 ###Service Areas
 Currently, the list of [accepted service areas](https://github.com/codeforamerica/ohana-api/blob/master/app/models/service.rb#L62-100) is hardcoded in the Service model. If your data includes service areas, you will need to update the Service model first with your valid areas before importing your data.
