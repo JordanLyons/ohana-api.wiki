@@ -8,7 +8,7 @@ Here are all the fields that are currently supported:
 
 ## Organization
 
-| Name | Type | Required | Details |
+| Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
 | name | string | required | Name of the organization |
 | urls | array of strings | optional | The organization's website URLs. Must include "http://" or "https://" |
@@ -16,7 +16,7 @@ Here are all the fields that are currently supported:
 
 ## Location
 
-| Name | Type | Required | Details |
+| Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
 | accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
 | address | object | required | Physical address of location. See [Address](#wiki-address) section for object fields. |
@@ -54,7 +54,7 @@ One of the following strings:
 | "wheelchair_van" | Wheelchair-accessible van available |
 
 ###Address
-| Name | Type | Required | Detail |
+| Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | street | string | required | The Street Address |
 | city | string | required | The City name |
@@ -62,7 +62,7 @@ One of the following strings:
 | zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
 
 ###Contacts
-| Name | Type | Required | Detail |
+| Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | name | string | required | The Contact's full name |
 | title | string | required | The Contact's title |
@@ -72,7 +72,7 @@ One of the following strings:
 | extension | string | optional | The Contact's phone number extension. For example: "x1234" |
 
 ###Faxes
-| Name | Type | Required | Detail |
+| Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | number | string | required | The Location's 10-digit US fax number. Formatting is lenient. |
 | department | string | optional | The Location's department this fax number reaches. |
@@ -95,7 +95,7 @@ One of the following strings:
 | test |
 
 ###Mail Address
-| Name | Type | Required | Detail |
+| Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | attention | string | optional | Name of person or organization receiving mail |
 | street | string | required | The Street Address |
@@ -105,7 +105,7 @@ One of the following strings:
 
 ## Services
 
-| Name | Type | Required | Detail |
+| Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | organization_id | string | required | An ID that uniquely identifies an organization |
 | location_id | string | required | An ID that uniquely identifies a location |
