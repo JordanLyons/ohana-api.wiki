@@ -117,16 +117,20 @@ Only one per location
 
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| organization_id | string | required | An ID that uniquely identifies an organization |
-| location_id | string | required | An ID that uniquely identifies a location |
-| service_id | string | required | An ID that uniquely identifies a service |
-| how_to_apply | string | required | Description of how to apply to receive the service |
-| eligibility | string | required | Requirements to receive the service |
-| fees | string | required | Fees charged to receive the service |
-| audience | string | optional | Clients that require the service |
+| audience | string | optional | Group of people served |
+| description | string | optional | Description of the service provided |
+| eligibility | string | optional | Requirements to receive the service |
+| fees | string | optional | Fees charged to receive the service |
+| funding_sources | array of strings | optional | Source of funds used to support the service |
+| keywords | array of strings | optional | keywords that define this service for search purposes |
+| how_to_apply | string | optional | Description of how to apply to receive the service |
+| name | string | optional | Name of the service |
+| service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
+| short_desc | array | optional | Succinct description of the service provided. 200 characters maximum. | 
+| urls | array | optional | Source of funds used to support the service |
 | wait | string | optional | Wait times associated with the service |
-| service_areas | array | optional | Areas served |
-| funding_sources | array | optional | Source of funds used to support the service |
+
+Example JSON object that represents one organization, along with all of its locations, and all the services for each location:
 
 ```json
 {
@@ -159,9 +163,6 @@ Only one per location
         "state": "CA",
         "zip": "94063"
       },
-      "ask_for": [
-        "Christina Gonzalez"
-      ],
       "hours": "Monday-Friday, 9-5",
       "transportation": "SAMTRANS stops in front.",
       "accessibility": [
@@ -250,9 +251,6 @@ Only one per location
         "state": "CA",
         "zip": "94401"
       },
-      "ask_for": [
-        "Brenda Brown"
-      ],
       "hours": "Monday-Friday, 9-5",
       "transportation": "SAMTRANS stops within 1 block, CALTRAIN stops within 6 blocks.",
       "accessibility": [
@@ -332,9 +330,6 @@ Only one per location
         "state": "CA",
         "zip": "94403"
       },
-      "ask_for": [
-        "Howard Lader at 403-4300 ext. 4322 will take referrals"
-      ],
       "hours": "Any time that is convenient for the client and peer counselor",
       "transportation": "Service is provided in person's home or at a mutually agreed upon location.",
       "accessibility": [],
@@ -403,9 +398,6 @@ Only one per location
         "state": "CA",
         "zip": "94401"
       },
-      "ask_for": [
-        "Intake"
-      ],
       "hours": "Monday, 10-6; Tuesday-Friday, 10-8; Saturday, Sunday, 9:30-5:30",
       "transportation": "SAMTRANS stops within 1 block, CALTRAIN stops within 4 blocks.",
       "accessibility": [
@@ -484,9 +476,6 @@ Only one per location
         "state": "CA",
         "zip": "94401"
       },
-      "ask_for": [
-        "Loan Coordinator"
-      ],
       "hours": null,
       "transportation": "SAMTRANS stops within 1 block. CALTRAIN stops within 6 blocks.",
       "accessibility": [
