@@ -30,7 +30,7 @@ Below are all the fields that are currently supported, based on the San Mateo Co
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for object fields. |
 | name | string | required | Name of the location |
-| phones | array | optional | Phone numbers for the location |
+| phones | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for object fields. |
 | short_desc | string | required | Succinct description of services provided at the location. 200 characters maximum. | 
 | transportation | string | optional | Public transportation options near the location |
 | urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
@@ -104,6 +104,14 @@ Only one per location
 | city | string | required | The City name |
 | state | string | required | 2-letter US state abbreviation |
 | zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
+
+###Phones
+| Name | Type | Requirement | Detail |
+|:-----|:-----|:---------|:-------|
+| number | string | required | The Location's 10-digit US phone number. Formatting is lenient. |
+| vanity_number | string | optional | The Location's 10-digit US phone number with vanity letters. For example: 703-555-HELP |
+| extension | string | optional | The Location's phone number extension. For example: "x1234" |
+| department | string | optional | The Location's department this phone number reaches. |
 
 ## Services
 
