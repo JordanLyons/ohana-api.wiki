@@ -130,6 +130,10 @@ Only one per location
 | urls | array of strings | optional | The service's website URLs. Must include "http://" or "https://"
 | wait | string | optional | Wait times associated with the service |
 
+###Service Areas
+Currently, the list of [accepted service areas](https://github.com/codeforamerica/ohana-api/blob/master/app/models/service.rb#L62-100) is hardcoded in the Service model. If your data includes service areas, you will need to update the Service model first with your valid areas before importing your data.
+
+## Example
 Example JSON object that represents one organization, along with all of its locations, and all the services for each location:
 
 ```json
