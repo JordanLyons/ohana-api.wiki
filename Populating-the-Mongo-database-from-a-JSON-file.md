@@ -38,7 +38,7 @@ Here are all the fields that are currently supported:
 Note that a location must have at least one type of address, whether the `address` or `mail_address` object.
 
 ###Accessibility
-One of the following strings:
+One or more of the following strings:
 
 | String | Description |
 |:-------|:------------|
@@ -78,6 +78,8 @@ One of the following strings:
 | department | string | optional | The Location's department this fax number reaches. |
 
 ###Kind
+Only one per location
+
 | String |
 |:-------|
 | arts |
