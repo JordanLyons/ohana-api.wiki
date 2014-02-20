@@ -126,8 +126,8 @@ Only one per location
 | how_to_apply | string | optional | Description of how to apply to receive the service |
 | name | string | optional | Name of the service |
 | service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
-| short_desc | array | optional | Succinct description of the service provided. 200 characters maximum. | 
-| urls | array | optional | The service's website URLs. Must include "http://" or "https://"
+| short_desc | string | optional | Succinct description of the service provided. 200 characters maximum. | 
+| urls | array of strings | optional | The service's website URLs. Must include "http://" or "https://"
 | wait | string | optional | Wait times associated with the service |
 
 Example JSON object that represents one organization, along with all of its locations, and all the services for each location:
