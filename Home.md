@@ -7,6 +7,7 @@ To install and run the API on your computer, follow the instructions in the [REA
 
 ###Deployment
 [[How to deploy the Ohana API to your Heroku account]]
+[Populating the database from a JSON file]]
 
 ###Troubleshooting
 Installation errors and their solutions will go here. 
