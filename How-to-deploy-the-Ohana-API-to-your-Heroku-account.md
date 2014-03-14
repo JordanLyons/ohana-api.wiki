@@ -19,6 +19,13 @@ $ script/setup_heroku your_app_name
 ```
 This [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku) should take between 4 and 5 minutes to complete. When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
 
+Note that the script uses the free plan of the "SearchBox ElasticSearch" add-on, which might raise an error if the size of your Elasticsearch index is too big. The error in the Heroku logs might look something like this:
+```
+[ERROR] 400 > {"status":"error", "message":"You have reached your maximum storage size, 
+upgrade your plan for more storage"}, retrying (1)...
+```
+The solution for now is to upgrade to a paid plan, but keep in mind that we are working on replacing MongoDB and Elasticsearch with Postgres. This migration should hopefully be done by mid-April 2014.
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
@@ -184,6 +191,13 @@ To use [Bonsai](https://addons.heroku.com/bonsai), run this command:
 $ heroku addons:add bonsai
 ```
 In production, we are using [Found Elasticsearch](https://addons.heroku.com/foundelasticsearch). Out of the three options, it is the one that has performed the best for us, but it starts at $50/month.
+
+Note that the free Elasticsearch plans will only work for relatively small datasets. Once you go over a certain size, you will need to upgrade to a paid plan. Otherwise, you will get an error like this one on Heroku:
+
+```
+[ERROR] 400 > {"status":"error", "message":"You have reached your maximum storage size, 
+upgrade your plan for more storage"}, retrying (1)...
+```
 
 Once you've installed one of the Elasticsearch add-ons, take a look at all the variables that are currently set by running this command:
 ```
