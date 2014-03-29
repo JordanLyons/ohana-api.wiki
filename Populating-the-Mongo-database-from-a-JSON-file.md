@@ -112,6 +112,7 @@ Only one per location
 | vanity_number | string | optional | The Location's 10-digit US phone number with vanity letters. For example: 703-555-HELP |
 | extension | string | optional | The Location's phone number extension. For example: "x1234" |
 | department | string | optional | The Location's department this phone number reaches. |
+| type | string | optional | Use this field to indicate TTY or other special type of phone number. |
 
 ## Services
 
