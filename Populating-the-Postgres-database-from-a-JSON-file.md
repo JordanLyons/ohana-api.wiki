@@ -42,7 +42,7 @@ Below are all the tables and fields/columns that are currently supported, based 
 | mail_address | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
 | phones | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
-| short_desc | string | required | Succinct description of services provided at the location. 200 characters maximum. | 
+| short_desc | string | required | Succinct description of services provided at the location. | 
 | transportation | string | optional | Public transportation options near the location |
 | urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
 
