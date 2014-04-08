@@ -30,6 +30,7 @@ Below are all the tables and fields/columns that are currently supported, based 
 |:-----|:-----|:---------|:-------|
 | accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
 | address | object | required | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
+| admin_emails | array of strings | optional | Email addresses for a person allowed to administer the location (via the Ohana API Admin interface for example). |
 | contacts | array of objects | optional | Points of contact at the location. See [Contacts](#wiki-contacts) section for the columns in that table. |
 | latitude | float | optional | Latitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
