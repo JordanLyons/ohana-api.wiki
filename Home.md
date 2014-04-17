@@ -5,9 +5,9 @@
 
 To install and run the API on your computer, follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
 
-[[Populating the Postgres database from a JSON file]] - Don't use yet!
+[[Populating the Postgres database from a JSON file]]
 
-[[Populating the Mongo database from a JSON file]]
+[[Populating the Mongo database from a JSON file]] - Deprecated!
 
 ###Deployment
 [[How to deploy the Ohana API to your Heroku account]]
