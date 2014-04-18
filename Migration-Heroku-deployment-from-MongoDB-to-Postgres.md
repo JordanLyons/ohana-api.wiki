@@ -1,6 +1,6 @@
 ## **This should not apply to most of you**
 
-As mentioned in the README, the Mongo version of the project wasn't yet ready to be deployed in a production environment, so hopefully you haven't done that. If you didn't, or if you haven't yet made any changes to the data in production, then stop reading this article and just follow the instructions in [[How to deploy the Ohana API to your Heroku account]], after pulling the latest code in all the Ohana repos.
+As mentioned in the README, the Mongo version of the project wasn't yet ready to be deployed in a production environment, so hopefully you haven't done that. If you didn't, or if you haven't yet made any changes to the data in production, then stop reading this article and just follow the instructions in [[How to deploy the Ohana API to your Heroku account]], after pulling the latest code in **all** the Ohana repos and reading the instructions in the README carefully.
 
 If you already made changes in production that would be too time-consuming to re-apply, then follow these steps for updating your production app:
 
