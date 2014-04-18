@@ -1,4 +1,4 @@
-## **Don't follow these instructions just yet. The Postgres code has not been merged into master yet.**
+## **This should not apply to most of you**
 
 As mentioned in the README, the Mongo version of the project wasn't yet ready to be deployed in a production environment, so hopefully you haven't done that. If you didn't, or if you haven't yet made any changes to the data in production, then stop reading this article and just follow the instructions in [[How to deploy the Ohana API to your Heroku account]], after pulling the latest code in all the Ohana repos.
 
