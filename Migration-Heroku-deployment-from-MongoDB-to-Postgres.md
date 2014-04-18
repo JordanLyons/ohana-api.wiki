@@ -4,6 +4,8 @@ As mentioned in the README, the Mongo version of the project wasn't yet ready to
 
 If you already made changes in production that would be too time-consuming to re-apply, then follow these steps for updating your production app:
 
+**WORK IN PROGRESS**
+
 1. Pull the latest code from the master branch of this repo, then create a **new** app on Heroku, and deploy.
 
 2. Backup your MongoDB data: instructions coming soon
