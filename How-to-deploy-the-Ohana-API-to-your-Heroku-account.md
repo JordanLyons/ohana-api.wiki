@@ -11,7 +11,7 @@ Create your app on Heroku:
 ```bash
 $ heroku apps:create your_app_name
 ```
-If you're deploying with your own dataset, put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+If you're deploying with your own dataset, follow the instructions in [Populating the Postgres database from a JSON file](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-a-JSON-file), then put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
 
 Now run this command:
 ```
