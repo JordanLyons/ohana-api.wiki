@@ -12,9 +12,6 @@ To install and run the API on your computer, follow the instructions in the [REA
 ###Troubleshooting
 Installation errors and their solutions will go here. 
 
-###References
-[[Projects in the I&R (Information & Retrieval) space|References]]
-
 ###No longer applicable, but preserved for historical reference
 [[Installing MongoDB with MacPorts on OS X]]
 
