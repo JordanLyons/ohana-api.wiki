@@ -1,5 +1,3 @@
-If you're just looking to deploy the app to try it out, you're in the right place.
-
 # Fast track
 If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
 
