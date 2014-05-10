@@ -1,6 +1,6 @@
 On Windows machines, using Vagrant to build a development environment avoids any Windows-specific problems that can appear during installation & building. 
 
-1. **Install Vagrant**, which can be [downloaded]((http://www.vagrantup.com/downloads.html) from the Vagrant site, which also provides [step-by-step installation instructions](http://docs.vagrantup.com/v2/getting-started/index.html). 
+1. **Install Vagrant**, which can be [downloaded](http://www.vagrantup.com/downloads.html) from the Vagrant site, which also provides [step-by-step installation instructions](http://docs.vagrantup.com/v2/getting-started/index.html). 
 
 2. **Build the VM** 
 
