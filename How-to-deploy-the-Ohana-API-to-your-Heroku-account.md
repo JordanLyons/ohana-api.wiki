@@ -1,17 +1,37 @@
 # Fast track
 If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
 
-Copy the app to your computer:
+## Copy the app to your computer:
 ```bash
 $ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
 ```
-Create your app on Heroku:
+## Create your app on Heroku:
 ```bash
 $ heroku apps:create your_app_name
 ```
-If you're deploying with your own dataset, follow the instructions in [Populating the Postgres database from a JSON file](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-a-JSON-file), then put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
 
-Now run this command:
+## Customize your app
+### Using your own data (as opposed to the small sample data that the API comes with)
+1. Follow the instructions in [Populating the Postgres database from a JSON file](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-a-JSON-file).
+
+2. Put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory.
+
+3. Replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+
+### Adjusting location search boundary
+Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and change the `bounds` to your city's coordinates. Read the instructions in settings.yml for more details.
+
+### Validating service areas
+If your data contains a `service_areas` field that identifies which particular areas of a city or county are eligible for the services provided by an organization, and if you want to make sure that the service areas are always spelled the same way, open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and update the `valid_service_areas` option. Read the instructions in settings.yml for more details.
+
+### Admin app settings
+If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), you will need to make two additional configuration changes:
+
+1. Set the `ADMIN_APP_TOKEN` environment variable on Heroku to the same value as the `OHANA_API_TOKEN` in the Admin app: `heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN`
+
+2. Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
+
+##  Deploy the app
 ```
 $ script/setup_heroku your_app_name
 ```
@@ -166,45 +186,32 @@ $ heroku config:set SECRET_TOKEN=your_other_random_string
 ![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
 
 ## Install the required add-ons
-Heroku add-ons provide a very convenient and easy way to use various development tools. [Mongolab](https://addons.heroku.com/mongolab) allows you to store the data in a MongoDB database. [Redis To Go](https://addons.heroku.com/redistogo) is a key-value store that the app uses to keep track of rate limits and for caching geocoding requests. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to developers when they sign up for an API account.
+Heroku add-ons provide a very convenient and easy way to use various development tools. [heroku-postgresql](https://addons.heroku.com/heroku-postgresql) allows you to store the data in a PostgreSQL database. [Redis To Go](https://addons.heroku.com/redistogo) is a key-value store that the app uses to keep track of rate limits and for caching geocoding requests. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to developers when they sign up for an API account.
 ```
-$ heroku addons:add mongolab
+$ heroku addons:add heroku-postgresql
 $ heroku addons:add redistogo
 $ heroku addons:add mandrill
 ```
-## Set the environment variable for the Elasticsearch add-on
-Heroku has several [search add-ons](https://addons.heroku.com/#search) you can choose from. Two of the Elasticsearch add-ons have free plans, which lets you test your deployment at no cost. To use [SearchBox](https://addons.heroku.com/searchbox), run this command:
-```
-$ heroku addons:add searchbox
-```
-To use [Bonsai](https://addons.heroku.com/bonsai), run this command:
-```
-$ heroku addons:add bonsai
-```
-In production, we are using [Found Elasticsearch](https://addons.heroku.com/foundelasticsearch). Out of the three options, it is the one that has performed the best for us, but it starts at $50/month.
-
-Note that the free Elasticsearch plans will only work for relatively small datasets. Once you go over a certain size, you will need to upgrade to a paid plan. Otherwise, you will get an error like this one on Heroku:
-
-```
-[ERROR] 400 > {"status":"error", "message":"You have reached your maximum storage size, 
-upgrade your plan for more storage"}, retrying (1)...
-```
-
-Once you've installed one of the Elasticsearch add-ons, take a look at all the variables that are currently set by running this command:
-```
-$ heroku config
-```
-If you installed SearchBox, look for `SEARCHBOX_URL`. For Bonsai, look for `BONSAI_URL`, and for Found, look for `FOUNDELASTICSEARCH_URL`. Now copy the value next to the variable and paste it in this command:
-```
-$ heroku config:set ELASTICSEARCH_URL=the_value_of_your_elasticsearch_addon
-```
-Heroku also provides a way to get the value of any variable directly, like so:
-```
-$ heroku config:get SEARCHBOX_URL
-```
 
 ## Using your own dataset
-To deploy with your own dataset, put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory, then replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+1. Follow the instructions in [Populating the Postgres database from a JSON file](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-a-JSON-file).
+
+2. Put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory.
+
+3. Replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+
+## Adjusting location search boundary
+Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and change the `bounds` to your city's coordinates. Read the instructions in settings.yml for more details.
+
+## Validating service areas
+If your data contains a `service_areas` field that identifies which particular areas of a city or county are eligible for the services provided by an organization, and if you want to make sure that the service areas are always spelled the same way, open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and update the `valid_service_areas` option. Read the instructions in settings.yml for more details.
+
+## Admin app settings
+If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), you will need to make two additional configuration changes:
+
+1. Set the `ADMIN_APP_TOKEN` environment variable on Heroku to the same value as the `OHANA_API_TOKEN` in the Admin app: `heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN`
+
+2. Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
 
 ## Push the code to Heroku
 You are now finally ready to push to Heroku:
