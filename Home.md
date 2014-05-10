@@ -6,6 +6,8 @@ To install and run the API on your computer, follow the instructions in the [REA
 
 [[Installing Redis with MacPorts on OS X]]
 
+[[Installing and running the API on Windows using Vagrant]]
+
 ###Deployment
 [[How to deploy the Ohana API to your Heroku account]]
 
