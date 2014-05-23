@@ -38,7 +38,6 @@ Below are all the tables and fields/columns that are currently supported, based 
 | emails | array of strings | optional | General Email addresses for location. Emails that belong to contacts should go in the Contact object. |
 | faxes_attributes | array of objects | optional | Fax numbers for the location. See [Faxes](#wiki-faxes) section for the columns in that table. |
 | hours | string | optional | Hours of operation for the location |
-| kind | string | optional | The type of location. See [Kind](#wiki-kind) section for details. |
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
