@@ -49,7 +49,7 @@ Below are all the tables and fields/columns that are currently supported, based 
 
 Note that a location must have at least one type of address, whether the `address` or `mail_address` object.
 
-###Accessibility
+### Accessibility
 One or more of the following strings:
 
 | String | Description |
@@ -65,7 +65,7 @@ One or more of the following strings:
 | "wheelchair" | Wheelchairs available |
 | "wheelchair_van" | Wheelchair-accessible van available |
 
-###Address
+### Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | street | string | required | The Street Address |
@@ -73,7 +73,7 @@ One or more of the following strings:
 | state | string | required | 2-letter US state abbreviation |
 | zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
 
-###Contacts
+### Contacts
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | name | string | required | The Contact's full name |
@@ -83,13 +83,13 @@ One or more of the following strings:
 | phone | string | optional | The Contact's 10-digit US phone number. Formatting is lenient. |
 | extension | string | optional | The Contact's phone number extension. For example: "x1234" |
 
-###Faxes
+### Faxes
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| number | string | required | The Location's 10-digit US fax number. Formatting is lenient. |
+| number | string | required | The Location's 10-digit US fax number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
 | department | string | optional | The Location's department this fax number reaches. |
 
-###Kind
+### Kind
 Only one per location
 
 | String |
@@ -108,7 +108,7 @@ Only one per location
 | sports |
 | test |
 
-###Mail Address
+### Mail Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | attention | string | optional | Name of person or organization receiving mail |
@@ -117,14 +117,28 @@ Only one per location
 | state | string | required | 2-letter US state abbreviation |
 | zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
 
-###Phones
+### Phones
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| number | string | required | The Location's 10-digit US phone number. Formatting is lenient. |
+| number | string | required | The Location's 10-digit US phone number. See examples of accepted formats below. |
 | vanity_number | string | optional | The Location's 10-digit US phone number with vanity letters. For example: 703-555-HELP |
 | extension | string | optional | The Location's phone number extension. For example: "x1234" |
 | department | string | optional | The Location's department this phone number reaches. |
 | number_type | string | optional | Use this field to indicate TTY or other special type of phone number. |
+
+#### Accepted formats for US phone numbers:
+
+123.456.7890
+
+123-456-7890
+
+(123) 456-7890
+
+(123)456-7890
+
+1234567890
+
+123 456-7890
 
 ## Services
 
@@ -144,7 +158,7 @@ Only one per location
 | urls | array of strings | optional | The service's website URLs. Must include "http://" or "https://"
 | wait | string | optional | Wait times associated with the service |
 
-###Categories
+### Categories
 By default, this app uses the [Open Eligibility](http://openeligibility.org) taxonomy to assign [Categories](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) to Services.
 
 The easiest way to assign categories to a service is to use the [Ohana API Admin](https://github.com/codeforamerica/ohana-api-admin/) interface, after you've imported your data.
@@ -156,8 +170,8 @@ The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/model
 | oe_id | string | required | The ID from the Open Eligibility XML |
 | name | string | required | The Open Eligibility Category Name |
 
-###Service Areas
-Currently, the list of [accepted service areas](https://github.com/codeforamerica/ohana-api/blob/master/app/models/service.rb#L62-100) is hardcoded in the Service model. If your data includes service areas, you will need to update the Service model first with your valid areas before importing your data.
+### Service Areas
+If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L48-58) before you populate the DB.
 
 ## Example
 Example JSON object that represents one organization, along with all of its locations, and all the services for each location:
