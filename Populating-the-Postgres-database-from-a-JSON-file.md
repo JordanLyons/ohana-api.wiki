@@ -78,8 +78,8 @@ One or more of the following strings:
 | name | string | required | The Contact's full name |
 | title | string | required | The Contact's title |
 | email | string | optional | The Contact's email address |
-| fax | string | optional | The Contact's 10-digit US fax number. Formatting is lenient. |
-| phone | string | optional | The Contact's 10-digit US phone number. Formatting is lenient. |
+| fax | string | optional | The Contact's 10-digit US fax number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
+| phone | string | optional | The Contact's 10-digit US phone number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
 | extension | string | optional | The Contact's phone number extension. For example: "x1234" |
 
 ### Faxes
