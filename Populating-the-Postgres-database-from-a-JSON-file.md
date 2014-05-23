@@ -89,25 +89,6 @@ One or more of the following strings:
 | number | string | required | The Location's 10-digit US fax number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
 | department | string | optional | The Location's department this fax number reaches. |
 
-### Kind
-Only one per location
-
-| String |
-|:-------|
-| arts |
-| clinics |
-| education |
-| entertainment |
-| farmers_markets |
-| government |
-| human_services |
-| libraries |
-| museums |
-| other |
-| parks |
-| sports |
-| test |
-
 ### Mail Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
