@@ -29,25 +29,25 @@ Below are all the tables and fields/columns that are currently supported, based 
 | Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
 | accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
-| address | object | required | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
+| address_attributes | object | required | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
 | admin_emails | array of strings | optional | Email address for a person allowed to administer the location (via the Ohana API Admin interface for example). |
-| contacts | array of objects | optional | Points of contact at the location. See [Contacts](#wiki-contacts) section for the columns in that table. |
+| contacts_attributes | array of objects | optional | Points of contact at the location. See [Contacts](#wiki-contacts) section for the columns in that table. |
 | latitude | float | optional | Latitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | description | string | required | Description of services provided at the location |
 | emails | array of strings | optional | General Email addresses for location. Emails that belong to contacts should go in the Contact object. |
-| faxes | array of objects | optional | Fax numbers for the location. See [Faxes](#wiki-faxes) section for the columns in that table. |
+| faxes_attributes | array of objects | optional | Fax numbers for the location. See [Faxes](#wiki-faxes) section for the columns in that table. |
 | hours | string | optional | Hours of operation for the location |
 | kind | string | optional | The type of location. See [Kind](#wiki-kind) section for details. |
 | languages | array of strings | optional | Languages spoken at the location |
-| mail_address | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
+| mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
-| phones | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
+| phones_attributes | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
 | short_desc | string | required | Succinct description of services provided at the location. | 
 | transportation | string | optional | Public transportation options near the location |
 | urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
 
-Note that a location must have at least one type of address, whether the `address` or `mail_address` object.
+Note that a location must have at least one type of address, whether the `address_attributes` or `mail_address_attributes` object.
 
 ### Accessibility
 One or more of the following strings:
