@@ -19,3 +19,6 @@ _This will install PostgreSQL 9.3.4, check the [list of ports](https://www.macpo
  ```
  - Now, reload the terminal window with `. ~/.profile`.
  - Finally, start the server with `postgres_start` or stop it with `postgres_stop` or restart it with `postgres_restart`.
+
+5. **Create superuser**
+ - Create a new database user that matches your OS X username: `/opt/local/lib/postgresql93/bin/createuser --superuser <my username> -U postgres`
