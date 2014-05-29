@@ -31,11 +31,57 @@ If you are also deploying the [Admin app](https://github.com/codeforamerica/ohan
 
 2. Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
 
+### Geocoding configuration
+By default, the app uses the [geocoder](https://github.com/alexreisner/geocoder) gem for geocoding, and uses Google's service for lookups. If you'd like to use a different lookup service supported by the geocoder gem, set it on line 2 of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb#L2).
+
+If you'd like to cache geocoding requests to improve your app's performance, read the [Caching](https://github.com/alexreisner/geocoder#caching) section of the geocoder gem's README. Here's how you would set it up with [Redis](http://redis.io/):
+
+* Add `gem 'redis'` to the [Gemfile](https://github.com/codeforamerica/ohana-api/blob/master/Gemfile)
+* Run `bundle install` from the command line
+* Replace the contents of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb) with this:
+```ruby
+require 'redis'
+
+REDIS = Redis.connect(url: ENV['REDISTOGO_URL'])
+
+Geocoder.configure(
+  lookup: :google,
+  cache: REDIS,
+  always_raise: [
+    Geocoder::OverQueryLimitError,
+    Geocoder::RequestDenied,
+    Geocoder::InvalidRequest,
+    Geocoder::InvalidApiKey
+  ]
+)
+```
+* Install the [Redis To Go](https://addons.heroku.com/redistogo) add-on on Heroku: `heroku addons:add redistogo`
+
+If you want to test that the Redis cache is properly working in development:
+
+1. Install Redis on your machine (or use our [Virtual Machine](https://github.com/codeforamerica/ohana-api-dev-box))
+
+2. Add the entry below to your config/application.yml, then stop and restart the server.
+
+```yaml
+REDISTOGO_URL: redis://127.0.0.1:6379/0
+```
+
+To test that the cache is being populated, make a few location-based searches, such as [http://localhost:8080/api/search?location=94403](http://localhost:8080/api/search?location=94403), then go to the Rails console and check the contents of the Redis store:
+```
+$ rails c
+> REDIS.keys
+```
+You should get an array of geocoder entries that look like this:
+```
+["geocoder:http://maps.googleapis.com/maps/api/geocode/json?address=94403&language=en&sensor=false"]
+```
+
 ##  Deploy the app
 ```
 $ script/setup_heroku your_app_name
 ```
-This [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku) should take between 4 and 5 minutes to complete. When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
+This [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku), which you should read first so you know what it will install, should take between 4 and 5 minutes to complete. When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
@@ -186,10 +232,9 @@ $ heroku config:set SECRET_TOKEN=your_other_random_string
 ![random string generator](https://www.evernote.com/shard/s4/sh/91fb76cd-3eed-4bf0-a40e-fa1d13cd3bb8/b37aba6edfc5990850308bad0df1a739/deep/0/Random-String-Generator---The-Lost-Site.png)
 
 ## Install the required add-ons
-Heroku add-ons provide a very convenient and easy way to use various development tools. [heroku-postgresql](https://addons.heroku.com/heroku-postgresql) allows you to store the data in a PostgreSQL database. [Redis To Go](https://addons.heroku.com/redistogo) is a key-value store that the app uses to keep track of rate limits and for caching geocoding requests. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to developers when they sign up for an API account.
+Heroku add-ons provide a very convenient and easy way to use various development tools. [heroku-postgresql](https://addons.heroku.com/heroku-postgresql) allows you to store the data in a PostgreSQL database. [Mandrill by MailChimp](https://addons.heroku.com/mandrill) is used to send emails to developers when they sign up for an API account.
 ```
 $ heroku addons:add heroku-postgresql
-$ heroku addons:add redistogo
 $ heroku addons:add mandrill
 ```
 
