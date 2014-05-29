@@ -59,7 +59,7 @@ Geocoder.configure(
 
 If you want to test that the Redis cache is properly working in development:
 
-1. Install Redis on your machine (or use our [Virtual Machine](https://github.com/codeforamerica/ohana-api-dev-box))
+1. [Install Redis](https://github.com/codeforamerica/ohana-api/wiki/Installing-Redis) on your machine (or use our [Virtual Machine](https://github.com/codeforamerica/ohana-api-dev-box))
 
 2. Add the entry below to your config/application.yml, then stop and restart the server.
 
