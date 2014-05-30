@@ -312,7 +312,7 @@ If all went well, you should see a web page like this:
 ![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png)
 
 ### Verify that you can see your data
-Go to `/api/locations` on your site
+Go to `/api/locations` on your site.
 
 Verify that search works by going to `/api/search?keyword=food` (assuming your data contains the word 'food').
 
