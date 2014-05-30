@@ -75,7 +75,7 @@ $ heroku config -a your_app_name
 ```
 In the output of that command, look for a key that starts with `HEROKU_POSTGRESQL`. It will be followed by `_SOMECOLOR_URL`. For example, `HEROKU_POSTGRESQL_TEAL_URL`.
 
-Copy and paste that full key name in the following command:
+In the command below, replace `HEROKU_POSTGRESQL_TEAL_URL` with your own key name, and `your_app_name` with your own Heroku app name, then run the command.
 ```
 $ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/codeforamerica/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
 ```
@@ -305,5 +305,9 @@ $ heroku open
 ```
 If all went well, you should see a web page like this:
 ![Ohana API Developer Portal](https://www.evernote.com/shard/s4/sh/65e6f7d5-f79c-4e8e-99f7-b70ff179c6ab/1b58b1ec806934812bdc501bd665f1ec/deep/0/Ohana-API.png)
+
+### Verify that you can see your data
+Go to `/api/locations` on your site
+Verify that search works by going to `/api/search?keyword=food` (assuming your data contains the word 'food').
 
 Congrats!
