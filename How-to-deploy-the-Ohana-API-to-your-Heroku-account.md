@@ -86,6 +86,9 @@ $ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/<your 
 ```
 When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app) and [verify that your data is available](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#verify-that-you-can-see-your-data).
 
+### Note on DB size limit for free Heroku plans
+Heroku's free Postgres plans are limited to 10,000 total rows. This means the sum of all rows across all tables. If your dataset exceeds this limit, you'll get a warning email from Heroku. After 7 days, you'll no longer be able to add new entries to the database, but you'll still be able to read and update it. If you plan on hosting your data on a production site, it's probably a good idea to upgrade to at least the Standard Tier. Read more about the [available plans](https://devcenter.heroku.com/articles/heroku-postgres-plans).
+
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
 
