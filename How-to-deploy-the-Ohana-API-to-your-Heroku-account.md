@@ -67,7 +67,19 @@ $ heroku apps:create your_app_name
 ```
 $ script/setup_heroku your_app_name
 ```
-This [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku), which you should read first so you know what it will install, should take between 4 and 5 minutes to complete. When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
+It's always a good idea to read the [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku) so you know what it will install.
+
+## Populate the Heroku DB
+```
+$ heroku config -a your_app_name
+```
+In the output of that command, look for a key that starts with `HEROKU_POSTGRESQL`. It will be followed by `_SOMECOLOR_URL`. For example, `HEROKU_POSTGRESQL_TEAL_URL`.
+
+Copy and paste that full key name in the following command:
+```
+$ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/codeforamerica/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
+```
+When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
