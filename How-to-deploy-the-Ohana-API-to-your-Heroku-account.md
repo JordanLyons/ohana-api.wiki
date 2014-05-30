@@ -84,7 +84,7 @@ In the command below, replace `HEROKU_POSTGRESQL_TEAL_URL` with your own key nam
 ```bash
 $ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/<your GitHub username>/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
 ```
-When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
+When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app) and [verify that your data is available](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#verify-that-you-can-see-your-data).
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
@@ -313,6 +313,7 @@ If all went well, you should see a web page like this:
 
 ### Verify that you can see your data
 Go to `/api/locations` on your site
+
 Verify that search works by going to `/api/search?keyword=food` (assuming your data contains the word 'food').
 
 Congrats!
