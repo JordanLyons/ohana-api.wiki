@@ -1,14 +1,8 @@
 # Fast track
 If you've successfully deployed apps to Heroku on the computer you're using now, simply run these commands from the directory of your choice:
 
-## Copy the app to your computer:
-```bash
-$ git clone https://github.com/codeforamerica/ohana-api && cd ohana-api
-```
-## Create your app on Heroku:
-```bash
-$ heroku apps:create your_app_name
-```
+## Install the app on your computer
+Follow these [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md) instructions.
 
 ## Customize your app
 ### Using your own data (as opposed to the small sample data that the API comes with)
@@ -77,6 +71,10 @@ You should get an array of geocoder entries that look like this:
 ["geocoder:http://maps.googleapis.com/maps/api/geocode/json?address=94403&language=en&sensor=false"]
 ```
 
+## Create your app on Heroku
+```bash
+$ heroku apps:create your_app_name
+```
 ##  Deploy the app
 ```
 $ script/setup_heroku your_app_name
