@@ -5,18 +5,6 @@ If you've successfully deployed apps to Heroku on the computer you're using now,
 Follow these [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md) instructions.
 
 ## Customize your app
-### Using your own data (as opposed to the small sample data that the API comes with)
-1. Follow the instructions in [Populating the Postgres database from a JSON file](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-a-JSON-file).
-
-2. Put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory.
-
-3. Replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
-
-### Adjusting location search boundary
-Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and change the `bounds` to your city's coordinates. Read the instructions in settings.yml for more details.
-
-### Validating service areas
-If your data contains a `service_areas` field that identifies which particular areas of a city or county are eligible for the services provided by an organization, and if you want to make sure that the service areas are always spelled the same way, open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and update the `valid_service_areas` option. Read the instructions in settings.yml for more details.
 
 ### Admin app settings
 If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), you will need to make two additional configuration changes:
