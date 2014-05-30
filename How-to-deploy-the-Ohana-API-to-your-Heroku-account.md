@@ -59,6 +59,11 @@ You should get an array of geocoder entries that look like this:
 ["geocoder:http://maps.googleapis.com/maps/api/geocode/json?address=94403&language=en&sensor=false"]
 ```
 
+## Push your code to GitHub
+```
+$ git push origin master
+```
+
 ## Create your app on Heroku
 ```bash
 $ heroku apps:create your_app_name
@@ -75,9 +80,9 @@ $ heroku config -a your_app_name
 ```
 In the output of that command, look for a key that starts with `HEROKU_POSTGRESQL`. It will be followed by `_SOMECOLOR_URL`. For example, `HEROKU_POSTGRESQL_TEAL_URL`.
 
-In the command below, replace `HEROKU_POSTGRESQL_TEAL_URL` with your own key name, and `your_app_name` with your own Heroku app name, then run the command.
+In the command below, replace `HEROKU_POSTGRESQL_TEAL_URL` with your own key name, `<your GitHub username>` with your actual GitHub username, and `your_app_name` with your Heroku app name, then run the command.
 ```
-$ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/codeforamerica/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
+$ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/<your GitHub username>/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
 ```
 When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
 
