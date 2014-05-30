@@ -26,7 +26,7 @@ If you are also deploying the [Admin app](https://github.com/codeforamerica/ohan
 2. Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
 
 ### Geocoding configuration
-By default, the app uses the [geocoder](https://github.com/alexreisner/geocoder) gem for geocoding, and uses Google's service for lookups. If you'd like to use a different lookup service supported by the geocoder gem, set it on line 2 of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb#L2).
+By default, the app uses the [geocoder](https://github.com/alexreisner/geocoder) gem for geocoding, and uses Google's service for lookups. If you'd like to use a different [lookup service supported by the geocoder gem](https://github.com/alexreisner/geocoder#street-address-services), set it on line 2 of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb#L2).
 
 If you'd like to cache geocoding requests to improve your app's performance, read the [Caching](https://github.com/alexreisner/geocoder#caching) section of the geocoder gem's README. Here's how you would set it up with [Redis](http://redis.io/):
 
