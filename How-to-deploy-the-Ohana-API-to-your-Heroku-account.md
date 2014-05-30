@@ -50,7 +50,7 @@ REDISTOGO_URL: redis://127.0.0.1:6379/0
 ```
 
 To test that the cache is being populated, make a few location-based searches, such as [http://localhost:8080/api/search?location=94403](http://localhost:8080/api/search?location=94403), then go to the Rails console and check the contents of the Redis store:
-```
+```bash
 $ rails c
 > REDIS.keys
 ```
@@ -60,7 +60,7 @@ You should get an array of geocoder entries that look like this:
 ```
 
 ## Push your code to GitHub
-```
+```bash
 $ git push origin master
 ```
 
@@ -69,19 +69,19 @@ $ git push origin master
 $ heroku apps:create your_app_name
 ```
 ##  Deploy the app
-```
+```bash
 $ script/setup_heroku your_app_name
 ```
 It's always a good idea to read the [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku) so you know what it will install.
 
 ## Populate the Heroku DB
-```
+```bash
 $ heroku config -a your_app_name
 ```
 In the output of that command, look for a key that starts with `HEROKU_POSTGRESQL`. It will be followed by `_SOMECOLOR_URL`. For example, `HEROKU_POSTGRESQL_TEAL_URL`.
 
 In the command below, replace `HEROKU_POSTGRESQL_TEAL_URL` with your own key name, `<your GitHub username>` with your actual GitHub username, and `your_app_name` with your Heroku app name, then run the command.
-```
+```bash
 $ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/<your GitHub username>/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
 ```
 When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app).
