@@ -6,7 +6,7 @@ To install and run the API on your computer, follow the instructions in the [REA
 
 [[Installing PostgreSQL with MacPorts on OS X]]
 
-[[Installing Redis with MacPorts on OS X]]
+[[Installing Redis]]
 
 [[Installing and running the API on Windows using Vagrant]]
 
