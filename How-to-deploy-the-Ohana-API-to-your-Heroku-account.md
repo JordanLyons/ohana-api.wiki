@@ -86,7 +86,7 @@ If you are also deploying the [Admin app](https://github.com/codeforamerica/ohan
 $ heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN
 ```
 
-Read more about all the environment variables you can configure in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml)
+Read more about all the environment variables you can configure in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml).
 
 ## Populate the Heroku DB
 ```bash
