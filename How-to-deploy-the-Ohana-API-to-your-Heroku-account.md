@@ -214,22 +214,30 @@ $ heroku command --app app-name
 ```
 
 ## Set the required environment variables on Heroku
-Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. They also allow you to define parameters that could change depending on the environment. For example, since the Ohana API is an open-source project that can be deployed by different people on different domain names, we wouldn't want to hardcode the URL for the API. So, in the [production.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/environments/production.rb#L79) file, instead of setting `config.api_base_host` to `ohanapi.herokuapp.com/api` (which is the URL of the original Ohana API), we set it to `ENV["API_BASE_HOST"]` and let people like you, who want to deploy their own version of the API, to set the `API_BASE_HOST` environment variable to their own domain name. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
+Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. Another advantage is that you can make changes in a production environment (such as Heroku) by simply changing the value of the environment variable, as opposed to
+making code changes and having to push them to apply the new setting. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
 
-Now that we understand why, let's set our first environment variable, `API_BASE_HOST`:
+To learn about all the environment variables you will be configuring, read the comments in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml).
+
+Now that we understand why, let's set our first environment variable, `BASE_DOMAIN`:
 
 ```
-$ heroku config:set API_BASE_HOST=your_heroku_app_name.herokuapp.com/api
+$ heroku config:set BASE_DOMAIN=your_heroku_app_name.herokuapp.com
 ```
-`your_heroku_app_name` is the name of the Heroku app you created in the previous step. It's usually made up of two words and a number separated by dashes, like `buffalo-springs-1234`. If you will be using a custom domain name for your deployment of the API, then replace `your_heroku_app_name.herokuapp.com` with your domain name. For example, if your domain name is `www.example.com`, then you would set the API_BASE_HOST like this:
+`your_heroku_app_name` is the name of the Heroku app you created in the previous step. It's usually made up of two words and a number separated by dashes, like `buffalo-springs-1234`. If you will be using a custom domain name for your deployment of the API, then replace `your_heroku_app_name.herokuapp.com` with your domain name, without any subdomains. For example, if your domain name is `www.example.com`, then you would set the BASE_DOMAIN like this:
 ```
-$ heroku config:set API_BASE_HOST=www.example.com/api
+$ heroku config:set BASE_DOMAIN=example.com
 ```
-The next variable is very similar, but instead of copying and pasting the command below and having to enter your Heroku app name all over again, you can use the very handy Unix shortcut to go back to your previous command with the `up` arrow key. Terminal on Mac and Git Bash on Windows keep track of your commands, so you can navigate between them with the `up` and `down` arrow keys. To place the cursor inside the command, you can use the `left` and `right` arrow keys. To move the cursor back or forward one word at a time, you can use `Alt-B` and `Alt-F` on Windows, or the very awkward `Esc-B` and `Esc-F` in Terminal on a Mac. While you can keep holding down the `Alt` key on Windows and pressing `B` or `F` to navigate, on a Mac you have to release and press `Esc` each time. Luckily, there is a way to configure a different keyboard shortcut that won't result in carpal tunnel syndrome, but that's for another tutorial.
+Next is API_PATH:
 ```
-$ heroku config:set API_BASE_URL=http://your_heroku_app_name.herokuapp.com/api/
+$ heroku config:set API_PATH=api
 ```
-And another similar one:
+For pagination settings, we have two environment variables:
+```
+$ heroku config:set DEFAULT_PER_PAGE=30
+$ heroku config:set MAX_PER_PAGE=50
+```
+For sending emails when people sign up on the developer portal:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
@@ -259,11 +267,7 @@ $ heroku addons:add mandrill
 ```
 
 ## Using your own dataset
-1. Follow the instructions in [Populating the Postgres database from a JSON file](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-a-JSON-file).
-
-2. Put your JSON file in the [data](https://github.com/codeforamerica/ohana-api/tree/master/data) directory.
-
-3. Replace `sample_data.json` in [setup_db.rake](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake#L13) with the name of your own JSON file.
+Follow the instructions in [INSTALL.md](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#uploading-and-validating-your-own-data).
 
 ## Adjusting location search boundary
 Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and change the `bounds` to your city's coordinates. Read the instructions in settings.yml for more details.
