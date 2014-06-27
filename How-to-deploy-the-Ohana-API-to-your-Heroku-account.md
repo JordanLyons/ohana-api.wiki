@@ -7,11 +7,9 @@ Follow these [installation](https://github.com/codeforamerica/ohana-api/blob/mas
 ## Customize your app
 
 ### Admin app settings
-If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), you will need to make two additional configuration changes:
+If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), you might want to make some configuration changes:
 
-1. Set the `ADMIN_APP_TOKEN` environment variable on Heroku to the same value as the `OHANA_API_TOKEN` in the Admin app: `heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN`
-
-2. Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
+- Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
 
 ### Geocoding configuration
 By default, the app uses the [geocoder](https://github.com/alexreisner/geocoder) gem for geocoding, and uses Google's service for lookups. If you'd like to use a different [lookup service supported by the geocoder gem](https://github.com/alexreisner/geocoder#street-address-services), set it on line 2 of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb#L2).
@@ -59,7 +57,7 @@ You should get an array of geocoder entries that look like this:
 ["geocoder:http://maps.googleapis.com/maps/api/geocode/json?address=94403&language=en&sensor=false"]
 ```
 
-## Push your code to GitHub
+## Push your code to your fork on GitHub
 ```bash
 $ git push origin master
 ```
@@ -68,11 +66,25 @@ $ git push origin master
 ```bash
 $ heroku apps:create your_app_name
 ```
+
 ##  Deploy the app
 ```bash
 $ script/setup_heroku your_app_name
 ```
 It's always a good idea to read the [script](https://github.com/codeforamerica/ohana-api/blob/master/script/setup_heroku) so you know what it will install.
+
+## Change pagination settings if desired
+By default, the Heroku deployment script sets `DEFAULT_PER_PAGE` to `30` and `MAX_PER_PAGE` to `50`.
+You can change those settings if you want by running a command like the one below:
+```
+$ heroku config:set DEFAULT_PER_PAGE=15 -a your_heroku_app_name
+``` 
+
+## Set ADMIN_APP_TOKEN
+If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), set the `ADMIN_APP_TOKEN` environment variable on Heroku to the same value as the `OHANA_API_TOKEN` in the Admin app:
+```
+$ heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN
+```
 
 ## Populate the Heroku DB
 ```bash
