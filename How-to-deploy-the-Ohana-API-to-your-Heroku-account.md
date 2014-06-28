@@ -94,7 +94,7 @@ If you haven't already, export your database to the data directory:
 $ script/export
 ```
 This will create a filed called `ohana_api_development.dump` in the data folder.
-Save this file somewhere secure online, such as on Amazon S3, which allows you to create
+Upload this file somewhere secure online, such as on Amazon S3, which allows you to create
 a temporary URL for the file that expires after a configurable amount of time. Read more about [importing to Heroku](https://devcenter.heroku.com/articles/heroku-postgres-import-export#import).
 
 Run this command to get your Heroku database name:
