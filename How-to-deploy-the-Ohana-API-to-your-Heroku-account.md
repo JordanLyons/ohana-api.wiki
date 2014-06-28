@@ -89,14 +89,23 @@ $ heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN
 Read more about all the environment variables you can configure in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml).
 
 ## Populate the Heroku DB
+If you haven't already, export your database to the data directory:
+```bash
+$ script/export
+```
+This will create a filed called `ohana_api_development.dump` in the data folder.
+Save this file somewhere secure online, such as on Amazon S3, which allows you to create
+a temporary URL for the file that expires after a configurable amount of time. Read more about [importing to Heroku](https://devcenter.heroku.com/articles/heroku-postgres-import-export#import).
+
+Run this command to get your Heroku database name:
 ```bash
 $ heroku config -a your_app_name
 ```
 In the output of that command, look for a key that starts with `HEROKU_POSTGRESQL`. It will be followed by `_SOMECOLOR_URL`. For example, `HEROKU_POSTGRESQL_TEAL_URL`.
 
-In the command below, replace `HEROKU_POSTGRESQL_TEAL_URL` with your own key name, `<your GitHub username>` with your actual GitHub username, and `your_app_name` with your Heroku app name, then run the command.
+Run the command below to import your database to Heroku, filling in your Heroku database name and the HTTP URL for your file:
 ```bash
-$ heroku pgbackups:restore HEROKU_POSTGRESQL_TEAL_URL 'https://github.com/<your GitHub username>/ohana-api/blob/master/data/ohana_api_development.dump' -a your_app_name
+$ heroku pgbackups:restore YOUR_HEROKU_DB_URL 'https://the-url-to-your-dump-file' -a your_app_name
 ```
 When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app) and [verify that your data is available](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#verify-that-you-can-see-your-data).
 
