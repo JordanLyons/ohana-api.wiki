@@ -75,12 +75,6 @@ You can change those settings if you want by running a command like the one belo
 $ heroku config:set DEFAULT_PER_PAGE=15 -a your_heroku_app_name
 ``` 
 
-## Set ADMIN_APP_TOKEN
-If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), set the `ADMIN_APP_TOKEN` environment variable on Heroku to the same value as the `OHANA_API_TOKEN` in the Admin app:
-```
-$ heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN
-```
-
 Read more about all the environment variables you can configure in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml).
 
 ## Populate the Heroku DB
