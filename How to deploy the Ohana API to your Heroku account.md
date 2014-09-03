@@ -227,7 +227,7 @@ For example, to set the `API_PATH` environment variable to `api`, run the follow
 $ heroku config:set API_PATH=api
 ```
 Repeat this for any environment variable you want to set.
-```
+
 In addition to the variables listed in `application.example.yml`, you'll need to set three additional ones.
 
 The first is for sending emails when people sign up on the developer and admin portals:
