@@ -4,7 +4,7 @@ If you've successfully deployed apps to Heroku on the computer you're using now,
 ## Install the app on your computer
 Follow these [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md) instructions.
 
-## Customize your app
+## Customize your app (optional)
 
 ### Geocoding configuration
 By default, the app uses the [geocoder](https://github.com/alexreisner/geocoder) gem for geocoding, and uses Google's service for lookups. If you'd like to use a different [lookup service supported by the geocoder gem](https://github.com/alexreisner/geocoder#street-address-services), set it on line 2 of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb#L2).
