@@ -4,7 +4,7 @@ If you've successfully deployed apps to Heroku on the computer you're using now,
 ## Install the app on your computer
 Follow these [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md) instructions.
 
-## Customize your app (optional)
+## Additional customization (optional)
 
 ### Geocoding configuration
 By default, the app uses the [geocoder](https://github.com/alexreisner/geocoder) gem for geocoding, and uses Google's service for lookups. If you'd like to use a different [lookup service supported by the geocoder gem](https://github.com/alexreisner/geocoder#street-address-services), set it on line 2 of [geocoder.rb](https://github.com/codeforamerica/ohana-api/blob/master/config/initializers/geocoder.rb#L2).
@@ -100,6 +100,15 @@ When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wik
 
 ### Note on DB size limit for free Heroku plans
 Heroku's free Postgres plans are limited to 10,000 total rows. This means the sum of all rows across all tables. If your dataset exceeds this limit, you'll get a warning email from Heroku. After 7 days, you'll no longer be able to add new entries to the database, but you'll still be able to read and update it. If you plan on hosting your data on a production site, it's probably a good idea to upgrade to at least the Standard Tier. Read more about the [available plans](https://devcenter.heroku.com/articles/heroku-postgres-plans).
+
+## Using a custom domain name and SSL configuration
+Once you've deployed your app to Heroku and verified that it works, you'll most likely want to use a custom domain name to make your site look more official. Because the app is configured to use SSL by default, you'll need to obtain and configure an SSL certificate first. This is highly recommended to encrypt the passwords entered by the users of the admin and developer portals.
+
+Note that SSL is enabled by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. The cost of an SSL certificate can range between $20 and $100 per year. In addition to the cost of the certificate, enabling SSL on Heroku for a custom domain costs $20 per month.
+
+Read more about using SSL on Heroku here:
+https://devcenter.heroku.com/articles/ssl-endpoint
+http://robots.thoughtbot.com/ssl-for-rails-with-heroku-and-dnsimple
 
 # Beginners
 Don't be daunted by the length of this tutorial. I'm very thorough and I explain things along the way so you're not just blindly running commands.
