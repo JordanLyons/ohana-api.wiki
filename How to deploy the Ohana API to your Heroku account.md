@@ -268,7 +268,7 @@ Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/conf
 ## Commit your changes
 ```
 $ git add .
-$ git commit -m "Adjust settings"
+$ git commit -m "Update values in settings.yml"
 ```
 
 ## Push the code to Heroku
