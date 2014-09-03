@@ -215,27 +215,22 @@ $ heroku command --app app-name
 Environment variables allow you to keep sensitive and confidential information such as passwords, API keys, and secret tokens out of your public GitHub repository. Another advantage is that you can make changes in a production environment (such as Heroku) by simply changing the value of the environment variable, as opposed to
 making code changes and having to push them to apply the new setting. Read more about this recommended practice in the [Config section of The Twelve-Factor App](http://12factor.net/config).
 
-To learn about all the environment variables you will be configuring, read the comments in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml).
+To learn about all the environment variables you can configure, read the comments in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml).
 
-Now that we understand why, let's set our first environment variable, `BASE_DOMAIN`:
+Setting an environment variable on Heroku is very easy, and always follows the same pattern:
 
 ```
-$ heroku config:set BASE_DOMAIN=your_heroku_app_name.herokuapp.com
+$ heroku config:set ENV_VAR=value
 ```
-`your_heroku_app_name` is the name of the Heroku app you created in the previous step. It's usually made up of two words and a number separated by dashes, like `buffalo-springs-1234`. If you will be using a custom domain name for your deployment of the API, then replace `your_heroku_app_name.herokuapp.com` with your domain name, without any subdomains. For example, if your domain name is `www.example.com`, then you would set the BASE_DOMAIN like this:
-```
-$ heroku config:set BASE_DOMAIN=example.com
-```
-Next is API_PATH:
+For example, to set the `API_PATH` environment variable to `api`, run the following commmand:
 ```
 $ heroku config:set API_PATH=api
 ```
-For pagination settings, we have two environment variables:
+Repeat this for any environment variable you want to set.
 ```
-$ heroku config:set DEFAULT_PER_PAGE=30
-$ heroku config:set MAX_PER_PAGE=50
-```
-For sending emails when people sign up on the developer portal:
+In addition to the variables listed in `application.example.yml`, you'll need to set three additional ones.
+
+The first is for sending emails when people sign up on the developer and admin portals:
 ```
 $ heroku config:set MAILER_URL=your_heroku_app_name.herokuapp.com
 ```
@@ -267,18 +262,14 @@ $ heroku addons:add mandrill
 ## Using your own dataset
 Follow the instructions in [INSTALL.md](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#uploading-and-validating-your-own-data).
 
-## Adjusting location search boundary
-Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and change the `bounds` to your city's coordinates. Read the instructions in settings.yml for more details.
+## Customize the app
+Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and read the instructions for more details.
 
-## Validating service areas
-If your data contains a `service_areas` field that identifies which particular areas of a city or county are eligible for the services provided by an organization, and if you want to make sure that the service areas are always spelled the same way, open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and update the `valid_service_areas` option. Read the instructions in settings.yml for more details.
-
-## Admin app settings
-If you are also deploying the [Admin app](https://github.com/codeforamerica/ohana-api-admin), you will need to make two additional configuration changes:
-
-1. Set the `ADMIN_APP_TOKEN` environment variable on Heroku to the same value as the `OHANA_API_TOKEN` in the Admin app: `heroku config:set ADMIN_APP_TOKEN=same_value_as_OHANA_API_TOKEN`
-
-2. Open [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml) and add any additional domains to `generic_domains`. Read the instructions in settings.yml for more details.
+## Commit your changes
+```
+$ git add .
+$ git commit -m "Adjust settings"
+```
 
 ## Push the code to Heroku
 You are now finally ready to push to Heroku:
