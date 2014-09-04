@@ -104,7 +104,13 @@ Heroku's free Postgres plans are limited to 10,000 total rows. This means the su
 ## Using a custom domain name and SSL configuration
 Once you've deployed your app to Heroku and verified that it works, you'll most likely want to use a custom domain name to make your site look more official. Because the app is configured to use SSL by default, you'll need to obtain and configure an SSL certificate first. This is highly recommended to encrypt the passwords entered by the users of the admin and developer portals.
 
-Note that SSL is enabled by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. The cost of an SSL certificate can range between $20 and $100 per year. In addition to the cost of the certificate, enabling SSL on Heroku for a custom domain costs $20 per month.
+If you need to temporarily turn off SSL on Heroku, you can set the `ENABLE_HTTPS` environment variable to a value other than `yes`. For example:
+```
+heroku config:set ENABLE_HTTPS=no -a your_heroku_app_name
+```
+If you do turn on HTTPS, make sure to update the `OHANA_API_ENDPOINT` in your [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search) instance to point to the `https` version of the API.
+
+Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. If you use DNSimple (easiest and recommended by Heroku), the cost of an SSL certificate is $20 per year per subdomain, or $100 per year for unlimited subdomains. In addition to the cost of the certificate, enabling SSL on Heroku for a custom domain costs $20 per month.
 
 Read more about using SSL on Heroku here:
 https://devcenter.heroku.com/articles/ssl-endpoint
