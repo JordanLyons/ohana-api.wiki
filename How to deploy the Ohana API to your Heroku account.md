@@ -108,7 +108,7 @@ If you need to temporarily turn off SSL on Heroku, you can set the `ENABLE_HTTPS
 ```
 heroku config:set ENABLE_HTTPS=no -a your_heroku_app_name
 ```
-If you do turn on HTTPS, make sure to update the `OHANA_API_ENDPOINT` in your [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search) instance to point to the `https` version of the API.
+Whenever you turn HTTPS on or off, make sure to update the `OHANA_API_ENDPOINT` in your [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search) instance to point to the correct version of the API. In other words, if you had already deployed a non-HTTPS version of the API, and later set `ENABLE_HTTPS=yes`, then you will need to update the `http` part of your `OHANA_API_ENDPOINT` (in Ohana Web Search) to `https`.
 
 Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. If you use DNSimple (easiest and recommended by Heroku), the cost of an SSL certificate is $20 per year per subdomain, or $100 per year for unlimited subdomains. In addition to the cost of the certificate, enabling SSL on Heroku for a custom domain costs $20 per month.
 
