@@ -62,8 +62,8 @@ As mentioned in [application.example.yml](https://github.com/codeforamerica/ohan
 
 Even though you can't use subdomains while on the default Heroku domain name setup (app-name.herokuapp.com), you need to make sure the `TLD_LENGTH` config var is set to `2`. If you deployed the app to Heroku using the `setup_heroku` script, then this was already done for you.
 
-Once you're ready to deploy with a custom domain name (like "smc-connect.org"), you will need to set `TLD_LENGTH` to the number of dots in your top-level domain name, which will most likely be `1`, but
-if you are using `.co.uk` for example, then you should set it to `2`.
+Once you're ready to deploy with a custom domain name (like "smc-connect.org"), you will need to set `TLD_LENGTH` to the number of dots in your [top-level domain](http://en.wikipedia.org/wiki/Top-level_domain) (TLD) name, which will most likely be `1`, but
+if you are using a TLD like `.co.uk` for example, then you should set it to `2`.
 
 ## Using a custom domain name and SSL configuration
 Once you've deployed your app to Heroku and verified that it works, you'll most likely want to use a custom domain name to make your site look more official. Because the app is configured to use SSL by default, you'll need to obtain and configure an SSL certificate first. This is highly recommended to encrypt the passwords entered by the users of the admin and developer portals.
