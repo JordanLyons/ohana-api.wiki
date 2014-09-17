@@ -58,13 +58,11 @@ When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wik
 Heroku's free Postgres plans are limited to 10,000 total rows. This means the sum of all rows across all tables. If your dataset exceeds this limit, you'll get a warning email from Heroku. After 7 days, you'll no longer be able to add new entries to the database, but you'll still be able to read and update it. If you plan on hosting your data on a production site, it's probably a good idea to upgrade to at least the Standard Tier. Read more about the [available plans](https://devcenter.heroku.com/articles/heroku-postgres-plans).
 
 ## Using subdomains
-As mentioned in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml), you can serve the API and/or admin interface on subdomains.
+As mentioned in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml), you can serve the API and/or admin interface on subdomains in conjunction with a custom domain name.
 
-If you want to use subdomains while on the default Heroku domain name setup (app-name.herokuapp.com),
-make sure to set the `TLD_LENGTH` config var to `2`. If you deployed the app to Heroku using the `setup_heroku` script, then this was already done for you.
+Even though you can't use subdomains while on the default Heroku domain name setup (app-name.herokuapp.com), you need to make sure the `TLD_LENGTH` config var is set to `2`. If you deployed the app to Heroku using the `setup_heroku` script, then this was already done for you.
 
-Once you're ready to deploy to production, you will most likely want to set up a custom domain name, like "smc-connect.org". Once you do that, you will need to set `TLD_LENGTH` to the number
-of dots in your top-level domain name, which will most likely be `1`, but
+Once you're ready to deploy with a custom domain name (like "smc-connect.org"), you will need to set `TLD_LENGTH` to the number of dots in your top-level domain name, which will most likely be `1`, but
 if you are using `.co.uk` for example, then you should set it to `2`.
 
 ## Using a custom domain name and SSL configuration
