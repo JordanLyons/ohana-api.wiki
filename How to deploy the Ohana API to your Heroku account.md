@@ -60,7 +60,7 @@ Heroku's free Postgres plans are limited to 10,000 total rows. This means the su
 ## Using subdomains
 As mentioned in [application.example.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/application.example.yml), you can serve the API and/or admin interface on subdomains.
 
-If you want to use subdomains while on the default Heroku setup (http://app-name.herokuapp.com),
+If you want to use subdomains while on the default Heroku domain name setup (app-name.herokuapp.com),
 make sure to set the `TLD_LENGTH` config var to `2`. If you deployed the app to Heroku using the `setup_heroku` script, then this was already done for you.
 
 Once you're ready to deploy to production, you will most likely want to set up a custom domain name, like "smc-connect.org". Once you do that, you will need to set `TLD_LENGTH` to the number
