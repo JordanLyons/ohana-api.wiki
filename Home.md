@@ -9,9 +9,9 @@ To install and run the API on your computer, follow the instructions in the [REA
 [[Installing Redis]]
 
 ###Customization
-[[Tracking changes to the data in the database]]
-
 [[Customizing the geocoding configuration]]
+
+[[Tracking changes to the data in the database]]
 
 ###Deployment
 [[How to deploy the Ohana API to your Heroku account]]
