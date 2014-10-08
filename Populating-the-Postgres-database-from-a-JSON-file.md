@@ -53,7 +53,7 @@ Below are all the tables and fields/columns that are currently supported, based 
 | short_desc | string | optional | Succinct description of services provided at the location. | 
 | transportation | string | optional | Public transportation options near the location |
 | urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
-| virtual | boolean | optional | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
+| virtual | boolean | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
 
 ### Accessibility
 One or more of the following strings:
