@@ -20,8 +20,15 @@ Below are all the tables and fields/columns that are currently supported, based 
 
 | Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
-| name | string | required | Name of the organization |
-| urls | array of strings | optional | The organization's website URLs. Must include "http://" or "https://" |
+| alternate_name | String | optional | Another name this organization might be known by. |
+| date_incorporated | Date | optional | The date this organization was incorporated. |
+| description | String | required | A description of what the organization does. |
+| email | String | optional | The organization's primary email. |
+| legal_status | String | optional | The conditions an organization is operating under; e.g. non-profit, private corporation or a government organization. |
+| name | String | required | Name of the organization |
+| tax_id | String | optional | Tax identifier, such as Federal Employer Identification Number. |
+| tax_status | String | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
+| website | String | optional | The organization's website |
 
 
 ## Location
@@ -29,8 +36,9 @@ Below are all the tables and fields/columns that are currently supported, based 
 | Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
 | accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
-| address_attributes | object | required | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
+| address_attributes | object | required unless the location is marked as virtual | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
 | admin_emails | array of strings | optional | Email address for a person allowed to administer the location (via the Ohana API Admin interface for example). |
+| alternate_name | String | optional | Another name this location might be known by. |
 | contacts_attributes | array of objects | optional | Points of contact at the location. See [Contacts](#wiki-contacts) section for the columns in that table. |
 | latitude | float | optional | Latitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
@@ -42,11 +50,10 @@ Below are all the tables and fields/columns that are currently supported, based 
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
 | phones_attributes | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
-| short_desc | string | required | Succinct description of services provided at the location. | 
+| short_desc | string | optional | Succinct description of services provided at the location. | 
 | transportation | string | optional | Public transportation options near the location |
 | urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
-
-Note that a location must have at least one type of address, whether the `address_attributes` or `mail_address_attributes` object.
+| virtual | boolean | optional | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
 
 ### Accessibility
 One or more of the following strings:
