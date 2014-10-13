@@ -85,7 +85,7 @@ One or more of the following strings:
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | name | string | required | The Contact's full name |
-| title | string | required | The Contact's title |
+| title | string | optional | The Contact's title |
 | email | string | optional | The Contact's email address |
 | department | string | optional | The department where the Contact works. |
 
