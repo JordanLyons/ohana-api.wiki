@@ -4,8 +4,6 @@ Currently, the DB is populated by importing the data from a JSON file via a [rak
 
 The import script expects the .json file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. Take a look at [sample_data.json](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.json) for a working example.
 
-At the end of this page is an example Organization hash taken from sample_data.json.
-
 If you had previously created a JSON file for importing to the MongoDB database, you can still use that same file, with a few minor changes:
 
 * Rename `locs` to `locations`
