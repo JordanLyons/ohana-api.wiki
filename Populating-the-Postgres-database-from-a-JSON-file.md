@@ -11,7 +11,6 @@ If you had previously created a JSON file for importing to the MongoDB database,
 * Rename `locs` to `locations`
 * Rename `address` to `address_attributes`
 * Rename `contacts` to `contacts_attributes`
-* Rename `faxes` to `faxes_attributes`
 * Rename `mail_address` to `mail_address_attributes`
 * Rename `phones` to `phones_attributes`
 * Rename `servs` to `services_attributes`
@@ -46,7 +45,6 @@ Below are all the tables and fields/columns that are currently supported, based 
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | description | string | required | Description of services provided at the location |
 | emails | array of strings | optional | General Email addresses for location. Emails that belong to contacts should go in the Contact object. |
-| faxes_attributes | array of objects | optional | Fax numbers for the location. See [Faxes](#wiki-faxes) section for the columns in that table. |
 | hours | string | optional | Hours of operation for the location |
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
@@ -76,10 +74,12 @@ One or more of the following strings:
 ### Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| street | string | required | The Street Address |
+| street_1 | string | required | The primary part of the Street Address |
+| street_2 | string | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | string | required | The City name |
 | state | string | required | 2-letter US state abbreviation |
-| zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
+| postal_code | string | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
+| country_code | string | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code |
 
 ### Contacts
 | Name | Type | Requirement | Detail |
@@ -87,33 +87,28 @@ One or more of the following strings:
 | name | string | required | The Contact's full name |
 | title | string | required | The Contact's title |
 | email | string | optional | The Contact's email address |
-| fax | string | optional | The Contact's 10-digit US fax number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
-| phone | string | optional | The Contact's 10-digit US phone number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
-| extension | string | optional | The Contact's phone number extension. For example: "x1234" |
-
-### Faxes
-| Name | Type | Requirement | Detail |
-|:-----|:-----|:---------|:-------|
-| number | string | required | The Location's 10-digit US fax number. See examples of [accepted formats](#wiki-accepted-formats-for-us-phone-numbers) in the Phones section. |
-| department | string | optional | The Location's department this fax number reaches. |
+| department | string | optional | The department where the Contact works. |
 
 ### Mail Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | attention | string | optional | Name of person or organization receiving mail |
-| street | string | required | The Street Address |
+| street_1 | string | required | The primary part of the Street Address |
+| street_2 | string | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | string | required | The City name |
 | state | string | required | 2-letter US state abbreviation |
-| zip | string | required | A valid US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. |
+| postal_code | string | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
+| country_code | string | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code |
 
 ### Phones
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| number | string | required | The Location's 10-digit US phone number. See examples of accepted formats below. |
-| vanity_number | string | optional | The Location's 10-digit US phone number with vanity letters. For example: 703-555-HELP |
-| extension | string | optional | The Location's phone number extension. For example: "x1234" |
-| department | string | optional | The Location's department this phone number reaches. |
-| number_type | string | optional | Use this field to indicate TTY or other special type of phone number. |
+| number | string | required | The 10-digit US phone number. See examples of accepted formats below. |
+| vanity_number | string | optional | The 10-digit US phone number with vanity letters. For example: 703-555-HELP |
+| extension | string | optional | The phone number extension. For example: "x1234" |
+| department | string | optional | The department this phone number reaches. |
+| number_type | string | required | Can be one of these four values: `fax`, `voice`, `hotline`, `tty`. |
+| country_prefix | string | optional | The country prefix code, such as `+1` for the USA. |
 
 #### Accepted formats for US phone numbers:
 
