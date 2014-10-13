@@ -1,5 +1,7 @@
 Currently, the DB is populated by importing the data from a JSON file via a [rake task](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake).
 
+**Note that our goal is to replace this JSON-based import script with one that accepts Open Referral-compliant CSV files. We are currently working towards that goal. See [issue #243](https://github.com/codeforamerica/ohana-api/issues/243) for more details.**
+
 The import script expects the .json file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. Take a look at [sample_data.json](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.json) for a working example.
 
 At the end of this page is an example Organization hash taken from sample_data.json.
