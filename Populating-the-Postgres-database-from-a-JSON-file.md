@@ -13,7 +13,7 @@ If you had previously created a JSON file for importing to the MongoDB database,
 * Rename `phones` to `phones_attributes`
 * Rename `servs` to `services_attributes`
 
-Below are all the tables and fields/columns that are currently supported, based on the San Mateo County data that we originally developed this project around. If you have necessary fields in your City's or County's data in addition to the ones below, please suggest that they be added to the [OpenReferral](https://github.com/codeforamerica/OpenReferral) spec.
+Below are all the tables and fields/columns that are currently supported. They are meant to be based on the [OpenReferral](https://github.com/codeforamerica/OpenReferral) specification, but not all fields in the API have been updated to match the spec yet. If you have necessary fields in your City's or County's data in addition to the ones defined in the spec, please suggest that they be added to the OpenReferral spec.
 
 ## Organization
 
