@@ -143,7 +143,7 @@ One or more of the following strings:
 ### Categories
 By default, this app uses the [Open Eligibility](http://openeligibility.org) taxonomy to assign [Categories](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) to Services.
 
-The easiest way to assign categories to a service is to use the [Ohana API Admin](https://github.com/codeforamerica/ohana-api-admin/) interface, after you've imported your data.
+The easiest way to assign categories to a service is to use the [Ohana API Admin](https://github.com/codeforamerica/ohana-api) interface, after you've imported your data.
 
 The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) model is organized as a tree structure using the [Ancestry](https://github.com/stefankroes/ancestry) gem and consists of the following fields (in addition to the ones automatically created by the Ancestry gem):
 
