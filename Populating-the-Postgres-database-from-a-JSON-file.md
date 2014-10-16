@@ -103,7 +103,7 @@ One or more of the following strings:
 |:-----|:-----|:---------|:-------|
 | number | string | required | The 10-digit US phone number. See examples of accepted formats below. |
 | vanity_number | string | optional | The 10-digit US phone number with vanity letters. For example: 703-555-HELP |
-| extension | string | optional | The phone number extension. For example: "x1234" |
+| extension | string | optional | The phone number extension. Can only contain numbers. For example: "1234" |
 | department | string | optional | The department this phone number reaches. |
 | number_type | string | required | Can be one of these four values: `fax`, `voice`, `hotline`, `tty`. |
 | country_prefix | string | optional | The country prefix code, such as `+1` for the USA. |
