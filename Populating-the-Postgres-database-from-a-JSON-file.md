@@ -126,18 +126,22 @@ One or more of the following strings:
 
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| accepted_payments | Array of Strings | optional | Methods of payment for this service, such as `['Cash', 'Credit Card', 'Medicare']`. You can define the list of all possible payment methods in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L9-19). |
+| alternate_name | string | optional | Another name this Service might be known by. |
 | audience | string | optional | Group of people served |
 | categories | array of objects | optional | Categories assigned to the service based on the Open Eligibility taxonomy. See the [Categories](#wiki-categories) section for more details. |
-| description | string | optional | Description of the service provided |
+| description | string | required | Description of the service provided |
 | eligibility | string | optional | Requirements to receive the service |
+| email | string | optional | The service's main email address. |
 | fees | string | optional | Fees charged to receive the service |
 | funding_sources | array of strings | optional | Source of funds used to support the service |
+| how_to_apply | string | required | Description of how to apply to receive the service |
 | keywords | array of strings | optional | Keywords that define this service for search purposes |
-| how_to_apply | string | optional | Description of how to apply to receive the service |
-| name | string | optional | Name of the service |
+| languages | array of strings | optional | Languages in which this service is provided. You can define the list of all possible languages in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L56-143). |
+| name | string | required | Name of the service |
+| required_documents | array of strings | optional | The documents that are required to receive this service. You can define the list of all possible documents in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L145-150). |
 | service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
-| short_desc | string | optional | Succinct description of the service provided. 200 characters maximum. | 
-| urls | array of strings | optional | The service's website URLs. Must include "http://" or "https://"
+| website | string | optional | The service's website. Must include "http://" or "https://" |
 | wait | string | optional | Wait times associated with the service |
 
 ### Categories
