@@ -136,7 +136,7 @@ One or more of the following strings:
 | fees | string | optional | Fees charged to receive the service |
 | funding_sources | array of strings | optional | Source of funds used to support the service |
 | how_to_apply | string | required | Description of the service's application process |
-| keywords | array of strings | optional | Keywords that define this service for search purposes |
+| keywords | array of strings | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). |
 | languages | array of strings | optional | Languages in which this service is provided. You can define the list of all possible languages in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L56-143). |
 | name | string | required | Name of the service |
 | required_documents | array of strings | optional | The documents that are required to receive this service. You can define the list of all possible documents in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L145-150). |
