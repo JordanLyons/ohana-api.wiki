@@ -141,8 +141,9 @@ One or more of the following strings:
 | name | string | required | Name of the service |
 | required_documents | array of strings | optional | The documents that are required to receive this service. You can define the list of all possible documents in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L145-150). |
 | service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
-| website | string | optional | The service's website. Must include "http://" or "https://" |
+| status | string | required | Must be one of 'active', 'defunct', or 'inactive'. |
 | wait | string | optional | Wait times associated with the service |
+| website | string | optional | The service's website. Must include "http://" or "https://" |
 
 ### Categories
 By default, this app uses the [Open Eligibility](http://openeligibility.org) taxonomy to assign [Categories](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) to Services.
