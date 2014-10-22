@@ -158,4 +158,4 @@ The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/model
 | name | string | required | The Open Eligibility Category Name |
 
 ### Service Areas
-If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L132-152) before you populate the DB.
+If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L152-172) before you populate the DB.
