@@ -34,6 +34,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 
 | Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
+| organization_id | integer | required for CSV files only | The ID of the organization that the location belongs to.
 | accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
 | address_attributes | object | required unless the location is marked as virtual | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
 | admin_emails | array of strings | optional | Email address for a person allowed to administer the location (via the Ohana API Admin interface for example). |
@@ -72,6 +73,7 @@ One or more of the following strings:
 ### Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| location_id | integer | required for CSV files only if the location is not virtual | The ID of the location that the address belongs to.
 | street_1 | string | required | The primary part of the Street Address |
 | street_2 | string | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | string | required | The City name |
@@ -82,6 +84,7 @@ One or more of the following strings:
 ### Contacts
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| location_id | integer | required for CSV files only | The ID of the location that the contact belongs to.
 | name | string | required | The Contact's full name |
 | title | string | optional | The Contact's title |
 | email | string | optional | The Contact's email address |
@@ -90,6 +93,7 @@ One or more of the following strings:
 ### Mail Address
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| location_id | integer | optional | The ID of the location that the mail address belongs to.
 | attention | string | optional | Name of person or organization receiving mail |
 | street_1 | string | required | The primary part of the Street Address |
 | street_2 | string | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
@@ -101,6 +105,8 @@ One or more of the following strings:
 ### Phones
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| location_id | integer | optional | The ID of the location that the phone belongs to.
+| contact_id | integer | optional | The ID of the contact that the phone belongs to.
 | number | string | required | The 10-digit US phone number. See examples of accepted formats below. |
 | vanity_number | string | optional | The 10-digit US phone number with vanity letters. For example: 703-555-HELP |
 | extension | string | optional | The phone number extension. Must only contain numbers. For example: "1234" |
@@ -126,6 +132,8 @@ One or more of the following strings:
 
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| location_id | integer | required for CSV files only | The ID of the location that the service belongs to.
+| program_id | integer | optional | The ID of the program that the service belongs to.
 | accepted_payments | Array of Strings | optional | Methods of payment for this service, such as `['Cash', 'Credit Card', 'Medicare']`. You can define the list of all possible payment methods in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L9-19). |
 | alternate_name | string | optional | Another name this Service might be known by. |
 | audience | string | optional | Group of people served |
@@ -159,3 +167,11 @@ The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/model
 
 ### Service Areas
 If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L152-172) before you populate the DB.
+
+## Programs
+
+| Name | Type | Requirement | Detail |
+|:-----|:-----|:---------|:-------|
+| organization_id | integer | required for CSV files only | The ID of the organization that the program belongs to.
+| name | String | required | The name of the program
+| alternate_name | String | optional | Another name the program might be known by.
