@@ -4,7 +4,7 @@ Currently, the DB is populated by [importing the data from a text file](https://
 
 The import script expects the file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. To create associated objects for an entity, add `_attributes` to the end of the association's key. For example, a Location can have many Phones. To create phones for a particular location, the JSON key would be called `phones_attributes`. Take a look at [sample_data.json](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.json) for a working example.
 
-Below are all the tables and fields/columns that are currently supported. They are meant to be based on the [OpenReferral](https://github.com/codeforamerica/OpenReferral) specification, but not all fields in the API have been updated to match the spec yet. If you have necessary fields in your City's or County's data in addition to the ones defined in the spec, please suggest that they be added to the OpenReferral spec.
+Below are all the tables and fields/columns that are currently supported. They are meant to be based on the [OpenReferral](https://github.com/codeforamerica/OpenReferral) specification. Most of the fields and relationships from the spec are supported. Updating the API to match the spec is a [work in progress](https://github.com/codeforamerica/ohana-api/issues/236) that should be done by November 7, 2014.
 
 ## Organization
 
