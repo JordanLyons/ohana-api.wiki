@@ -1,17 +1,8 @@
-Currently, the DB is populated by importing the data from a JSON file via a [rake task](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake).
+Currently, the DB is populated by [importing the data from a text file](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake) where each line is a JSON object.
 
 **Note that our goal is to replace this JSON-based import script with one that accepts Open Referral-compliant CSV files. We are currently working towards that goal. See [issue #243](https://github.com/codeforamerica/ohana-api/issues/243) for more details.**
 
-The import script expects the .json file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. Take a look at [sample_data.json](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.json) for a working example.
-
-If you had previously created a JSON file for importing to the MongoDB database, you can still use that same file, with a few minor changes:
-
-* Rename `locs` to `locations`
-* Rename `address` to `address_attributes`
-* Rename `contacts` to `contacts_attributes`
-* Rename `mail_address` to `mail_address_attributes`
-* Rename `phones` to `phones_attributes`
-* Rename `servs` to `services_attributes`
+The import script expects the file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. To create associated objects for an entity, add `_attributes` to the end of the association's key. For example, a Location can have many Phones. To create phones for a particular location, the JSON key would be called `phones_attributes`. Take a look at [sample_data.json](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.json) for a working example.
 
 Below are all the tables and fields/columns that are currently supported. They are meant to be based on the [OpenReferral](https://github.com/codeforamerica/OpenReferral) specification, but not all fields in the API have been updated to match the spec yet. If you have necessary fields in your City's or County's data in addition to the ones defined in the spec, please suggest that they be added to the OpenReferral spec.
 
@@ -49,6 +40,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
 | phones_attributes | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
+| regular_schedules_attributes | array of objects | optional | Regular hours of operation for the location. See [Regular Schedules](#wiki-regular-schedules) section for the columns in that table. |
 | short_desc | string | optional | Succinct description of services provided at the location. | 
 | transportation | string | optional | Public transportation options near the location |
 | urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
@@ -137,7 +129,7 @@ One or more of the following strings:
 | accepted_payments | Array of Strings | optional | Methods of payment for this service, such as `['Cash', 'Credit Card', 'Medicare']`. You can define the list of all possible payment methods in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L9-19). |
 | alternate_name | string | optional | Another name this Service might be known by. |
 | audience | string | optional | Group of people served |
-| categories | array of objects | optional | Categories assigned to the service based on the Open Eligibility taxonomy. See the [Categories](#wiki-categories) section for more details. |
+| category_ids | array of IDs | optional | Categories assigned to the service based on the Open Eligibility taxonomy. See the [Categories](#wiki-categories) section for more details. |
 | description | string | required | Description of the service provided |
 | eligibility | string | optional | Requirements to receive the service |
 | email | string | optional | The service's main email address. |
@@ -147,6 +139,7 @@ One or more of the following strings:
 | keywords | array of strings | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). |
 | languages | array of strings | optional | Languages in which this service is provided. You can define the list of all possible languages in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L56-143). |
 | name | string | required | Name of the service |
+| regular_schedules_attributes | array of objects | optional | Regular hours of operation for the service. See [Regular Schedules](#wiki-regular-schedules) section for the columns in that table. |
 | required_documents | array of strings | optional | The documents that are required to receive this service. You can define the list of all possible documents in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L145-150). |
 | service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
 | status | string | required | Must be one of 'active', 'defunct', or 'inactive'. |
@@ -175,3 +168,12 @@ If your data includes service areas, and you want to validate your data against 
 | organization_id | integer | required for CSV files only | The ID of the organization that the program belongs to.
 | name | String | required | The name of the program
 | alternate_name | String | optional | Another name the program might be known by.
+
+## Regular Schedules
+
+| Name | Type | Requirement | Detail |
+|:-----|:-----|:---------|:-------|
+| location_id | integer | required for CSV files only | The ID of the location that the regular schedule belongs to.
+| service_id | integer | required for CSV files only | The ID of the service that the regular schedule belongs to.
+| weekday | String or Integer | required | Can be either the full English weekday name, such as "Monday", or the 3-letter abbreviated name, such as "Fri", or a String or Integer from 1 to 7, where 1 is Monday.
+| opens_at | String | required | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
