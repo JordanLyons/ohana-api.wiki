@@ -182,3 +182,15 @@ If your data includes service areas, and you want to validate your data against 
 | service_id | integer | required for CSV files only | The ID of the service that the regular schedule belongs to.
 | weekday | String or Integer | required | Can be either the full English weekday name, such as "Monday", or the 3-letter abbreviated name, such as "Fri", or a String or Integer from 1 to 7, where 1 is Monday.
 | opens_at | String | required | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
+
+## Holiday Schedules
+
+| Name | Type | Requirement | Detail |
+|:-----|:-----|:---------|:-------|
+| location_id | integer | required for CSV files only | The ID of the location that the regular schedule belongs to.
+| service_id | integer | required for CSV files only | The ID of the service that the regular schedule belongs to.
+| start_date | String | required | The date when the holiday schedule or modified operating hours start taking effect. The year must be included, in this format: `December 24, 2014`.
+| end_date | String | required | The date when the holiday schedule or modified operating hours stop taking effect. The year must be included, in this format: `December 24, 2014`.
+| closed | String | required | Can be either be "true" or "false". It specifies whether the location or service is closed (true) or open (false) during the specified dates.
+| opens_at | String | required if `closed` is `false` | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
+| closes_at | String | required if `closed` is `false` | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
