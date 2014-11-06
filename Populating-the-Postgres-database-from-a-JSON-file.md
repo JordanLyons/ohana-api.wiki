@@ -79,7 +79,9 @@ One or more of the following strings:
 ### Contacts
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files only | The ID of the location that the contact belongs to.
+| location_id | integer | required for CSV files if the contact belongs to a location | The ID of the location that the contact belongs to.
+| organization_id | integer | required for CSV files if the contact belongs to an organization | The ID of the location that the contact belongs to.
+| service_id | integer | required for CSV files if the contact belongs to a service | The ID of the location that the contact belongs to.
 | name | string | required | The Contact's full name |
 | title | string | optional | The Contact's title |
 | email | string | optional | The Contact's email address |
