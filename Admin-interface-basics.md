@@ -46,10 +46,10 @@ Deleting an Organization will delete all of its Contacts, all of its Locations, 
 Deleting a Program will delete all of its Services.
 
 ## Locations
-Deleting a Location will delete its Address, its Mail Address, all of its Contacts, all of its Phones, all of its Regular Schedules, all of its Holiday Schedules, all of its Services, and all of the Contacts that belonged to each Service.
+Deleting a Location will delete its Address, its Mail Address, all of its Contacts, all of its Phones, all of its Regular Schedules, all of its Holiday Schedules, all of its Services, and all entities that get deleted when Contacts and Services are deleted.
 
 ## Services
-Deleting a Service will delete all of its Contacts, all of its Regular Schedules, and all of its Holiday Schedules.
+Deleting a Service will delete all of its Contacts, all of its Regular Schedules, all of its Holiday Schedules, and all entities that get deleted when Contacts are deleted.
 
 ## Contacts
 Deleting a Contact will delete all of its Phones.
