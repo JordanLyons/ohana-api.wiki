@@ -87,6 +87,7 @@ One or more of the following strings:
 | title | string | optional | The Contact's title |
 | email | string | optional | The Contact's email address |
 | department | string | optional | The department where the Contact works. |
+| phones_attributes | array of objects | optional | Phone numbers for the Contact. See [Phones](#wiki-phones) section for the columns in that table. |
 
 ### Mail Address
 | Name | Type | Requirement | Detail |
@@ -136,6 +137,7 @@ One or more of the following strings:
 | alternate_name | string | optional | Another name this Service might be known by. |
 | audience | string | optional | Group of people served |
 | category_ids | array of IDs | optional | Categories assigned to the service based on the Open Eligibility taxonomy. See the [Categories](#wiki-categories) section for more details. |
+| contacts_attributes | array of objects | optional | Points of contact at the service. See [Contacts](#wiki-contacts) section for the columns in that table. 
 | description | string | required | Description of the service provided |
 | eligibility | string | optional | Requirements to receive the service |
 | email | string | optional | The service's main email address. |
