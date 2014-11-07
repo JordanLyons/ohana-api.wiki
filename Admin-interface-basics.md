@@ -33,7 +33,7 @@ To create a Location for an Organization, click the `Add a new location` button 
 Any admin who has access to at least one organization can create a new program. Once a program is created, a Service can be associated with it by visiting the Service, then selecting the Program it should be associated with at the top of the Service form. Easy access to all Services is provided on the admin home page.
 
 ## Locations
-Any admin who has access to at least one organization can create a new location. Once the location is created, you can create Contacts for it by visiting the location and scrolling all the way down to the Contacts and Services sections.
+Any admin who has access to at least one organization can create a new location. Once the location is created, you can create Contacts and Services for it by visiting the location and scrolling all the way down to the Contacts and Services sections.
 
 ## Services
 Services must belong to a Location and a Location only. Therefore, they are created through Locations. To create a Service, you must first visit the Location that provides that Service, then create the Service for that Location. Once the Service is created, you can create Contacts for it by visiting the service and scrolling all the way down to the Contacts section.
