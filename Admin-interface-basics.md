@@ -12,7 +12,7 @@ There are two types of admin users: regular admins and super admins
 ## Capabilities of super admins:
 
 - Can access the entire database
-- Can create new organizations, services, and locations
+- Can create, edit, and delete organizations, services, and locations
 
 ## How authorization is determined
 ### For regular admins who sign in with their organization email, such as `john.doe@example.org`
@@ -23,3 +23,17 @@ They will get access to entities that are associated with locations to which the
 
 ## How to make a user a super admin
 For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation.
+
+# Creating Entities
+## Organizations
+You must be a super admin to create a new organization. Once the organization is created, you can create Contacts for it by visiting the organization and scrolling all the way down to the Contacts section.
+To create a Location for an Organization, click the `Add a new location` button from the admin home page, then choose the Organization you wish to create this location for.
+
+## Locations
+Any admin who has access to at least one organization can create a new location. Once the location is created, you can create Contacts for it by visiting the location and scrolling all the way down to the Contacts and Services sections.
+
+## Services
+Services must belong to a Location and a Location only. Therefore, they are created through Locations. To create a Service, you must first visit the Location that provides that Service, then create the Service for that Location. Once the Service is created, you can create Contacts for it by visiting the service and scrolling all the way down to the Contacts section.
+
+# Deleting Entities
+## Organizations
