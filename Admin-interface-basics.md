@@ -4,7 +4,7 @@ There are two types of admin users: regular admins and super admins
 ## Capabilities of regular admins:
 
 - Can access their organization's data
-- Can access locations (and associated organization and services) to which they have been added as an admin.
+- Can access locations (and all associated entities) to which they have been added as an admin.
 - Cannot create new organizations
 - Can create new locations for their organization
 - Can create new services for their locations
@@ -29,6 +29,9 @@ For security reasons, this needs to be done manually by someone who has access t
 You must be a super admin to create a new organization. Once the organization is created, you can create Contacts for it by visiting the organization and scrolling all the way down to the Contacts section.
 To create a Location for an Organization, click the `Add a new location` button from the admin home page, then choose the Organization you wish to create this location for.
 
+## Programs
+Any admin who has access to at least one organization can create a new program. Once a program is created, a Service can be associated with it by visiting the Service, then selecting the Program it should be associated with at the top of the Service form. Easy access to all Services is provided on the admin home page.
+
 ## Locations
 Any admin who has access to at least one organization can create a new location. Once the location is created, you can create Contacts for it by visiting the location and scrolling all the way down to the Contacts and Services sections.
 
@@ -37,3 +40,16 @@ Services must belong to a Location and a Location only. Therefore, they are crea
 
 # Deleting Entities
 ## Organizations
+Deleting an Organization will delete all of its Contacts, all of its Locations, all of its Programs, as well as all entities that get deleted when Locations and Contacts are deleted.
+
+## Programs
+Deleting a Program will delete all of its Services.
+
+## Locations
+Deleting a Location will delete its Address, its Mail Address, all of its Contacts, all of its Phones, all of its Regular Schedules, all of its Holiday Schedules, all of its Services, and all of the Contacts that belonged to each Service.
+
+## Services
+Deleting a Service will delete all of its Contacts, all of its Regular Schedules, and all of its Holiday Schedules.
+
+## Contacts
+Deleting a Contact will delete all of its Phones.
