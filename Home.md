@@ -13,6 +13,9 @@ To install and run the API on your computer, follow the instructions in the [REA
 
 [[Tracking changes to the data in the database]]
 
+###Admin Interface
+[[Admin interface basics]]
+
 ###Deployment
 [[How to deploy the Ohana API to your Heroku account]]
 
