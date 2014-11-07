@@ -12,6 +12,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 |:-----|:-----|:---------|:-------|
 | accreditations | Array of Strings | optional | A list of accreditations an organization has received. |
 | alternate_name | String | optional | Another name this organization might be known by. |
+| contacts_attributes | array of objects | optional | Points of contact at the organization. See [Contacts](#wiki-contacts) section for the columns in that table. 
 | date_incorporated | Date | optional | The date this organization was incorporated. |
 | description | String | required | A description of what the organization does. |
 | email | String | optional | The organization's primary email. |
