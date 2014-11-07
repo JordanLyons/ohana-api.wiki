@@ -40,7 +40,7 @@ Services must belong to a Location and a Location only. Therefore, they are crea
 
 # Deleting Entities
 ## Organizations
-Deleting an Organization will delete all of its Contacts, all of its Locations, all of its Programs, as well as all entities that get deleted when Locations and Contacts are deleted.
+Deleting an Organization will delete all of its Contacts, all of its Locations, all of its Programs, as well as all entities that get deleted when Contacts, Locations and Programs are deleted.
 
 ## Programs
 Deleting a Program will delete all of its Services.
