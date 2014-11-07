@@ -52,4 +52,4 @@ Deleting a Location will delete its Address, its Mail Address, all of its Contac
 Deleting a Service will delete all of its Contacts, all of its Regular Schedules, all of its Holiday Schedules, and all entities that get deleted when Contacts are deleted.
 
 ## Contacts
-Deleting a Contact will delete all of its Phones.
+Deleting a Contact will delete all of its Phones. Unlike the entities above, deleting Contacts happens  immediately after clicking the button in the Danger Zone. Use responsibly.
