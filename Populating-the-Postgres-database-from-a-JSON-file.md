@@ -20,6 +20,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 | legal_status | String | optional | The conditions an organization is operating under; e.g. non-profit, private corporation or a government organization. |
 | licenses | Array of Strings | optional | A list of licenses an organization has obtained to operate legally. |
 | name | String | required | Name of the organization |
+| phones_attributes | array of objects | optional | Phone numbers for the organization. See [Phones](#wiki-phones) section for the columns in that table. |
 | tax_id | String | optional | Tax identifier, such as Federal Employer Identification Number. |
 | tax_status | String | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
 | website | String | optional | The organization's website |
