@@ -39,7 +39,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 | latitude | float | optional | Latitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | description | string | required | Description of services provided at the location |
-| emails | array of strings | optional | General Email addresses for location. Emails that belong to contacts should go in the Contact object. |
+| email | string | optional | General Email address for the location. Emails that belong to contacts should go in the Contact object. |
 | hours | string | optional | Hours of operation for the location |
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
@@ -48,7 +48,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 | regular_schedules_attributes | array of objects | optional | Regular hours of operation for the location. See [Regular Schedules](#wiki-regular-schedules) section for the columns in that table. |
 | short_desc | string | optional | Succinct description of services provided at the location. | 
 | transportation | string | optional | Public transportation options near the location |
-| urls | array of strings | optional | The location's website URLs. Must include "http://" or "https://" |
+| website | string | optional | The location's website URL. Must include "http://" or "https://" |
 | virtual | boolean | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
 
 ### Accessibility
