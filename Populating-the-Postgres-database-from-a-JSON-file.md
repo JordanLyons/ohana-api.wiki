@@ -40,7 +40,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | description | string | required | Description of services provided at the location |
 | email | string | optional | General Email address for the location. Emails that belong to contacts should go in the Contact object. |
-| hours | string | optional | Hours of operation for the location |
+| holiday_schedules_attributes | array of objects | optional | Holiday hours of operation for the location. See [Holiday Schedules](#wiki-holiday-schedules) section for the columns in that table. |
 | languages | array of strings | optional | Languages spoken at the location |
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
