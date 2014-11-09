@@ -21,10 +21,3 @@ To install and run the API on your computer, follow the instructions in the [REA
 
 ###Troubleshooting
 Installation errors and their solutions will go here. 
-
-###No longer applicable, but preserved for historical reference
-[[Installing MongoDB with MacPorts on OS X]]
-
-[[Populating the Mongo database from a JSON file]]
-
-[[Migrating Heroku deployment from MongoDB to Postgres]]
