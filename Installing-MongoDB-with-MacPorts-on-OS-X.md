@@ -27,7 +27,7 @@
  At the Terminal, enter `sudo pico ~/.profile` and add the following to the end of the file. When done hit ctrl+x and save the file:
 
  ```
- alias mongostart="sudo mongod -f /opt/local/etc/mongodb/mongod.conf"
+ alias mongostart="sudo mongod -f /opt/local/etc/mongodb/mongod.conf --httpinterface"
  
  mongostop_func () {
     local mongopid=`less /opt/local/var/db/mongodb_data/mongod.lock`;
@@ -43,4 +43,4 @@
  ```
 
 6. **Start MongoDB** by typing `mongostart` at the Terminal and hitting return (to stop, type `mongostop` and hit return).
-7. **Test that MongoDB** is running by visiting `http://localhost:28017/` in a web browser. You should see a dashboard summarizing the running instance.
+7. **Test that MongoDB** is running by visiting `http://localhost:28017/` in a web browser. You should see a dashboard summarizing the running instance.  Note: this is turned off by default, but we've enabled it in our shell profile with the --httpinterface flag in step 5.  This should be disabled for production environments.  
