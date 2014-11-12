@@ -186,6 +186,7 @@ If your data includes service areas, and you want to validate your data against 
 | service_id | integer | required for CSV files only | The ID of the service that the regular schedule belongs to.
 | weekday | String or Integer | required | Can be either the full English weekday name, such as "Monday", or the 3-letter abbreviated name, such as "Fri", or a String or Integer from 1 to 7, where 1 is Monday.
 | opens_at | String | required | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
+| closes_at | String | required | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
 
 ## Holiday Schedules
 
