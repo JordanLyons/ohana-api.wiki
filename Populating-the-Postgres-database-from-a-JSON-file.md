@@ -82,8 +82,8 @@ One or more of the following strings:
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
 | location_id | integer | required for CSV files if the contact belongs to a location | The ID of the location that the contact belongs to.
-| organization_id | integer | required for CSV files if the contact belongs to an organization | The ID of the location that the contact belongs to.
-| service_id | integer | required for CSV files if the contact belongs to a service | The ID of the location that the contact belongs to.
+| organization_id | integer | required for CSV files if the contact belongs to an organization | The ID of the organization that the contact belongs to.
+| service_id | integer | required for CSV files if the contact belongs to a service | The ID of the service that the contact belongs to.
 | name | string | required | The Contact's full name |
 | title | string | optional | The Contact's title |
 | email | string | optional | The Contact's email address |
@@ -105,8 +105,10 @@ One or more of the following strings:
 ### Phones
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | integer | optional | The ID of the location that the phone belongs to.
-| contact_id | integer | optional | The ID of the contact that the phone belongs to.
+| location_id | integer | required for CSV files if the phone is meant to be added at the location level | The ID of the location that the phone belongs to.
+| contact_id | integer | required for CSV files if the phone is meant to be added at the contact level | The ID of the contact that the phone belongs to.
+| organization_id | integer | required for CSV files if the phone is meant to be added at the organization level | The ID of the organization that the phone belongs to.
+| service_id | integer | required for CSV files if the phone is meant to be added at the service level | The ID of the service that the phone belongs to.
 | number | string | required | The 10-digit US phone number. See examples of accepted formats below. |
 | vanity_number | string | optional | The 10-digit US phone number with vanity letters. For example: 703-555-HELP |
 | extension | string | optional | The phone number extension. Must only contain numbers. For example: "1234" |
