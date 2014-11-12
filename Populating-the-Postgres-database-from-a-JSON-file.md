@@ -41,7 +41,7 @@ Below are all the tables and fields/columns that are currently supported. They a
 | description | string | required | Description of services provided at the location |
 | email | string | optional | General Email address for the location. Emails that belong to contacts should go in the Contact object. |
 | holiday_schedules_attributes | array of objects | optional | Holiday hours of operation for the location. See [Holiday Schedules](#wiki-holiday-schedules) section for the columns in that table. |
-| languages | array of strings | optional | Languages spoken at the location |
+| languages | array of strings | optional | Languages spoken at the location. Full language names based on the ISO 639-1 standard. | |
 | mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
 | name | string | required | Name of the location |
 | phones_attributes | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
@@ -136,10 +136,8 @@ One or more of the following strings:
 |:-----|:-----|:---------|:-------|
 | location_id | integer | required for CSV files only | The ID of the location that the service belongs to.
 | program_id | integer | optional | The ID of the program that the service belongs to.
-| accepted_payments | Array of Strings | optional | Methods of payment for this service, such as `['Cash', 'Credit Card', 'Medicare']`. You can define the list of all possible payment methods in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L9-19). |
+| accepted_payments | Array of Strings | optional | Methods of payment for this service, such as `['Cash', 'Credit Card', 'Medicare']`. |
 | alternate_name | string | optional | Another name this Service might be known by. |
-| audience | string | optional | Group of people served |
-| category_ids | array of IDs | optional | Categories assigned to the service based on the Open Eligibility taxonomy. See the [Categories](#wiki-categories) section for more details. |
 | contacts_attributes | array of objects | optional | Points of contact at the service. See [Contacts](#wiki-contacts) section for the columns in that table. 
 | description | string | required | Description of the service provided |
 | eligibility | string | optional | Requirements to receive the service |
@@ -148,10 +146,10 @@ One or more of the following strings:
 | funding_sources | array of strings | optional | Source of funds used to support the service |
 | how_to_apply | string | required | Description of the service's application process |
 | keywords | array of strings | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). |
-| languages | array of strings | optional | Languages in which this service is provided. You can define the list of all possible languages in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L56-143). |
+| languages | array of strings | optional | Languages in which this service is provided. Full language names based on the ISO 639-1 standard. |
 | name | string | required | Name of the service |
 | regular_schedules_attributes | array of objects | optional | Regular hours of operation for the service. See [Regular Schedules](#wiki-regular-schedules) section for the columns in that table. |
-| required_documents | array of strings | optional | The documents that are required to receive this service. You can define the list of all possible documents in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L145-150). |
+| required_documents | array of strings | optional | The documents that are required to receive this service. |
 | service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
 | status | string | required | Must be one of 'active', 'defunct', or 'inactive'. |
 | wait | string | optional | Wait times associated with the service |
