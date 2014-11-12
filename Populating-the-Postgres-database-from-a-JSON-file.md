@@ -140,7 +140,7 @@ One or more of the following strings:
 | alternate_name | string | optional | Another name this Service might be known by. |
 | contacts_attributes | array of objects | optional | Points of contact at the service. See [Contacts](#wiki-contacts) section for the columns in that table. 
 | description | string | required | Description of the service provided |
-| eligibility | string | optional | Requirements to receive the service |
+| eligibility | string | optional | Who is this service intended for? |
 | email | string | optional | The service's main email address. |
 | fees | string | optional | Fees charged to receive the service |
 | funding_sources | array of strings | optional | Source of funds used to support the service |
