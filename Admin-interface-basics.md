@@ -53,3 +53,12 @@ Deleting a Service will delete all of its Contacts, all of its Regular Schedules
 
 ## Contacts
 Deleting a Contact will delete all of its Phones. Unlike the entities above, deleting Contacts happens  immediately after clicking the button in the Danger Zone. Use responsibly.
+
+# Editing Entities
+## Changing the Organization associated with a Service or Location
+* Click the "Add new location" button
+* Select the correct Organization at the top of the form
+* Fill out the rest of the details for this location, and click the "Create location" button
+* Click the link for your new location
+* Add Contacts and Services to it
+* Go to the original "bad" location and delete it.
