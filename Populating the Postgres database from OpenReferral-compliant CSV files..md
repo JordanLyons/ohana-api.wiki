@@ -1,32 +1,25 @@
-Currently, the DB is populated by [importing the data from a text file](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/setup_db.rake) where each line is a JSON object.
+In order to import your data into Ohana API, you must first prepare a set of CSV files that adhere to the [OpenReferral](https://docs.google.com/a/codeforamerica.org/document/d/1xTqNm3ShgL6vQtknMmkCNJeWapekrLxd1qpEa8WiEIk/edit?pli=1#) specification.
 
-**Note that our goal is to replace this JSON-based import script with one that accepts Open Referral-compliant CSV files. We are currently working towards that goal. See [issue #243](https://github.com/codeforamerica/ohana-api/issues/243) for more details.**
+Below is a list of all the CSV tables that you will need to prepare, along with a description of the columns in each table. We also have a Google Spreadsheets [template](https://docs.google.com/a/codeforamerica.org/spreadsheets/d/1qkysLj5MAAvaysuac_9H0hOvTAb1aJEMhUVJAECmj2c/edit?pli=1#gid=1983571683) you can use to fill in your data. If you end up using the template, make sure to delete the first row (the one containing instructions) before exporting the file, and rename the file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`.
 
-The import script expects the file to contain one JSON object per line, without any commas or spaces in between the lines. Each JSON object represents one organization, and all of its locations, and all of the services available at each location. To create associated objects for an entity, add `_attributes` to the end of the association's key. For example, a Location can have many Phones. To create phones for a particular location, the JSON key would be called `phones_attributes`. Take a look at [sample_data.txt](https://github.com/codeforamerica/ohana-api/blob/master/data/sample_data.txt) for a working example.
+## organizations.csv
 
-Below are all the tables and fields/columns that are currently supported. They are meant to be based on the [OpenReferral](https://docs.google.com/a/codeforamerica.org/document/d/1xTqNm3ShgL6vQtknMmkCNJeWapekrLxd1qpEa8WiEIk/edit?pli=1#) specification. Updating the API to match the spec is a [work in progress](https://github.com/codeforamerica/ohana-api/issues/236) since the spec is still being developed.
-
-## Organization
-
-| Name | Type | Requirement | Details |
+| Name | Format | Requirement | Details |
 |:-----|:-----|:---------|:-------|
-| accreditations | Array of Strings | optional | A list of accreditations an organization has received. |
-| alternate_name | String | optional | Another name this organization might be known by. |
-| contacts_attributes | array of objects | optional | Points of contact at the organization. See [Contacts](#wiki-contacts) section for the columns in that table. 
-| date_incorporated | Date | optional | The date this organization was incorporated. |
-| description | String | required | A description of what the organization does. |
-| email | String | optional | The organization's primary email. |
-| funding_sources | Array of Strings | optional | A list of sources of funds for an organization. |
-| legal_status | String | optional | The conditions an organization is operating under; e.g. non-profit, private corporation or a government organization. |
-| licenses | Array of Strings | optional | A list of licenses an organization has obtained to operate legally. |
-| name | String | required | Name of the organization |
-| phones_attributes | array of objects | optional | Phone numbers for the organization. See [Phones](#wiki-phones) section for the columns in that table. |
-| tax_id | String | optional | Tax identifier, such as Federal Employer Identification Number. |
-| tax_status | String | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
-| website | String | optional | The organization's website |
+| accreditations | Comma-separated | optional | A list of accreditations an organization has received. |
+| alternate_name | | optional | Another name this organization might be known by. |
+| date_incorporated | US date format by default for slash-separated dates, such as `1/24/14` and `1/24/2014`. Spelled out dates are also accepted, such as `December 5, 2014`. | optional | The date this organization was incorporated. |
+| description | | required | A description of what the organization does. |
+| email | | optional | The organization's primary email. |
+| funding_sources | Comma-separated | optional | A list of sources of funds for an organization. |
+| legal_status | | optional | The conditions an organization is operating under; e.g. non-profit, private corporation or a government organization. |
+| licenses | Comma-separated | optional | A list of licenses an organization has obtained to operate legally. |
+| name | | required | Name of the organization |
+| tax_id | | optional | Tax identifier, such as Federal Employer Identification Number. |
+| tax_status | | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
+| website | Must include `http://` or `https://` | optional | The organization's website |
 
-
-## Location
+## locations.csv
 
 | Name | Type | Requirement | Details |
 |:-----|:-----|:---------|:-------|
