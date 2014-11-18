@@ -140,7 +140,7 @@ One or more of the following strings:
 | required_documents | optional | The documents that are required to receive this service. Multiple entries must be comma-separated. |
 | service_areas | optional | Cities and Counties served. Multiple entries must be comma-separated. See [Service Areas](#wiki-service-areas) section for more details. |
 | status | required | Must be one of `active`, `defunct`, or `inactive`. |
-| wait | optional | Wait times associated with the service |
+| wait_time | optional | Wait times associated with the service |
 | website | optional | The service's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
 
 ### Service Areas
