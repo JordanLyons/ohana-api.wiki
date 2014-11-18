@@ -8,7 +8,7 @@ For each table, it is extremely important that the `id` column be sorted in asce
 
 | Column | Requirement | Details |
 |:-----|:---------|:-------|
-| accreditations | optional | A list of accreditations an organization has received. Multiple entries must be comma-separated. |
+| accreditations | optional | A list of accreditations an organization has received. Multiple entries must be comma-separated.
 | alternate_name | optional | Another name this organization might be known by. |
 | date_incorporated | optional | The date this organization was incorporated. By default, the format for slash-separated dates is assumed to be in `month/day/year` format, such as `1/24/14` and `1/24/2014`. Spelled out dates are also accepted, such as `December 5, 2014`. If you wish to use the `day/month/year` format, you must first update the `date_format` option in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L174-184) to `%d/%m/`. |
 | description | required | A description of what the organization does. |
@@ -26,7 +26,7 @@ For each table, it is extremely important that the `id` column be sorted in asce
 | Column | Requirement | Details |
 |:-----|:---------|:-------|
 | organization_id | required | The ID of the organization that the location belongs to.
-| accessibility | optional | Accessibility options available at the location. Multiple entries must be comma-separated. See the String column in the [Accessibility](#wiki-accessibility) section for accepted values. | |
+| accessibility | optional | Accessibility options available at the location. Multiple entries must be comma-separated. See the String column in the [Accessibility](#wiki-accessibility) section for accepted values. |
 | admin_emails | optional | Email addresses for the people allowed to administer the location (via the Ohana API Admin interface for example). Multiple entries must be comma-separated. |
 | alternate_name | optional | Another name this location might be known by. |
 | description | required | Description of services provided at the location |
