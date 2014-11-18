@@ -4,6 +4,8 @@ Below is a list of all the CSV tables you will need to prepare, along with a des
 
 For each table, it is extremely important that the `id` column be sorted in ascending order, starting with 1, and with no number skips between rows.
 
+One your CSV files are ready, follow the [installation instructions](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#uploading-and-validating-your-own-data) to import them into the database.
+
 ## organizations.csv (required)
 
 | Column | Requirement | Details |
