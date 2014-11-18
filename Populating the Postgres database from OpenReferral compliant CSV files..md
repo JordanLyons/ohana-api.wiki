@@ -33,7 +33,7 @@ For each table, it is extremely important that the `id` column be sorted in asce
 | email | optional | General Email address for the location. Emails that belong to contacts should go in the `contacts.csv` table. |
 | languages | optional | Languages spoken at the location. Full language names based on the ISO 639-1 standard, such as `English`, `French`, `Arabic`. Multiple entries must be comma-separated. |
 | latitude | optional | The location's latitude. Must be a valid WGS 84 latitude. Note that the app automatically geocodes addresses if your data doesn't include latitude and longitude. |
-| longitude | float | optional | The location's longitude. Must be a valid WGS 84 longitude. Note that the app automatically geocodes addresses if your data doesn't include latitude and longitude.
+| longitude | optional | The location's longitude. Must be a valid WGS 84 longitude. Note that the app automatically geocodes addresses if your data doesn't include latitude and longitude.
 | name | required | Name of the location |
 | short_desc | optional | Succinct description of services provided at the location. | 
 | transportation | optional | Public transportation options near the location |
