@@ -19,7 +19,7 @@ For each table, it is extremely important that the `id` column be sorted in asce
 | name | required | Name of the organization |
 | tax_id | optional | Tax identifier, such as Federal Employer Identification Number. |
 | tax_status | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
-| website | optional | The organization's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. See http://www.w3.org/Addressing/URL/4_URI_Recommentations.html for a description of how to create fully qualified URL values. |
+| website | optional | The organization's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
 
 ## locations.csv (required)
 
@@ -37,7 +37,7 @@ For each table, it is extremely important that the `id` column be sorted in asce
 | name | required | Name of the location |
 | short_desc | optional | Succinct description of services provided at the location. | 
 | transportation | optional | Public transportation options near the location |
-| website | optional | The location's website URL. |
+| website | optional | The location's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
 | virtual | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. Accepted values are: `TRUE`, `FALSE`, `true`, `false`, `1`, or `0`. |
 
 ### Accessibility
@@ -139,7 +139,7 @@ One or more of the following strings:
 | service_areas | optional | Cities and Counties served. Multiple entries must be comma-separated. See [Service Areas](#wiki-service-areas) section for more details. |
 | status | required | Must be one of 'active', 'defunct', or 'inactive'. |
 | wait | optional | Wait times associated with the service |
-| website | optional | The service's website. Must be a fully qualified URL that includes http:// or https://, and any special characters in the URL must be correctly escaped. See http://www.w3.org/Addressing/URL/4_URI_Recommentations.html for a description of how to create fully qualified URL values. |
+| website | optional | The service's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
 
 ### Categories
 By default, this app uses the [Open Eligibility](http://openeligibility.org) taxonomy to assign [Categories](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) to Services.
