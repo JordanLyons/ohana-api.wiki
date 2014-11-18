@@ -1,6 +1,6 @@
 In order to import your data into Ohana API, you must first prepare a set of CSV files that adhere to the [OpenReferral](https://docs.google.com/a/codeforamerica.org/document/d/1xTqNm3ShgL6vQtknMmkCNJeWapekrLxd1qpEa8WiEIk/edit?pli=1#) specification.
 
-Below is a list of all the CSV tables that you will need to prepare, along with a description of the columns in each table. We also have a Google Spreadsheets [template](https://docs.google.com/a/codeforamerica.org/spreadsheets/d/1qkysLj5MAAvaysuac_9H0hOvTAb1aJEMhUVJAECmj2c/edit?pli=1#gid=1983571683) you can use to fill in your data. If you end up using the template, make sure to delete the first row (the one containing instructions) before exporting the file, and rename the file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`.
+Below is a list of all the CSV tables you will need to prepare, along with a description of the columns in each table. We also have a Google Spreadsheets [template](https://docs.google.com/a/codeforamerica.org/spreadsheets/d/1qkysLj5MAAvaysuac_9H0hOvTAb1aJEMhUVJAECmj2c/edit?pli=1#gid=1983571683) you can use to fill in your data. If you end up using the template, make sure to delete the first row (the one containing instructions) before exporting the file, and rename the file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`.
 
 For each table, it is extremely important that the `id` column be sorted in ascending order, starting with 1, and with no number skips between rows.
 
@@ -70,40 +70,39 @@ One or more of the following strings:
 ### contacts.csv
 | Column | Format | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | | required for CSV files if the contact belongs to a location | The ID of the location that the contact belongs to.
-| organization_id | integer | required for CSV files if the contact belongs to an organization | The ID of the organization that the contact belongs to.
-| service_id | integer | required for CSV files if the contact belongs to a service | The ID of the service that the contact belongs to.
-| name | string | required | The Contact's full name |
-| title | string | optional | The Contact's title |
-| email | string | optional | The Contact's email address |
-| department | string | optional | The department where the Contact works. |
-| phones_attributes | array of objects | optional | Phone numbers for the Contact. See [Phones](#wiki-phones) section for the columns in that table. |
+| location_id | | required if the contact belongs to a location | The ID of the location that the contact belongs to.
+| organization_id | | required if the contact belongs to an organization | The ID of the organization that the contact belongs to.
+| service_id | | required if the contact belongs to a service | The ID of the service that the contact belongs to.
+| name | | required | The Contact's full name |
+| title | | optional | The Contact's title |
+| email | | optional | The Contact's email address |
+| department | | optional | The department where the Contact works. |
 
-### Mail Address
+### mail_addresses.csv
 | Name | Type | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | integer | optional | The ID of the location that the mail address belongs to.
-| attention | string | optional | Name of person or organization receiving mail |
-| street_1 | string | required | The primary part of the Street Address |
-| street_2 | string | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
-| city | string | required | The City name |
-| state | string | required | 2-letter US state abbreviation |
-| postal_code | string | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
-| country_code | string | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code |
+| location_id | | required if the mail_address belongs to a location | The ID of the location that the mail address belongs to.
+| attention | | optional | Name of person or organization receiving mail |
+| street_1 | | required | The primary part of the Street Address |
+| street_2 | | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
+| city | | required | The City name |
+| state | The 2-letter capitalized US state abbreviation, such as `CA`. | required | |
+| postal_code | | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: `94025-9881`. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
+| country_code | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code | required |  |
 
-### Phones
-| Name | Type | Requirement | Detail |
+### phones.csv
+| Column | Format | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files if the phone is meant to be added at the location level | The ID of the location that the phone belongs to.
-| contact_id | integer | required for CSV files if the phone is meant to be added at the contact level | The ID of the contact that the phone belongs to.
-| organization_id | integer | required for CSV files if the phone is meant to be added at the organization level | The ID of the organization that the phone belongs to.
-| service_id | integer | required for CSV files if the phone is meant to be added at the service level | The ID of the service that the phone belongs to.
-| number | string | required | The 10-digit US phone number. See examples of accepted formats below. |
-| vanity_number | string | optional | The 10-digit US phone number with vanity letters. For example: 703-555-HELP |
-| extension | string | optional | The phone number extension. Must only contain numbers. For example: "1234" |
-| department | string | optional | The department this phone number reaches. |
-| number_type | string | required | Can be one of these four values: `fax`, `voice`, `hotline`, `tty`. |
-| country_prefix | string | optional | The country prefix code, such as `+1` for the USA. |
+| location_id | | required if the phone is meant to be added at the location level | The ID of the location that the phone belongs to.
+| contact_id | | required if the phone is meant to be added at the contact level | The ID of the contact that the phone belongs to.
+| organization_id | | required if the phone is meant to be added at the organization level | The ID of the organization that the phone belongs to.
+| service_id | | required for CSV files if the phone is meant to be added at the service level | The ID of the service that the phone belongs to.
+| number | | required | The 10-digit US phone number. See examples of accepted formats below. |
+| vanity_number | Example format: `703-555-HELP` | optional | The 10-digit US phone number with vanity letters.  |
+| extension | Must only contain numbers. For example: `1234` | optional | The phone number extension. |
+| department | | optional | The department this phone number reaches. |
+| number_type | Must be one of these four values: `fax`, `voice`, `hotline`, `tty`. | required | The type that best describes the number. |
+| country_prefix | Must only contain numbers, such as `1` for the USA. | optional | The country prefix code. |
 
 #### Accepted formats for US phone numbers:
 
