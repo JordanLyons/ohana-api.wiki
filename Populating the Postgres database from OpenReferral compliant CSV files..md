@@ -2,9 +2,11 @@ In order to import your data into Ohana API, you must first prepare a set of CSV
 
 Below is a list of all the CSV tables that you will need to prepare, along with a description of the columns in each table. We also have a Google Spreadsheets [template](https://docs.google.com/a/codeforamerica.org/spreadsheets/d/1qkysLj5MAAvaysuac_9H0hOvTAb1aJEMhUVJAECmj2c/edit?pli=1#gid=1983571683) you can use to fill in your data. If you end up using the template, make sure to delete the first row (the one containing instructions) before exporting the file, and rename the file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`.
 
+For each table, it is extremely important that the `id` column be sorted in ascending order, starting with 1, and with no number skips between rows.
+
 ## organizations.csv
 
-| Name | Format | Requirement | Details |
+| Column | Format | Requirement | Details |
 |:-----|:-----|:---------|:-------|
 | accreditations | Comma-separated | optional | A list of accreditations an organization has received. |
 | alternate_name | | optional | Another name this organization might be known by. |
@@ -21,28 +23,22 @@ Below is a list of all the CSV tables that you will need to prepare, along with 
 
 ## locations.csv
 
-| Name | Type | Requirement | Details |
+| Column | Format | Requirement | Details |
 |:-----|:-----|:---------|:-------|
-| organization_id | integer | required for CSV files only | The ID of the organization that the location belongs to.
-| accessibility | array of strings | optional | Accessibility options available at the location. See [Accessibility](#wiki-accessibility) section for accepted values. |
-| address_attributes | object | required unless the location is marked as virtual | Physical address of location. See [Address](#wiki-address) section for the columns in that table. |
-| admin_emails | array of strings | optional | Email address for a person allowed to administer the location (via the Ohana API Admin interface for example). |
-| alternate_name | String | optional | Another name this location might be known by. |
-| contacts_attributes | array of objects | optional | Points of contact at the location. See [Contacts](#wiki-contacts) section for the columns in that table. |
+| organization_id | | required | The ID of the organization that the location belongs to.
+| accessibility | Comma-separated. See the String column in the [Accessibility](#wiki-accessibility) section for accepted values. | optional | Accessibility options available at the location. |
+| admin_emails | Comma-separated | optional | Email addresses for the people allowed to administer the location (via the Ohana API Admin interface for example). |
+| alternate_name | | optional | Another name this location might be known by. |
+| description | | required | Description of services provided at the location |
+| email | | optional | General Email address for the location. Emails that belong to contacts should go in the `contacts.csv` table. |
+| languages | Comma-separated | optional | Languages spoken at the location. Full language names based on the ISO 639-1 standard, such as `English`, `French`, `Arabic`. |
 | latitude | float | optional | Latitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
 | longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
-| description | string | required | Description of services provided at the location |
-| email | string | optional | General Email address for the location. Emails that belong to contacts should go in the Contact object. |
-| holiday_schedules_attributes | array of objects | optional | Holiday hours of operation for the location. See [Holiday Schedules](#wiki-holiday-schedules) section for the columns in that table. |
-| languages | array of strings | optional | Languages spoken at the location. Full language names based on the ISO 639-1 standard. | |
-| mail_address_attributes | object | optional | Mailing address of location.  See [Mail Address](#wiki-mail-address) section for the columns in that table. |
-| name | string | required | Name of the location |
-| phones_attributes | array of objects | optional | Phone numbers for the location. See [Phones](#wiki-phones) section for the columns in that table. |
-| regular_schedules_attributes | array of objects | optional | Regular hours of operation for the location. See [Regular Schedules](#wiki-regular-schedules) section for the columns in that table. |
-| short_desc | string | optional | Succinct description of services provided at the location. | 
-| transportation | string | optional | Public transportation options near the location |
-| website | string | optional | The location's website URL. Must include "http://" or "https://" |
-| virtual | boolean | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
+| name | | required | Name of the location |
+| short_desc | | optional | Succinct description of services provided at the location. | 
+| transportation | | optional | Public transportation options near the location |
+| website | Must include `http://` or `https://` | optional | The location's website URL. |
+| virtual | Accepted values are: `TRUE`, `FALSE`, `true`, `false`, `1`, or `0`. | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
 
 ### Accessibility
 One or more of the following strings:
@@ -60,21 +56,21 @@ One or more of the following strings:
 | "wheelchair" | Wheelchairs available |
 | "wheelchair_van" | Wheelchair-accessible van available |
 
-### Address
-| Name | Type | Requirement | Detail |
+### addresses.csv
+| Column | Format | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files only if the location is not virtual | The ID of the location that the address belongs to.
-| street_1 | string | required | The primary part of the Street Address |
-| street_2 | string | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
-| city | string | required | The City name |
-| state | string | required | 2-letter US state abbreviation |
-| postal_code | string | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: 94025-9881. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
-| country_code | string | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code |
+| location_id | | required if the location is not virtual | The ID of the location that the address belongs to.
+| street_1 | | required | The primary part of the Street Address |
+| street_2 | | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
+| city | | required | The City name |
+| state | The 2-letter capitalized US state abbreviation, such as `CA`. | required | |
+| postal_code | | required | A valid postal code. Note that the API currently assumes this will be a US 5-digit ZIP code. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
+| country_code | | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code, such as `US`. |
 
-### Contacts
-| Name | Type | Requirement | Detail |
+### contacts.csv
+| Column | Format | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files if the contact belongs to a location | The ID of the location that the contact belongs to.
+| location_id | | required for CSV files if the contact belongs to a location | The ID of the location that the contact belongs to.
 | organization_id | integer | required for CSV files if the contact belongs to an organization | The ID of the organization that the contact belongs to.
 | service_id | integer | required for CSV files if the contact belongs to a service | The ID of the service that the contact belongs to.
 | name | string | required | The Contact's full name |
