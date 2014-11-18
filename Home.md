@@ -2,7 +2,7 @@
 
 To install and run the API on your computer, follow the instructions in the [README](https://github.com/codeforamerica/ohana-api#installation).
 
-[[Populating the Postgres database from a JSON file]]
+[[Populating the Postgres database from OpenReferral compliant CSV files.]]
 
 [[Installing PostgreSQL with MacPorts on OS X]]
 
