@@ -137,51 +137,39 @@ One or more of the following strings:
 | name | required | Name of the service |
 | required_documents | optional | The documents that are required to receive this service. Multiple entries must be comma-separated. |
 | service_areas | optional | Cities and Counties served. Multiple entries must be comma-separated. See [Service Areas](#wiki-service-areas) section for more details. |
-| status | required | Must be one of 'active', 'defunct', or 'inactive'. |
+| status | required | Must be one of `active`, `defunct`, or `inactive`. |
 | wait | optional | Wait times associated with the service |
 | website | optional | The service's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
-
-### Categories
-By default, this app uses the [Open Eligibility](http://openeligibility.org) taxonomy to assign [Categories](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) to Services.
-
-The easiest way to assign categories to a service is to use the [Ohana API Admin](https://github.com/codeforamerica/ohana-api) interface, after you've imported your data.
-
-The [Category](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) model is organized as a tree structure using the [Ancestry](https://github.com/stefankroes/ancestry) gem and consists of the following fields (in addition to the ones automatically created by the Ancestry gem):
-
-| Name | Type | Requirement | Detail |
-|:-----|:-----|:---------|:-------|
-| oe_id | string | required | The ID from the Open Eligibility XML |
-| name | string | required | The Open Eligibility Category Name |
 
 ### Service Areas
 If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L152-172) before you populate the DB.
 
-## Programs
+## programs.csv (optional)
 
-| Name | Type | Requirement | Detail |
-|:-----|:-----|:---------|:-------|
-| organization_id | integer | required for CSV files only | The ID of the organization that the program belongs to.
-| name | String | required | The name of the program
-| alternate_name | String | optional | Another name the program might be known by.
+| Column | Requirement | Detail |
+|:-----|:---------|:-------|
+| organization_id | required for CSV files only | The ID of the organization that the program belongs to.
+| name | required | The name of the program.
+| alternate_name | optional | Another name the program might be known by.
 
-## Regular Schedules
+## regular_schedules.csv (required)
 
-| Name | Type | Requirement | Detail |
-|:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files only | The ID of the location that the regular schedule belongs to.
-| service_id | integer | required for CSV files only | The ID of the service that the regular schedule belongs to.
-| weekday | String or Integer | required | Can be either the full English weekday name, such as "Monday", or the 3-letter abbreviated name, such as "Fri", or a String or Integer from 1 to 7, where 1 is Monday.
-| opens_at | String | required | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
-| closes_at | String | required | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
+| Column | Requirement | Detail |
+|:-----|:---------|:-------|
+| location_id | required if the schedule is for a location | The ID of the location that the regular schedule belongs to.
+| service_id | required if the schedule is for a service | The ID of the service that the regular schedule belongs to.
+| weekday | required | Can be either the full English weekday name, such as `Monday`, or the 3-letter abbreviated name, such as `Fri`, or a String or Integer from 1 to 7, where 1 is Monday.
+| opens_at | required | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
+| closes_at | required | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
 
-## Holiday Schedules
+## holiday_schedules.csv (required)
 
-| Name | Type | Requirement | Detail |
-|:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files only | The ID of the location that the regular schedule belongs to.
-| service_id | integer | required for CSV files only | The ID of the service that the regular schedule belongs to.
-| start_date | String | required | The date when the holiday schedule or modified operating hours start taking effect. The year must be included, in this format: `December 24, 2014`.
-| end_date | String | required | The date when the holiday schedule or modified operating hours stop taking effect. The year must be included, in this format: `December 24, 2014`.
-| closed | String | required | Can be either be "true" or "false". It specifies whether the location or service is closed (true) or open (false) during the specified dates.
-| opens_at | String | required if `closed` is `false` | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
-| closes_at | String | required if `closed` is `false` | Can be the time in 24-hour format, such as "09:30", "8:00", "17:00", or in AM/PM format, such as "8am" and "5pm".
+| Column | Requirement | Detail |
+|:-----|:---------|:-------|
+| location_id | required if the schedule is for a location | The ID of the location that the regular schedule belongs to.
+| service_id | required if the schedule is for a service | The ID of the service that the regular schedule belongs to.
+| start_date | required | The date when the holiday schedule or modified operating hours **start** taking effect. The year must be included. Accepted formats are `12/24/2014`, `12/24/14`, and `December 24, 2014`. If you wish to use the `day/month/year` format, you must first update the `date_format` option in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L174-184) to `%d/%m/`.
+| end_date | required | The date when the holiday schedule or modified operating hours **stop** taking effect. The year must be included. Accepted formats are `12/24/2014`, `12/24/14`, and `December 24, 2014`. If you wish to use the `day/month/year` format, you must first update the `date_format` option in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L174-184) to `%d/%m/`.
+| closed | required | It specifies whether the location or service is closed (true) or open (false) during the specified dates. Accepted values are one of: `TRUE`, `true`, `FALSE`, `false`, `1`, or `0`. 
+| opens_at | required if `closed` is `false` | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
+| closes_at | required if `closed` is `false` | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
