@@ -118,30 +118,28 @@ One or more of the following strings:
 
 (123)456-7890
 
-## Services
+## services.csv (required)
 
-| Name | Type | Requirement | Detail |
-|:-----|:-----|:---------|:-------|
-| location_id | integer | required for CSV files only | The ID of the location that the service belongs to.
-| program_id | integer | optional | The ID of the program that the service belongs to.
-| accepted_payments | Array of Strings | optional | Methods of payment for this service, such as `['Cash', 'Credit Card', 'Medicare']`. |
-| alternate_name | string | optional | Another name this Service might be known by. |
-| contacts_attributes | array of objects | optional | Points of contact at the service. See [Contacts](#wiki-contacts) section for the columns in that table. 
-| description | string | required | Description of the service provided |
-| eligibility | string | optional | Who is this service intended for? |
-| email | string | optional | The service's main email address. |
-| fees | string | optional | Fees charged to receive the service |
-| funding_sources | array of strings | optional | Source of funds used to support the service |
-| how_to_apply | string | required | Description of the service's application process |
-| keywords | array of strings | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). |
-| languages | array of strings | optional | Languages in which this service is provided. Full language names based on the ISO 639-1 standard. |
-| name | string | required | Name of the service |
-| regular_schedules_attributes | array of objects | optional | Regular hours of operation for the service. See [Regular Schedules](#wiki-regular-schedules) section for the columns in that table. |
-| required_documents | array of strings | optional | The documents that are required to receive this service. |
-| service_areas | array of strings | optional | Cities and Counties served. See [Service Areas](#wiki-service-areas) section for more details. |
-| status | string | required | Must be one of 'active', 'defunct', or 'inactive'. |
-| wait | string | optional | Wait times associated with the service |
-| website | string | optional | The service's website. Must include "http://" or "https://" |
+| Column | Requirement | Detail |
+|:-----|:---------|:-------|
+| location_id | required | The ID of the location that the service belongs to.
+| program_id | optional | The ID of the program that the service belongs to.
+| accepted_payments | optional | Methods of payment for this service. Multiple entries must be comma-separated, such as `"Cash, Credit Card, Medicare"`. |
+| alternate_name | optional | Another name this Service might be known by. |
+| description | required | Description of the service provided |
+| eligibility | optional | Who is this service intended for? |
+| email | optional | The service's main email address. |
+| fees | optional | Fees charged to receive the service |
+| funding_sources | optional | Source of funds used to support the service. Multiple entries must be comma-separated. |
+| how_to_apply | required | Description of the service's application process |
+| keywords | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). Multiple entries must be comma-separated. |
+| languages | optional | Languages in which this service is provided. Full language names based on the ISO 639-1 standard. Multiple entries must be comma-separated. |
+| name | required | Name of the service |
+| required_documents | optional | The documents that are required to receive this service. Multiple entries must be comma-separated. |
+| service_areas | optional | Cities and Counties served. Multiple entries must be comma-separated. See [Service Areas](#wiki-service-areas) section for more details. |
+| status | required | Must be one of 'active', 'defunct', or 'inactive'. |
+| wait | optional | Wait times associated with the service |
+| website | optional | The service's website. Must be a fully qualified URL that includes http:// or https://, and any special characters in the URL must be correctly escaped. See http://www.w3.org/Addressing/URL/4_URI_Recommentations.html for a description of how to create fully qualified URL values. |
 
 ### Categories
 By default, this app uses the [Open Eligibility](http://openeligibility.org) taxonomy to assign [Categories](https://github.com/codeforamerica/ohana-api/blob/master/app/models/category.rb) to Services.
