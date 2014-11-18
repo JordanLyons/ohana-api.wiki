@@ -6,7 +6,7 @@ For each table, it is extremely important that the `id` column be sorted in asce
 
 ## organizations.csv
 
-| Column Name | Requirement | Details |
+| Column | Requirement | Details |
 |:------------|:------------|:-----------------------|
 | accreditations | optional | A list of accreditations an organization has received. Multiple entries must be comma-separated. |
 | alternate_name | optional | Another name this organization might be known by. |
