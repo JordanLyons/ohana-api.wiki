@@ -23,22 +23,22 @@ For each table, it is extremely important that the `id` column be sorted in asce
 
 ## locations.csv
 
-| Column | Format | Requirement | Details |
-|:-----|:-----|:---------|:-------|
-| organization_id | | required | The ID of the organization that the location belongs to.
-| accessibility | Comma-separated. See the String column in the [Accessibility](#wiki-accessibility) section for accepted values. | optional | Accessibility options available at the location. |
-| admin_emails | Comma-separated | optional | Email addresses for the people allowed to administer the location (via the Ohana API Admin interface for example). |
-| alternate_name | | optional | Another name this location might be known by. |
-| description | | required | Description of services provided at the location |
-| email | | optional | General Email address for the location. Emails that belong to contacts should go in the `contacts.csv` table. |
-| languages | Comma-separated | optional | Languages spoken at the location. Full language names based on the ISO 639-1 standard, such as `English`, `French`, `Arabic`. |
-| latitude | float | optional | Latitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
-| longitude | float | optional | Longitude portion of the location's coordinates. Note that the app automatically geocodes addresses if the data doesn't include coordinates |
-| name | | required | Name of the location |
-| short_desc | | optional | Succinct description of services provided at the location. | 
-| transportation | | optional | Public transportation options near the location |
-| website | Must include `http://` or `https://` | optional | The location's website URL. |
-| virtual | Accepted values are: `TRUE`, `FALSE`, `true`, `false`, `1`, or `0`. | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. |
+| Column | Requirement | Details |
+|:-----|:---------|:-------|
+| organization_id | required | The ID of the organization that the location belongs to.
+| accessibility | optional | Accessibility options available at the location. Multiple entries must be comma-separated. See the String column in the [Accessibility](#wiki-accessibility) section for accepted values. | |
+| admin_emails | optional | Email addresses for the people allowed to administer the location (via the Ohana API Admin interface for example). Multiple entries must be comma-separated. |
+| alternate_name | optional | Another name this location might be known by. |
+| description | required | Description of services provided at the location |
+| email | optional | General Email address for the location. Emails that belong to contacts should go in the `contacts.csv` table. |
+| languages | optional | Languages spoken at the location. Full language names based on the ISO 639-1 standard, such as `English`, `French`, `Arabic`. Multiple entries must be comma-separated. |
+| latitude | optional | The location's latitude. Must be a valid WGS 84 latitude. Note that the app automatically geocodes addresses if your data doesn't include latitude and longitude. |
+| longitude | float | optional | The location's longitude. Must be a valid WGS 84 longitude. Note that the app automatically geocodes addresses if your data doesn't include latitude and longitude.
+| name | required | Name of the location |
+| short_desc | optional | Succinct description of services provided at the location. | 
+| transportation | optional | Public transportation options near the location |
+| website | optional | The location's website URL. |
+| virtual | required if the location does not have a physical address | Whether or not the location has a physical address. If `false`, it must have an address associated with it. The default value is `false`. Accepted values are: `TRUE`, `FALSE`, `true`, `false`, `1`, or `0`. |
 
 ### Accessibility
 One or more of the following strings:
