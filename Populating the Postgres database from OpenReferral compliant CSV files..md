@@ -6,20 +6,20 @@ For each table, it is extremely important that the `id` column be sorted in asce
 
 ## organizations.csv
 
-| Column | Format | Requirement | Details |
-|:-----|:-----|:---------|:-------|
-| accreditations | Comma-separated | optional | A list of accreditations an organization has received. |
-| alternate_name | | optional | Another name this organization might be known by. |
-| date_incorporated | US date format by default for slash-separated dates, such as `1/24/14` and `1/24/2014`. Spelled out dates are also accepted, such as `December 5, 2014`. | optional | The date this organization was incorporated. |
-| description | | required | A description of what the organization does. |
-| email | | optional | The organization's primary email. |
-| funding_sources | Comma-separated | optional | A list of sources of funds for an organization. |
-| legal_status | | optional | The conditions an organization is operating under; e.g. non-profit, private corporation or a government organization. |
-| licenses | Comma-separated | optional | A list of licenses an organization has obtained to operate legally. |
-| name | | required | Name of the organization |
-| tax_id | | optional | Tax identifier, such as Federal Employer Identification Number. |
-| tax_status | | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
-| website | Must include `http://` or `https://` | optional | The organization's website |
+| Column Name | Requirement | Details |
+|:------------|:------------|:--------|
+| accreditations | optional | A list of accreditations an organization has received. Multiple entries must be comma-separated. |
+| alternate_name | optional | Another name this organization might be known by. |
+| date_incorporated | optional | The date this organization was incorporated. By default, the format for slash-separated dates is assumed to be in `month/day/year` format, such as `1/24/14` and `1/24/2014`. Spelled out dates are also accepted, such as `December 5, 2014`. If you wish to use the `day/month/year` format, you must first update the `date_format` option in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L174-184) to `%d/%m/`. |
+| description | required | A description of what the organization does. |
+| email | optional | The organization's primary email. |
+| funding_sources | optional | A list of sources of funds for an organization. Multiple entries must be comma-separated. |
+| legal_status | optional | The conditions an organization is operating under; e.g. non-profit, private corporation or a government organization. |
+| licenses | optional | A list of licenses an organization has obtained to operate legally. Multiple entries must be comma-separated. |
+| name | required | Name of the organization |
+| tax_id | optional | Tax identifier, such as Federal Employer Identification Number. |
+| tax_status | optional | Internal Revenue Service tax designation, such as `501(c)(3)` for tax-exempt organizations. |
+| website | optional | The organization's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. See http://www.w3.org/Addressing/URL/4_URI_Recommentations.html for a description of how to create fully qualified URL values. |
 
 ## locations.csv
 
