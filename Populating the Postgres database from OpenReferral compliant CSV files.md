@@ -10,6 +10,7 @@ One your CSV files are ready, follow the [installation instructions](https://git
 
 | Column | Requirement | Details |
 |:-----|:---------|:-------|
+| id | required | The organization's unique id, starting at 1.
 | accreditations | optional | A list of accreditations an organization has received. Multiple entries must be comma-separated.
 | alternate_name | optional | Another name this organization might be known by. |
 | date_incorporated | optional | The date this organization was incorporated. By default, the format for slash-separated dates is assumed to be in `month/day/year` format, such as `1/24/14` and `1/24/2014`. Spelled out dates are also accepted, such as `December 5, 2014`. If you wish to use the `day/month/year` format, you must first update the `date_format` option in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L174-184) to `%d/%m/`. |
@@ -27,7 +28,8 @@ One your CSV files are ready, follow the [installation instructions](https://git
 
 | Column | Requirement | Details |
 |:-----|:---------|:-------|
-| organization_id | required | The ID of the organization that the location belongs to.
+| id | required | The location's unique id, starting at 1.
+| organization_id | required | The `id` of the organization that the location belongs to.
 | accessibility | optional | Accessibility options available at the location. Multiple entries must be comma-separated. See the String column in the [Accessibility](#wiki-accessibility) section for accepted values. |
 | admin_emails | optional | Email addresses for the people allowed to administer the location (via the Ohana API Admin interface for example). Multiple entries must be comma-separated. |
 | alternate_name | optional | Another name this location might be known by. |
@@ -61,7 +63,8 @@ One or more of the following strings:
 ### addresses.csv (required)
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
-| location_id | required if the location is not virtual | The ID of the location that the address belongs to.
+| id | required | The unique id for the address, starting at 1.
+| location_id | required if the location is not virtual | The `id` of the location that the address belongs to.
 | street_1 | required | The primary part of the Street Address |
 | street_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | required | The City name |
@@ -72,9 +75,10 @@ One or more of the following strings:
 ### contacts.csv (optional)
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
-| location_id | required if the contact belongs to a location | The ID of the location that the contact belongs to.
-| organization_id | required if the contact belongs to an organization | The ID of the organization that the contact belongs to.
-| service_id | required if the contact belongs to a service | The ID of the service that the contact belongs to.
+| id | required | The contact's unique id, starting at 1.
+| location_id | required if the contact belongs to a location | The `id` of the location that the contact belongs to.
+| organization_id | required if the contact belongs to an organization | The `id` of the organization that the contact belongs to.
+| service_id | required if the contact belongs to a service | The `id` of the service that the contact belongs to.
 | name | required | The Contact's full name |
 | title | optional | The Contact's title |
 | email | optional | The Contact's email address |
@@ -83,7 +87,8 @@ One or more of the following strings:
 ### mail_addresses.csv (optional)
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
-| location_id | required if the mail_address belongs to a location | The ID of the location that the mail address belongs to.
+| id | required | The unique id for the mailing address, starting at 1.
+| location_id | required if the mail_address belongs to a location | The `id` of the location that the mail address belongs to.
 | attention | optional | Name of person or organization receiving mail |
 | street_1 | required | The primary part of the Street Address |
 | street_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
@@ -95,6 +100,7 @@ One or more of the following strings:
 ### phones.csv (required)
 | Column | Requirement | Detail |
 |:-----|:-----|:---------|:-------|
+| id | required | The phone's unique id, starting at 1.
 | location_id | required if the phone is meant to be added at the location level | The ID of the location that the phone belongs to.
 | contact_id | required if the phone is meant to be added at the contact level | The ID of the contact that the phone belongs to.
 | organization_id | required if the phone is meant to be added at the organization level | The ID of the organization that the phone belongs to.
@@ -124,6 +130,7 @@ One or more of the following strings:
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
+| id | required | The service's unique id, starting at 1.
 | location_id | required | The ID of the location that the service belongs to.
 | program_id | optional | The ID of the program that the service belongs to.
 | accepted_payments | optional | Methods of payment for this service. Multiple entries must be comma-separated, such as `"Cash, Credit Card, Medicare"`. |
@@ -150,6 +157,7 @@ If your data includes service areas, and you want to validate your data against 
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
+| id | required | The program's unique id, starting at 1.
 | organization_id | required for CSV files only | The ID of the organization that the program belongs to.
 | name | required | The name of the program.
 | alternate_name | optional | Another name the program might be known by.
@@ -158,6 +166,7 @@ If your data includes service areas, and you want to validate your data against 
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
+| id | required | The regular schedule's unique id, starting at 1.
 | location_id | required if the schedule is for a location | The ID of the location that the regular schedule belongs to.
 | service_id | required if the schedule is for a service | The ID of the service that the regular schedule belongs to.
 | weekday | required | Can be either the full English weekday name, such as `Monday`, or the 3-letter abbreviated name, such as `Fri`, or a String or Integer from 1 to 7, where 1 is Monday.
@@ -168,6 +177,7 @@ If your data includes service areas, and you want to validate your data against 
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
+| id | required | The holiday schedule's unique id, starting at 1.
 | location_id | required if the schedule is for a location | The ID of the location that the regular schedule belongs to.
 | service_id | required if the schedule is for a service | The ID of the service that the regular schedule belongs to.
 | start_date | required | The date when the holiday schedule or modified operating hours **start** taking effect. The year must be included. Accepted formats are `12/24/2014`, `12/24/14`, and `December 24, 2014`. If you wish to use the `day/month/year` format, you must first update the `date_format` option in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L174-184) to `%d/%m/`.
