@@ -1,6 +1,6 @@
 In order to import your data into Ohana API, you must first prepare a set of CSV files that adhere to the [OpenReferral](https://docs.google.com/a/codeforamerica.org/document/d/1gmNS4pBvkX4cI2wtH3Qco3uGF4LLTq1OJ0Pb_CLuxlk/edit) specification.
 
-Below is a list of all the CSV tables you will need to prepare, along with a description of the columns in each table. We also have a Google Spreadsheets [template](https://docs.google.com/a/codeforamerica.org/document/d/1gmNS4pBvkX4cI2wtH3Qco3uGF4LLTq1OJ0Pb_CLuxlk/edit) that you can copy to your own account, and then use to fill in your data. If you end up using the template, make sure to rename the file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`.
+Below is a list of all the CSV tables you will need to prepare, along with a description of the columns in each table. We also have a Google Spreadsheets [template](https://docs.google.com/a/codeforamerica.org/document/d/1gmNS4pBvkX4cI2wtH3Qco3uGF4LLTq1OJ0Pb_CLuxlk/edit) that you can copy to your own account, and then use to fill in your data. If you end up using the template, make sure to rename each file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`.
 
 For each table, it is extremely important that the `id` column be sorted in ascending order, starting with 1, and with no number skips between rows.
 
