@@ -36,7 +36,7 @@ Read more about all the environment variables you can configure in [application.
 ## Populate the Heroku DB
 If you haven't already, export your database to the data directory:
 ```bash
-$ script/export
+$ script/export_prod_db
 ```
 This will create a filed called `ohana_api_development.dump` in the data folder.
 Upload this file somewhere secure online, such as on Amazon S3, which allows you to create
