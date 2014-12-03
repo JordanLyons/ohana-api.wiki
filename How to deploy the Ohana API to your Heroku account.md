@@ -38,7 +38,7 @@ If you haven't already, export your database to the data directory:
 ```bash
 $ script/export_prod_db
 ```
-This will create a filed called `ohana_api_development.dump` in the data folder.
+This will create a filed called `ohana_api_production.dump` in the data folder.
 Upload this file somewhere secure online, such as on Amazon S3, which allows you to create
 a temporary URL for the file that expires after a configurable amount of time. Read more about [importing to Heroku](https://devcenter.heroku.com/articles/heroku-postgres-import-export#import).
 
