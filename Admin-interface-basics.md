@@ -75,7 +75,7 @@ The fields that don't have default values are accreditations, licenses, and keyw
 ![Entering multiple values in a field](http://cl.ly/image/3D3E0L450W45/download/Screen%20Recording%202014-12-04%20at%2005.00%20PM.gif)
 
 ## Converting a field from freeform entry of multiple items into a selection of predefined items
-If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list in settings.yml. This kind of change requires a developer to implement. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made. 
+If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. This kind of change requires a developer to implement. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made. 
 
 ## Changing the Organization associated with a Location
 This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
