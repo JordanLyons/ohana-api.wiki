@@ -21,13 +21,25 @@ The app looks in the database for the domain name part of their email address (`
 ### For regular admins who sign in with a generic email, such as `john.doe@gmail.com`
 They will get access to entities that are associated with locations to which they have been added as an admin. If there are none, they can request access to a specific location by asking a super admin or someone who already has access to that location. An admin can be added to a location by visiting that location in the admin interface, then clicking the `Add a new admin email` button, entering the email address, and clicking the `Save changes & apply edits to database` button at the bottom of the page.
 
+The list of domain names that are considered to be generic is customizable in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L29-54).
+
 ## How to make a user a super admin
 For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation.
 
 # Creating Entities
 ## Organizations
 You must be a super admin to create a new organization. Once the organization is created, you can create Contacts for it by visiting the organization and scrolling all the way down to the Contacts section.
-To create a Location for an Organization, click the `Add a new location` button from the admin home page, then choose the Organization you wish to create this location for.
+To create a Location for an Organization:
+
+1. Click the `Add a new location` button from the admin home page
+
+2. Click inside the field labeled "Choose an organization", then start typing the name of the organization for which you wish to create a location
+
+3. Once results appear, select the one you want
+
+4. Fill out the rest of the form
+
+5. Click `Create Location`
 
 ## Programs
 Any admin who has access to at least one organization can create a new program. Once a program is created, a Service can be associated with it by visiting the Service, then selecting the Program it should be associated with at the top of the Service form. Easy access to all Services is provided on the admin home page.
@@ -55,7 +67,8 @@ Deleting a Service will delete all of its Contacts, all of its Regular Schedules
 Deleting a Contact will delete all of its Phones. Unlike the entities above, deleting Contacts happens  immediately after clicking the button in the Danger Zone. Use responsibly.
 
 # Editing Entities
-## Changing the Organization associated with a Service or Location
+## Changing the Organization associated with a Location
+This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
 * Click the "Add new location" button
 * Select the correct Organization at the top of the form
 * Fill out the rest of the details for this location, and click the "Create location" button
