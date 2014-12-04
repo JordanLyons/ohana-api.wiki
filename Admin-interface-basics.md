@@ -67,6 +67,13 @@ Deleting a Service will delete all of its Contacts, all of its Regular Schedules
 Deleting a Contact will delete all of its Phones. Unlike the entities above, deleting Contacts happens  immediately after clicking the button in the Danger Zone. Use responsibly.
 
 # Editing Entities
+## Ensuring data consistency
+Some fields allow you to enter multiple values, such as languages, funding sources, and service areas. To make sure that the data is entered consistently, and to eliminate the chance of duplicates and spelling errors, it is recommended that you define a list of accepted values in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml). Out of the box, values are already provided for accepted_payments, languages, required_documents, and valid_service_areas, but you are encouraged to edit them to suit your needs, and to add entries for other fields as you see fit.
+
+The fields that don't have default values are accreditations, licenses, and keywords. Values for those can be created on the spot by entering the term, then pressing the comma key on the keyboard.
+
+![Entering multiple values in a field](http://cl.ly/image/3D3E0L450W45/download/Screen%20Recording%202014-12-04%20at%2005.00%20PM.gif)
+
 ## Changing the Organization associated with a Location
 This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
 
