@@ -4,7 +4,7 @@ There are two types of admin users: regular admins and super admins
 ## Capabilities of regular admins:
 
 - Can access their organization's data
-- Can access locations (and all associated entities) to which they have been added as an admin.
+- Can access locations (and all associated entities) to which they have been added as an admin
 - Cannot create new organizations
 - Can create new locations for their organization
 - Can create new services for their locations
@@ -12,7 +12,7 @@ There are two types of admin users: regular admins and super admins
 ## Capabilities of super admins:
 
 - Can access the entire database
-- Can create, edit, and delete organizations, services, and locations
+- Can create, edit, and delete all entities
 
 ## How authorization is determined
 ### For regular admins who sign in with their organization email, such as `john.doe@example.org`
