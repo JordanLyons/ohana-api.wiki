@@ -70,7 +70,7 @@ Deleting a Contact will delete all of its Phones. Unlike the entities above, del
 ## Changing the Organization associated with a Location
 This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
 
-When you only have a very small number of entities to fix, you can follow these steps:
+If you only have a very small number of entities to fix, you can follow these steps:
 * Click the "Add new location" button
 * Select the correct Organization at the top of the form
 * Fill out the rest of the details for this location, and click the "Create location" button
