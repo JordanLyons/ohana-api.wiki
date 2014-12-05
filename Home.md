@@ -13,6 +13,8 @@ To install and run the API on your computer, follow the [installation instructio
 
 [[Tracking changes to the data in the database]]
 
+[[Taxonomy basics]]
+
 ###Admin Interface
 [[Admin interface basics]]
 
