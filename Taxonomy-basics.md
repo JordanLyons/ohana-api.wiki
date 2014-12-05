@@ -7,4 +7,16 @@ The way we imported the OE taxonomy was to convert the XML to [JSON](https://git
 If you want to use your own taxonomy, one way to do it would be to define it in a CSV file, and import it from there into Ohana. A pull request is in progress for [importing a taxonomy from a CSV file](https://github.com/codeforamerica/ohana-api/pull/288). Basically, you would have columns for the name of the category, its unique taxonomy_id, and the taxonomy_id of its parent if it’s a child of another category.
 
 ## Adding new categories to Open Eligibility's taxonomy
-If you want to add new categories to the OE taxonomy, you can write a script similar to the ones mentioned above, or just add them one by one in the Rails console using the commands provided by the ancestry gem. Read the gem’s documentation for more details.
+If you want to add new categories to the OE taxonomy, you can write a script similar to the ones mentioned above, or just add them one by one in the Rails console using the commands provided by the ancestry gem. Read the gem’s [documentation](https://github.com/stefankroes/ancestry#organising-records-into-a-tree) for more details.
+
+For example, to create a new top-level category:
+```ruby
+Category.create!(name: 'Name of top-level category', oe_id: 'unique id')
+```
+To create a new child of an existing category:
+```ruby
+# First find the parent category by its unique taxonomy id
+parent = Category.find_by_oe_id('102')
+# Then create a child
+parent.children.create!(name: 'Name of child category', oe_id: 'unique id')
+```
