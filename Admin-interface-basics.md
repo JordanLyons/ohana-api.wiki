@@ -70,12 +70,30 @@ Deleting a Contact will delete all of its Phones. Unlike the entities above, del
 ## Ensuring data consistency
 Some fields allow you to enter multiple values, such as languages, funding sources, and service areas. To make sure that the data is entered consistently, and to eliminate the chance of duplicates and spelling errors, it is recommended that you define a list of accepted values in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml). Out of the box, values are already provided for accepted_payments, funding_sources, languages, required_documents, and valid_service_areas, but you are encouraged to edit them to suit your needs, and to add entries for other fields as you see fit.
 
-The fields that don't have default values are accreditations, licenses, and keywords. Values for those can be created on the spot by entering the term, then pressing the comma key on the keyboard.
+The fields that don't have default values are accreditations, licenses, and keywords. Values for those can be created on the spot by entering the term, then pressing the comma key on the keyboard, as shown below:
 
 ![Entering multiple values in a field](http://cl.ly/image/3D3E0L450W45/download/Screen%20Recording%202014-12-04%20at%2005.00%20PM.gif)
 
-## Converting a field from freeform entry of multiple items into a selection of predefined items
-If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. This kind of change requires a developer to implement. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made. 
+## Converting a field from freeform entry of multiple items into a selection of predefined items (for developers)
+If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. This kind of change requires a developer to implement. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made.
+
+## How to extract all the possible values for a field from your data (for developers)
+In order to determine whether your data conforms to the predefined list for a particular field, or if you want to create that predefined list based on your data, you can find out all the possible values for a field by running a command similar to the one below in the Rails console:
+```
+Service.all.map(&:funding_sources).flatten.uniq.sort
+```
+This will show you all the unique funding sources terms that have been associated with a service.
+Now, let's say you want to make sure all the terms are capitalized, but in some cases, they are not. First, you'll need to fetch all Services that have a misspelled funding source, like "federal", instead of "Federal" for example:
+```
+services = Service.where('funding_sources @@ :q', q: 'federal')
+```
+Then go through each of them and replace "federal" with "Federal":
+```
+services.each do |service|
+  new_fs = service.funding_sources.map { |fs| fs.gsub('federal','Federal') }
+  service.update!(funding_sources: new_fs)
+end
+```
 
 ## Changing the Organization associated with a Location
 This is not common. If you find that many Locations are associated with the wrong Organization, or Services that are associated with the wrong Location, it indicates your original data is corrupted. In that case, you should fix your data and [import](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files) it again.
