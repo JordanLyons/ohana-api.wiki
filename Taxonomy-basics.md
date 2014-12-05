@@ -20,3 +20,4 @@ parent = Category.find_by_oe_id('102')
 # Then create a child
 parent.children.create!(name: 'Name of child category', oe_id: 'unique id')
 ```
+The `oe_id` you choose must follow the hierarchical pattern currently used. For example, "Emergency" is the first top-level category, and its unique `oe_id` is `101`. It has several children: `101-01`, `101-02`, through `101-07`. If you wanted to create a new child immediately under "Emergency", its `oe_id` would need to be `101-08`.
