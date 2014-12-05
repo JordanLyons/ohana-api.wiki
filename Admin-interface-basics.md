@@ -75,7 +75,7 @@ The fields that don't have default values are accreditations, licenses, and keyw
 ![Entering multiple values in a field](http://cl.ly/image/3D3E0L450W45/download/Screen%20Recording%202014-12-04%20at%2005.00%20PM.gif)
 
 ## Converting a field from freeform entry of multiple items into a selection of predefined items (for developers)
-If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. This kind of change requires a developer to implement. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made.
+If your data already has clearly defined accepted values for a field like accreditations or licenses, you may wish to convert that field in the admin interface so that it only allows you to choose from a predefined list that you define in settings.yml. [This commit](https://github.com/codeforamerica/ohana-api/commit/d81041c66e3728105197541b5c37a64232957e0e) is an example of the changes that would need to be made.
 
 ## How to extract all the possible values for a field from your data (for developers)
 In order to determine whether your data conforms to your desired predefined list for a particular field, or if you want to create that predefined list based on your data, you can find out all the possible values for a field by running a command similar to the one below in the Rails console:
