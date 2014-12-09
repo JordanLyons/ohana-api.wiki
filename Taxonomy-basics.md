@@ -28,9 +28,23 @@ The easiest way to examine the structure of the Open Eligibility taxonomy is to 
 If you decide to remove certain categories from the taxonomy, it is extremely important that you do not reset the sequence. Each category must always be linked to its unique `taxonomy_id`. A category's `taxonomy_id` can never change.
 
 ## Assigning categories to a Service
-If you're starting from scratch, the easiest way to categorize a Service is through the admin interface (see screenshot below). You can also do it programmatically by [writing to the API](http://codeforamerica.github.io/ohana-api-docs/#update-a-service39s-categories) or writing a local script that uses the [API methods](https://github.com/codeforamerica/ohana-api/blob/master/app/controllers/api/v1//services_controller.rb#L35-48) directly.
+If you're starting from scratch, the easiest way to categorize a Service is through the admin interface (see screenshot below). You can also do it programmatically by [writing to the API](http://codeforamerica.github.io/ohana-api-docs/#update-a-service39s-categories) or writing a local script similar to this one:
+```ruby
+# Find the Service you want to assign categories to
+service = Service.find(params[:service_id])
+# Set that Service's category_ids
+service.category_ids = cat_ids([your array of taxonomy ids])
+# Save the Service
+service.save!
 
-If your data is already categorized, you'll first need to create your taxonomy as explained above. Then you can add a `taxonomy_ids` column to your `services.csv` file, which would contain a comma-separated list of taxonomy ids. For example, if you were using the Open Eligibility taxonomy and you wanted to make sure a Service was categorized with "Emergency" and "Disaster Response", then your `taxonomy_ids` column would contain `101, 101-01`. Note this method of importing categories is not yet supported. We hope to implement this by December 10.
+# cat_ids method that returns an array of Category primary keys based on their taxonomy_id
+def cat_ids(taxonomy_ids)
+  return [] unless taxonomy_ids.present?
+  Category.where(taxonomy_id: taxonomy_ids).pluck(:id)
+end
+```
+
+If your data is already categorized, you'll first need to create your taxonomy as explained above. Then you can add a `taxonomy_ids` column to your [services.csv](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#servicescsv-required) file, which would contain a comma-separated list of taxonomy ids. For example, if you were using the Open Eligibility taxonomy and you wanted to make sure a Service was categorized with "Emergency" and "Disaster Response", then your `taxonomy_ids` column would contain `101, 101-01`.
 
 ## Screenshot of Open Eligibility taxonomy checkboxes in admin interface
 ![Editing categories in Ohana API Admin](https://github.com/codeforamerica/ohana-api/raw/master/categories-in-ohana-api-admin.png)
