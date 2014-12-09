@@ -14,6 +14,8 @@ There are two types of admin users: regular admins and super admins
 - Can access the entire database
 - Can create, edit, and delete all entities
 
+Note that if there aren't any Organizations in the database yet, the "Add a new location" and "Add a new program" buttons on the admin home page will be hidden because Locations and Programs require a parent organization.
+
 ## How authorization is determined
 ### For regular admins who sign in with their organization email, such as `john.doe@example.org`
 The app looks in the database for the domain name part of their email address (`example.org`). If it finds it, it gives them access to the organizations, locations and services that contain that domain name.
