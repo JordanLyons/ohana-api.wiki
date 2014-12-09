@@ -30,10 +30,10 @@ If you decide to remove certain categories from the taxonomy, it is extremely im
 ## Assigning categories to a Service
 If you're starting from scratch, the easiest way to categorize a Service is through the admin interface (see screenshot below). You can also do it programmatically by [writing to the API](http://codeforamerica.github.io/ohana-api-docs/#update-a-service39s-categories) or writing a local script similar to this one:
 ```ruby
-# Find the Service you want to assign categories to
-service = Service.find(params[:service_id])
-# Set that Service's category_ids
-service.category_ids = cat_ids([your array of taxonomy ids])
+# Find the Service whose id is 23
+service = Service.find(23)
+# Set that Service's category_ids to an array of taxonomy IDs
+service.category_ids = cat_ids(%w(101 101-01))
 # Save the Service
 service.save!
 
