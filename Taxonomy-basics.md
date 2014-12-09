@@ -37,7 +37,8 @@ service.category_ids = cat_ids(%w(101 101-01))
 # Save the Service
 service.save!
 
-# cat_ids method that returns an array of Category primary keys based on their taxonomy_id
+# cat_ids method that returns an array of Category 
+# primary keys based on their taxonomy_id
 def cat_ids(taxonomy_ids)
   return [] unless taxonomy_ids.present?
   Category.where(taxonomy_id: taxonomy_ids).pluck(:id)
