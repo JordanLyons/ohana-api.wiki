@@ -1,7 +1,8 @@
 ## Open Eligibility
-By default, Ohana API supports the [Open Eligibility](http://openeligibility.org) taxonomy, which is defined in [XML format](https://github.com/auntbertha/openeligibility).
+By default, Ohana API supports the [Open Eligibility](http://openeligibility.org) (OE) taxonomy. To use it, just follow the [installation instructions](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md).
 
-The way we imported the OE taxonomy was to convert the XML to [JSON](https://github.com/codeforamerica/ohana-api/blob/master/data/oe.json), and then parsed this JSON and imported the taxonomy into the database using the [ancestry](https://github.com/stefankroes/ancestry) gem and [this script](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/oe.rake).
+### Technical details about storing the OE taxonomy in the Ohana API database (for informational purposes only)
+In order to recreate the hierarchical structure of the OE taxonomy (which is defined in [XML format](https://github.com/auntbertha/openeligibility)), and to allow users to assign categories to Services via the admin interface (see screenshot at the end), we first converted the taxonomy from XML to [JSON](https://github.com/codeforamerica/ohana-api/blob/master/data/oe.json). We then wrote [this script](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/oe.rake) to parse the JSON and create the categories in the database using the [ancestry](https://github.com/stefankroes/ancestry) gem.
 
 ## Importing your own taxonomy
 If you want to use your own taxonomy, follow the instructions in this [Wiki article](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#taxonomycsv-optional).
