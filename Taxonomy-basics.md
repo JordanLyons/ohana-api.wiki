@@ -45,7 +45,7 @@ def cat_ids(taxonomy_ids)
 end
 ```
 
-If your data is already categorized, you'll first need to create your taxonomy as explained above. Then you can add a `taxonomy_ids` column to your [services.csv](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#servicescsv-required) file, which would contain a comma-separated list of taxonomy ids. For example, if you were using the Open Eligibility taxonomy and you wanted to make sure a Service was categorized with "Emergency" and "Disaster Response", then your `taxonomy_ids` column would contain `"101, 101-01"`.
+If your data is already categorized, you'll first need to [create your taxonomy](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#taxonomycsv-optional). Then you can add a `taxonomy_ids` column to your [services.csv](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#servicescsv-required) file, which would contain a comma-separated list of taxonomy ids. For example, if you were using the Open Eligibility taxonomy and you wanted to make sure a Service was categorized with "Emergency" and "Disaster Response", then your `taxonomy_ids` column would contain `"101, 101-01"`.
 
 ## Screenshot of Open Eligibility taxonomy checkboxes in admin interface
 ![Editing categories in Ohana API Admin](https://github.com/codeforamerica/ohana-api/raw/master/categories-in-ohana-api-admin.png)
