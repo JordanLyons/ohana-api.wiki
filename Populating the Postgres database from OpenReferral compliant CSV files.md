@@ -187,3 +187,13 @@ If your data includes service areas, and you want to validate your data against 
 | closed | required | It specifies whether the location or service is closed (true) or open (false) during the specified dates. Accepted values are one of: `TRUE`, `true`, `FALSE`, `false`, `1`, or `0`. 
 | opens_at | required if `closed` is `false` | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
 | closes_at | required if `closed` is `false` | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
+
+## taxonomy.csv (optional)
+If you want to use your own custom taxonomy instead of [Open Eligibility](http://openeligibility.org/) (which Ohana API supports out of the box), then define your taxonomy as defined below. For an example of a valid CSV file that recreates the Open Eligibility taxonomy, view [data/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/taxonomy.csv). For more details about how taxonomy works, read our Wiki article on [taxonomy basics](https://github.com/codeforamerica/ohana-api/wiki/Taxonomy-basics).
+
+| Column | Requirement | Detail |
+|:-----|:---------|:-------|
+| taxonomy_id | required | The category's unique taxonomy id.
+| name | required | The name of the category.
+| parent_id | required | The `taxonomy_id` of the parent category.
+| parent_name | required | The name of the parent category.
