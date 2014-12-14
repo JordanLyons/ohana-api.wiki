@@ -5,7 +5,7 @@ The Rakefile below can be used to save a set of CSV files from a spreadsheet. No
 ## Steps
 
 * Save the script below into a file called `Rakefile` in a folder.
-* Run `rake ohana:csv[<link-to-Google-sheet)]`.
+* Run `rake ohana:csv[<link-to-Google-sheet>]`.
 
 
 ```ruby
