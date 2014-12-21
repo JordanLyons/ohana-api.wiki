@@ -14,7 +14,7 @@ require 'net/http'
 url_suffix = '/export?format=csv&gid='
 
 TABS = {
-  'organisations' => '0',
+  'organizations' => '0',
   'locations' => '515769274',
   'addresses' => '487062027',
   'mail_addresses' => '778957621',
