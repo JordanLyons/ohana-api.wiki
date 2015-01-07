@@ -143,6 +143,7 @@ One or more of the following strings:
 | fees | optional | Fees charged to receive the service |
 | funding_sources | optional | Source of funds used to support the service. Multiple entries must be comma-separated. |
 | how_to_apply | required | Description of the service's application process |
+| interpretation_services | optional | Description of the types of interpretation services available, such as a 3-way phone call using a third party company that provides support for many languages. |
 | keywords | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). Multiple entries must be comma-separated. |
 | languages | optional | Languages in which this service is provided. Full language names based on the ISO 639-1 standard. Multiple entries must be comma-separated. |
 | name | required | Name of the service |
