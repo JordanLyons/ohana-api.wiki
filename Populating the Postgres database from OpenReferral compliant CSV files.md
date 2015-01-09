@@ -111,7 +111,7 @@ One or more of the following strings:
 | vanity_number | optional | The 10-digit US phone number with vanity letters. Example format: `703-555-HELP` |
 | extension | optional | The phone number extension. Must only contain numbers. For example: `1234` |
 | department | optional | The department this phone number reaches. |
-| number_type | required | The type that best describes the number. Must be one of these four values: `fax`, `voice`, `hotline`, `tty`. |
+| number_type | required | The type that best describes the number. Must be one of these five values: `fax`, `voice`, `hotline`, `sms`, `tty`. |
 | country_prefix | optional | The country prefix code. Must only contain numbers, such as `1` for the USA.
 
 #### Accepted formats for US phone numbers:
