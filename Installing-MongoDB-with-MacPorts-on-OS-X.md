@@ -1,7 +1,8 @@
 1. **Install mongodb** with `sudo port install mongodb`
 2. **Make a data directory** with `sudo mkdir -p /opt/local/var/db/mongodb_data`
 3. **Make a logs directory** with `sudo mkdir -p /opt/local/var/log/mongodb/`
-4. **Create configuration file** with `sudo pico /opt/local/etc/mongodb/mongod.conf`
+4. **Make a mongodb directory** with 'sudo mkdir -p /opt/local/etc/mongodb'
+5. **Create configuration file** with `sudo pico /opt/local/etc/mongodb/mongod.conf`
 
  Enter the following if the file is blank and hit ctrl+x and save the file.
 
@@ -22,7 +23,7 @@
  logappend = true
  ```
 
-5. **Create startup alias** for your terminal profile so that you can run `mongostart` and `mongostop` to manually start and stop the mongodb instance.
+6. **Create startup alias** for your terminal profile so that you can run `mongostart` and `mongostop` to manually start and stop the mongodb instance.
 
  At the Terminal, enter `sudo pico ~/.profile` and add the following to the end of the file. When done hit ctrl+x and save the file:
 
@@ -42,5 +43,5 @@
  alias mongostop="mongostop_func"
  ```
 
-6. **Start MongoDB** by typing `mongostart` at the Terminal and hitting return (to stop, type `mongostop` and hit return).
-7. **Test that MongoDB** is running by visiting `http://localhost:28017/` in a web browser. You should see a dashboard summarizing the running instance.  Note: this is turned off by default, but we've enabled it in our shell profile with the --httpinterface flag in step 5.  This should be disabled for production environments.  
+7. **Start MongoDB** by typing `mongostart` at the Terminal and hitting return (to stop, type `mongostop` and hit return).
+8. **Test that MongoDB** is running by visiting `http://localhost:28017/` in a web browser. You should see a dashboard summarizing the running instance.  Note: this is turned off by default, but we've enabled it in our shell profile with the --httpinterface flag in step 5.  This should be disabled for production environments.  
