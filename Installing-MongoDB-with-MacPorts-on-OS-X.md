@@ -1,7 +1,7 @@
 1. **Install mongodb** with `sudo port install mongodb`
 2. **Make a data directory** with `sudo mkdir -p /opt/local/var/db/mongodb_data`
 3. **Make a logs directory** with `sudo mkdir -p /opt/local/var/log/mongodb/`
-4. **Make a mongodb directory** with 'sudo mkdir -p /opt/local/etc/mongodb'
+4. **Make a mongodb directory** with `sudo mkdir -p /opt/local/etc/mongodb`
 5. **Create configuration file** with `sudo pico /opt/local/etc/mongodb/mongod.conf`
 
  Enter the following if the file is blank and hit ctrl+x and save the file.
