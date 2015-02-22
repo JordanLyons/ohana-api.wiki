@@ -23,7 +23,7 @@ parent.children.create!(name: 'Name of child category', taxonomy_id: 'unique id'
 ```
 The `taxonomy_id` you choose must follow the hierarchical pattern currently used. For example, "Emergency" is the first top-level category, and its unique `taxonomy_id` is `101`. It has several children: `101-01`, `101-02`, through `101-07`. If you wanted to create a new child immediately under "Emergency", its `taxonomy_id` would need to be `101-08`. Also, note that `taxonomy_id` is a String, not an Integer.
 
-The easiest way to examine the structure of the Open Eligibility taxonomy is to view [data/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/taxonomy.csv). If you look closely, you'll notice that some taxonomy IDs might be missing in the sequence. For example, the sequence goes from `103-05` to `103-05-02`. That's because the category corresponding to `103-05-01` used to exist in version 1.0 of the taxonomy, but was removed in version 2.0.
+The easiest way to examine the structure of the Open Eligibility taxonomy is to view [data/sample.csv/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/sample-csv/taxonomy.csv). If you look closely, you'll notice that some taxonomy IDs might be missing in the sequence. For example, the sequence goes from `103-05` to `103-05-02`. That's because the category corresponding to `103-05-01` used to exist in version 1.0 of the taxonomy, but was removed in version 2.0.
 
 If you decide to remove certain categories from the taxonomy, it is extremely important that you do not reset the sequence. Each category must always be linked to its unique `taxonomy_id`. A category's `taxonomy_id` can never change.
 
