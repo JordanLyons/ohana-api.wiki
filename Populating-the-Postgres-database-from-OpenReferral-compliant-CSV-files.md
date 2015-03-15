@@ -67,12 +67,12 @@ One or more of the following strings:
 |:-----|:---------|:-------|
 | id | required | The unique id for the address, starting at 1.
 | location_id | required if the location is not virtual | The `id` of the location that the address belongs to.
-| street_1 | required | The primary part of the Street Address |
-| street_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
+| address_1 | required | The primary part of the Street Address |
+| address_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | required | The City name |
-| state | required | The 2-letter capitalized US state abbreviation, such as `CA`. |
+| state_province | required | The 2-letter capitalized US state abbreviation, such as `CA`. |
 | postal_code | required | A valid postal code. Note that the API currently assumes this will be a US 5-digit ZIP code. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
-| country_code | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code, such as `US`. |
+| country | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code, such as `US`. |
 
 ### contacts.csv (optional)
 | Column | Requirement | Detail |
@@ -92,12 +92,12 @@ One or more of the following strings:
 | id | required | The unique id for the mailing address, starting at 1.
 | location_id | required if the mail_address belongs to a location | The `id` of the location that the mail address belongs to.
 | attention | optional | Name of person or organization receiving mail |
-| street_1 | required | The primary part of the Street Address |
-| street_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
+| address_1 | required | The primary part of the Street Address |
+| address_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | required | The City name |
-| state | required | The 2-letter capitalized US state abbreviation, such as `CA`.
+| state_province | required | The 2-letter capitalized US state abbreviation, such as `CA`.
 | postal_code | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: `94025-9881`. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
-| country_code | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code
+| country | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code
 
 ### phones.csv (required)
 | Column | Requirement | Detail |
@@ -137,12 +137,12 @@ One or more of the following strings:
 | program_id | optional | The ID of the program that the service belongs to.
 | accepted_payments | optional | Methods of payment for this service. Multiple entries must be comma-separated, such as `"Cash, Credit Card, Medicare"`. |
 | alternate_name | optional | Another name this Service might be known by. |
+| application_process | required | Description of the service's application process |
 | description | required | Description of the service provided |
 | eligibility | optional | Who is this service intended for? |
 | email | optional | The service's main email address. |
 | fees | optional | Fees charged to receive the service |
 | funding_sources | optional | Source of funds used to support the service. Multiple entries must be comma-separated. |
-| how_to_apply | required | Description of the service's application process |
 | interpretation_services | optional | Description of the types of interpretation services available, such as a 3-way phone call using a third party company that provides support for many languages. |
 | keywords | optional | Keywords that people might use to search for this service, but that you might not want to include in the service description (such as common misspellings). Multiple entries must be comma-separated. |
 | languages | optional | Languages in which this service is provided. Full language names based on the ISO 639-1 standard. Multiple entries must be comma-separated. |
