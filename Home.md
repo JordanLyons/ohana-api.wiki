@@ -9,6 +9,8 @@ To install and run the API on your computer, follow the [installation instructio
 [[Installing Redis]]
 
 ###Customization
+[[Customizing the attributes returned by the API]]
+
 [[Customizing the geocoding configuration]]
 
 [[Tracking changes to the data in the database]]
