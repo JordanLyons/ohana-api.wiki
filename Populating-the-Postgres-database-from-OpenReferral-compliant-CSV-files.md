@@ -137,7 +137,7 @@ One or more of the following strings:
 | program_id | optional | The ID of the program that the service belongs to.
 | accepted_payments | optional | Methods of payment for this service. Multiple entries must be comma-separated, such as `"Cash, Credit Card, Medicare"`. |
 | alternate_name | optional | Another name this Service might be known by. |
-| application_process | required | Description of the service's application process |
+| application_process | optional | Description of the service's application process |
 | description | required | Description of the service provided |
 | eligibility | optional | Who is this service intended for? |
 | email | optional | The service's main email address. |
