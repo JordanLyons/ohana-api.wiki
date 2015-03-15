@@ -62,7 +62,7 @@ One or more of the following strings:
 | "wheelchair" | Wheelchairs available |
 | "wheelchair_van" | Wheelchair-accessible van available |
 
-### addresses.csv (required unless the location is marked as virtual)
+### addresses.csv (required unless all your locations are virtual)
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
 | id | required | The unique id for the address, starting at 1.
