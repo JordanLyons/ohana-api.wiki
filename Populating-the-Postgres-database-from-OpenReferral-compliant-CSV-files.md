@@ -62,7 +62,7 @@ One or more of the following strings:
 | "wheelchair" | Wheelchairs available |
 | "wheelchair_van" | Wheelchair-accessible van available |
 
-### addresses.csv (required)
+### addresses.csv (required unless the location is marked as virtual)
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
 | id | required | The unique id for the address, starting at 1.
@@ -166,7 +166,7 @@ If your data includes service areas, and you want to validate your data against 
 | name | required | The name of the program.
 | alternate_name | optional | Another name the program might be known by.
 
-## regular_schedules.csv (required)
+## regular_schedules.csv (recommended)
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
@@ -177,7 +177,7 @@ If your data includes service areas, and you want to validate your data against 
 | opens_at | required | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
 | closes_at | required | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
 
-## holiday_schedules.csv (required)
+## holiday_schedules.csv (recommended)
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
