@@ -16,7 +16,7 @@ If you already have data, and are using a script to convert them to OpenReferral
 
 - For performance and ease-of-use reasons, attributes in Ohana API that are just a collection of Strings are Postgres array fields within the table they belong to, as opposed to separate tables. These fields are: `accessibility`, `accreditations`, `licenses`, `funding_sources`, `service_areas`, `eligibility`, `required_documents`, `fees`, `accepted_payments`, `interpretation_services`, and `languages`. Refer to the tables below to see where each field belongs.
 
-Also, note that Ohana API does not support the OpenReferral `metadata` file out of the box. If you require this functionality, you can use the [PaperTrail](https://github.com/airblade/paper_trail) gem to implement it.
+Also, note that out of the box, Ohana API does not support the OpenReferral `metadata` CSV file for keeping a history of the changes to the data. If you require this functionality, you can use the [PaperTrail](https://github.com/airblade/paper_trail) gem to implement it.
 
 ## organizations.csv (required)
 
