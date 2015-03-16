@@ -22,6 +22,3 @@ To install and run the API on your computer, follow the [installation instructio
 
 ###Deployment
 [[How to deploy the Ohana API to your Heroku account]]
-
-###Troubleshooting
-Installation errors and their solutions will go here. 
