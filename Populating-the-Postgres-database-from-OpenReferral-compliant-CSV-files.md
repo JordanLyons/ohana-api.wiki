@@ -14,7 +14,7 @@ If you already have data, and are using a script to convert them to OpenReferral
 
 - Make sure the CSV filenames match the ones listed here. Most should be pluralized.
 
-- For performance and ease-of-use reasons, attributes in Ohana API that are just a collection of Strings are Postgres array fields within the table they belong to, as opposed to separate tables. These fields are: `accessibility`, `accreditations`, `licenses`, `funding_sources`, `service_areas`, `eligibility`, `required_documents`, `fees`, `accepted_payments`, `interpretation_services`, and `languages`. Refer to the tables below to see where each field belongs.
+- For performance and ease-of-use reasons, attributes in Ohana API that are just a collection of Strings are Postgres array fields within the table they belong to, as opposed to separate tables. These fields are: `accessibility`, `accreditations`, `licenses`, `funding_sources`, `service_areas`, `eligibility`, `required_documents`, `fees`, `accepted_payments`, `interpretation_services`, and `languages`. Refer to the tables below to see where each field belongs and how it should be formatted.
 
 - If your Services are associated to Locations via an n:m relationship, you will have to convert that to a 1:n relationship, which is what Ohana API uses for performance and simplicity reasons.
 
