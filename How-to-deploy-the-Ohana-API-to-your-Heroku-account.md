@@ -74,10 +74,13 @@ heroku config:set ENABLE_HTTPS=no -a your_heroku_app_name
 ```
 Whenever you turn HTTPS on or off, make sure to update the `OHANA_API_ENDPOINT` in your [Ohana Web Search](https://github.com/codeforamerica/ohana-web-search) instance to point to the correct version of the API. In other words, if you had already deployed a non-HTTPS version of the API, and later set `ENABLE_HTTPS=yes`, then you will need to update the `http` part of your `OHANA_API_ENDPOINT` (in Ohana Web Search) to `https`.
 
-Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. One easy way to set up an SSL certificate on Heroku is to use the [Expedited SSL add-on](https://addons.heroku.com/expeditedssl). Another option is [SSLMate](https://sslmate.com/).
+Note that SSL support is provided by default for *.herokuapp.com domains and is free. Obtaining an SSL certificate is only required if you want to use a custom domain name. If you have the money, and prefer to use a service that takes care of everything for you, you can use the [Expedited SSL add-on](https://addons.heroku.com/expeditedssl) on Heroku. For much less money, but a little more work, you can use [SSLMate](https://sslmate.com/).
 
 Read more about using SSL on Heroku here:
+http://derwiki.tumblr.com/post/107534825651/sslmate-the-simple-inexpensive-ssl-certificate
+
 https://devcenter.heroku.com/articles/ssl-endpoint
+
 https://devcenter.heroku.com/articles/expeditedssl
 
 # Beginners
