@@ -164,7 +164,7 @@ One or more of the following strings:
 | status | required | Must be one of `active`, `defunct`, or `inactive`. |
 | wait_time | optional | Wait times associated with the service |
 | website | optional | The service's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
-| taxonomy_ids | optional | A comma-separated list of taxonomy_ids corresponding to the taxonomy you want to use. If you want to use the Open Eligibility taxonomy, refer to [data/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/taxonomy.csv) for a list of valid taxonomy IDs. If you are using your own taxonomy, make sure to include [the CSV file that defines your taxonomy](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#taxonomycsv-optional). |
+| taxonomy_ids | optional | A comma-separated list of taxonomy_ids corresponding to the taxonomy you want to use. If you want to use the Open Eligibility taxonomy, refer to [data/sample-csv/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/sample-csv/taxonomy.csv) for a list of valid taxonomy IDs. If you are using your own taxonomy, make sure to include [the CSV file that defines your taxonomy](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#taxonomycsv-optional). |
 
 ### Service Areas
 If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L152-172) before you populate the DB.
@@ -203,7 +203,7 @@ If your data includes service areas, and you want to validate your data against 
 | closes_at | required if `closed` is `false` | Accepted formats are 24-hour format, such as `09:30`, `8:00`, `17:00`, or AM/PM format, such as `8am`, `5pm`, or `5:00 PM`.
 
 ## taxonomy.csv (optional)
-If you want to use your own custom taxonomy instead of [Open Eligibility](http://openeligibility.org/) (which Ohana API supports out of the box), then define your taxonomy as defined below. For an example of a valid CSV file that recreates the Open Eligibility taxonomy, view [data/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/taxonomy.csv). For more details about how taxonomy works, read our Wiki article on [taxonomy basics](https://github.com/codeforamerica/ohana-api/wiki/Taxonomy-basics).
+If you want to use your own custom taxonomy instead of [Open Eligibility](http://openeligibility.org/) (which Ohana API supports out of the box), then define your taxonomy as defined below. For an example of a valid CSV file that recreates the Open Eligibility taxonomy, view [data/sample-csv/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/sample-csv/taxonomy.csv). For more details about how taxonomy works, read our Wiki article on [taxonomy basics](https://github.com/codeforamerica/ohana-api/wiki/Taxonomy-basics).
 
 | Column | Requirement | Detail |
 |:-----|:---------|:-------|
