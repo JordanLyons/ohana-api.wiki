@@ -1,4 +1,4 @@
-In order to import your data into Ohana API, you must first prepare a set of CSV files that adhere to the [OpenReferral](https://github.com/codeforamerica/OpenReferral) specification.
+In order to import your data into Ohana API, you must first prepare a set of CSV files that adhere to the [HUman Services Data Specification](https://github.com/codeforamerica/OpenReferral) specification.
 
 Below is a list of all the CSV files you will need to prepare, along with a description of the columns in each file. Note that there are a few differences between the OpenReferral spec and what's listed here. If you are producing data from scratch, you can either use the Admin interface that's built into the Ohana API app, or our Google Spreadsheets [template](https://docs.google.com/spreadsheets/d/1qkysLj5MAAvaysuac_9H0hOvTAb1aJEMhUVJAECmj2c/edit#gid=1983571683) that you can copy to your own account, and then use to fill in your data.
 
