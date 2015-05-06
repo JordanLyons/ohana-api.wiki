@@ -18,7 +18,7 @@ If you already have data, and are using a script to convert them to OpenReferral
 
 - If your Locations are associated to Services via an n:m relationship, you will have to convert that to a 1:n relationship, which is what Ohana API uses for performance and simplicity reasons.
 
-Also, note that out of the box, Ohana API does not support the OpenReferral `metadata` CSV file for keeping a history of the changes to the data. If you require this functionality, you can use the [PaperTrail](https://github.com/airblade/paper_trail) gem to implement it.
+Also, note that out of the box, Ohana API does not support the HSDS `metadata` CSV file for keeping a history of the changes to the data. If you require this functionality, you can use the [PaperTrail](https://github.com/airblade/paper_trail) gem to implement it.
 
 ## organizations.csv (required)
 
@@ -164,7 +164,7 @@ One or more of the following strings:
 | status | required | Must be one of `active`, `defunct`, or `inactive`. |
 | wait_time | optional | Wait times associated with the service |
 | website | optional | The service's website. The value must be a fully qualified URL that includes `http://` or `https://`, and any special characters in the URL must be correctly escaped. |
-| taxonomy_ids | optional | A comma-separated list of taxonomy_ids corresponding to the taxonomy you want to use. If you want to use the Open Eligibility taxonomy, refer to [data/sample-csv/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/sample-csv/taxonomy.csv) for a list of valid taxonomy IDs. If you are using your own taxonomy, make sure to include [the CSV file that defines your taxonomy](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#taxonomycsv-optional). |
+| taxonomy_ids | optional | A comma-separated list of taxonomy_ids corresponding to the taxonomy you want to use. If you want to use the Open Eligibility taxonomy, refer to [data/sample-csv/taxonomy.csv](https://github.com/codeforamerica/ohana-api/blob/master/data/sample-csv/taxonomy.csv) for a list of valid taxonomy IDs. If you are using your own taxonomy, make sure to include [the CSV file that defines your taxonomy](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-Human-Services-Data-Specification-(HSDS)-compliant-CSV-files#taxonomycsv-optional). |
 
 ### Service Areas
 If your data includes service areas, and you want to validate your data against a list of valid service areas, add the accepted entries in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L152-172) before you populate the DB.
