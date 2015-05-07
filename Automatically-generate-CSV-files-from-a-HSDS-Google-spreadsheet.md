@@ -1,4 +1,4 @@
-To import data from an OpenReferral spreadsheet, it is necessary to save the content out as a series of CSV files. The content of these files is described in [Populating the Postgres database from OpenReferral compliant CSV files](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files).
+To import data from a Human Services Data Specification (HSDS) spreadsheet, it is necessary to save the content out as a series of CSV files. The content of these files is described in [Populating the Postgres database from OpenReferral compliant CSV files](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files).
 
 If you're using our Google Spreadsheets [template](https://docs.google.com/spreadsheets/d/1qkysLj5MAAvaysuac_9H0hOvTAb1aJEMhUVJAECmj2c), one way to generate the various CSV files is to make a copy of our template, then save each tab as a CSV file. A faster way is to use a script that automatically generates the CSV files from your Google Spreadsheet. Follow the steps below to use the script.
 
