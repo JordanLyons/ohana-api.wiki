@@ -82,7 +82,7 @@ One or more of the following strings:
 | address_1 | required | The primary part of the Street Address |
 | address_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | required | The City name |
-| state_province | required | The 2-letter capitalized US state or Canada province abbreviation, such as `CA` for California, or `ON` for Ontario. |
+| state_province | required for US and Canada | The 2-letter capitalized US state or Canada province abbreviation, such as `CA` for California, or `ON` for Ontario. |
 | postal_code | required | A valid postal code. Note that the API currently assumes this will be a US 5-digit ZIP code. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
 | country | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code, such as `US`. |
 
@@ -107,7 +107,7 @@ One or more of the following strings:
 | address_1 | required | The primary part of the Street Address |
 | address_2 | optional | The secondary part of the Street Address, such as the Suite, Room, or Floor number |
 | city | required | The City name |
-| state_province | required | The 2-letter capitalized US state or Canada province abbreviation, such as `CA` for California, or `ON` for Ontario.
+| state_province | required for US or Canada | The 2-letter capitalized US state or Canada province abbreviation, such as `CA` for California, or `ON` for Ontario.
 | postal_code | required | A valid postal code. Note that the API currently assumes this will be a US 5 or 9-digit ZIP code. 9-digit ZIP codes are separated with a dash, like this: `94025-9881`. If you are using non-US data, you will need to replace the [postal code validation](https://github.com/codeforamerica/ohana-api/blob/master/app/validators/zip_validator.rb) with your own. |
 | country | required | 2-letter [ISO 3361-1](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code
 
