@@ -5,7 +5,7 @@ By default, Ohana API supports the [Open Eligibility](http://openeligibility.org
 In order to recreate the hierarchical structure of the OE taxonomy (which is defined in [XML format](https://github.com/auntbertha/openeligibility)), and to allow users to assign categories to Services via the admin interface (see screenshot at the end), we first converted the taxonomy from XML to [JSON](https://github.com/codeforamerica/ohana-api/blob/master/data/oe.json). We then wrote [this script](https://github.com/codeforamerica/ohana-api/blob/master/lib/tasks/oe.rake) to parse the JSON and create the categories in the database using the [ancestry](https://github.com/stefankroes/ancestry) gem.
 
 ## Importing your own taxonomy
-If you want to use your own taxonomy, follow the instructions in this [Wiki article](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-OpenReferral-compliant-CSV-files#taxonomycsv-optional).
+If you want to use your own taxonomy, follow the instructions in this [wiki article](https://github.com/codeforamerica/ohana-api/wiki/Populating-the-Postgres-database-from-the-Human-Services-Data-Specification-(HSDS)-compliant-CSV-files#taxonomycsv-optional).
 
 ## Adding new categories to Open Eligibility's taxonomy
 If you want to add new categories to the OE taxonomy, you can write a script, or add them one by one in the Rails console using the commands provided by the ancestry gem. Read the gem’s [documentation](https://github.com/stefankroes/ancestry#organising-records-into-a-tree) for more details.
