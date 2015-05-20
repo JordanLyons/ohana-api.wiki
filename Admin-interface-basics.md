@@ -26,7 +26,7 @@ They will get access to entities that are associated with locations to which the
 The list of domain names that are considered to be generic is customizable in [settings.yml](https://github.com/codeforamerica/ohana-api/blob/master/config/settings.yml#L29-54).
 
 ## How to make a user a super admin
-For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#user-and-admin-authentication-for-the-developer-portal-and-admin-interface) documentation.
+For security reasons, this needs to be done manually by someone who has access to the database. Instructions are provided in the [installation](https://github.com/codeforamerica/ohana-api/blob/master/INSTALL.md#setting-an-admin-as-a-super-admin) documentation.
 
 # Creating Entities
 ## Organizations
