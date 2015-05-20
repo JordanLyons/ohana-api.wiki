@@ -4,7 +4,7 @@ Below is a list of all the CSV files you will need to prepare, along with a desc
 
 If you end up using the template, when you export each tab as a CSV file, make sure to rename each file so that it only contains the pluralized table name, all in lowercase, such as `organizations.csv`. If you're comfortable with the command line, you can use our script to [automatically generate the CSV files from your spreadsheet](https://github.com/codeforamerica/ohana-api/wiki/Automatically-generate-CSV-files-from-an-OpenReferral-Google-spreadsheet).
 
-For each table, it is extremely important that the `id` column be sorted in ascending order, starting with 1, and with no number skips between rows.
+For each table, make sure each row has a unique `id`, and that the `id` is an integer.
 
 Once your CSV files have been exported, it's a good idea to run them through [CSVLint](http://csvlint.io/) to make sure they are proper CSV files.
 
