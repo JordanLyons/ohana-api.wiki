@@ -82,7 +82,7 @@ If your data already has clearly defined accepted values for a field like accred
 ## How to extract all the possible values for a field from your data (for developers)
 In order to determine whether your data conforms to your desired predefined list for a particular field, or if you want to create that predefined list based on your data, you can find out all the possible values for a field by running a command similar to the one below in the Rails console:
 ```
-Service.all.map(&:funding_sources).flatten.uniq.sort
+Service.pluck(:funding_sources).flatten.uniq.sort
 ```
 This will show you all the unique funding sources terms that have been associated with a service.
 Now, let's say you want to make sure all the terms are capitalized, but in some cases, they are not. First, you'll need to fetch all Services that have a misspelled funding source, like "federal", instead of "Federal" for example:
