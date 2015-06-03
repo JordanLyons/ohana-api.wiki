@@ -50,7 +50,7 @@ In the output of that command, look for a key that starts with `HEROKU_POSTGRESQ
 
 Run the command below to import your database to Heroku, filling in your Heroku database name and the HTTP URL for your file:
 ```bash
-$ heroku pgbackups:restore YOUR_HEROKU_DB_URL 'https://the-url-to-your-dump-file' -a your_app_name
+$ heroku pg:backups restore YOUR_HEROKU_DB_URL 'https://the-url-to-your-dump-file' -a your_app_name
 ```
 When it's done, [launch the app](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#launch-the-app) and [verify that your data is available](https://github.com/codeforamerica/ohana-api/wiki/How-to-deploy-the-Ohana-API-to-your-Heroku-account#verify-that-you-can-see-your-data).
 
