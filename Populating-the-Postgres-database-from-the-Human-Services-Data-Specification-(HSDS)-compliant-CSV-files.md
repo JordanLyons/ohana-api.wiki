@@ -128,17 +128,17 @@ One or more of the following strings:
 
 #### Accepted formats for US phone numbers:
 
-123-456-7890
+213-456-7890
 
-123 456-7890
+213 456-7890
 
-123.456.7890
+213.456.7890
 
-1234567890
+2134567890
 
-(123) 456-7890
+(213) 456-7890
 
-(123)456-7890
+(213)456-7890
 
 ## services.csv (required)
 
